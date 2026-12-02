@@ -6,6 +6,7 @@ date = 2026-12-01T00:00:00+01:00
 tags = ["pkm", "obsidian", "ios", "scriptable", "shortcuts", "automation", "howto"]
 draft = true
 creator = "Emacs (Org mode + ox-hugo)"
+featureimage = "img/generated/2026-12-01-obsidian-ios-share-sheet-scriptable.webp"
 +++
 
 As part of moving my digital filing cabinet to [Obsidian](https://obsidian.md/), I wanted to preserve one of the most important aspects of my previous setup: being able to file something away from my phone with as little friction as possible. A PDF invoice, a screenshot, a webpage or a piece of text should all be equally easy to archive.
