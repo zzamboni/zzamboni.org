@@ -18,6 +18,6 @@ I have settled on the following plugins for now:
 - [AutoDater](https://community.obsidian.md/plugins/autodater) to maintain `Created` and `Updated` properties automatically. I prefer keeping these dates in the notes themselves rather than relying on filesystem timestamps, which don't always survive synchronization.
 - [Notebook Navigator](https://notebooknavigator.com/) for browsing my notes. Apart from its nice interface, it allows me to sort notes by my custom date properties, which is particularly useful for my document archive.
 
-I also built a small [iOS Share Sheet integration](/2026-12-01-obsidian-ios-share-sheet-scriptable/) to make filing documents from my phone as convenient as possible.
+I also built a small [iOS Share Sheet integration]({{< relref "2026-12-01-obsidian-ios-share-sheet-scriptable" >}}) to make filing documents from my phone as convenient as possible.
 
 So far I'm quite happy with the move. There are many more plugins to explore, but for now I'd rather spend some time actually using Obsidian.
