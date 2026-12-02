@@ -26,7 +26,7 @@ actions:
       button: Build staging site
 
 settings:
-  hide: true
+  hide: false
   content:
     merge: true
   commit:
