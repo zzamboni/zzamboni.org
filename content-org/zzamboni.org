@@ -5173,17 +5173,17 @@ This works on my phone, and the success notification can once again be delivered
 
 **** Putting it all together
 
-#+begin_src mermaid
+#+begin_mermaid
 flowchart TD
-    A["iOS Share Sheet"] --> B["File In Obsidian shortcut"]
-    B --> C["Archive to Obsidian (Scriptable)"]
-    C --> D["Markdown note and attachments"]
-    C --> E["Success notification"]
-    E -->|"Tap"| F["Open Obsidian Note shortcut"]
+    A["iOS Share Sheet"] --> B["File In\nObsidian\nshortcut"]
+    B --> C["Archive to\nObsidian\n(Scriptable)"]
+    C --> D["Markdown note\nand attachments"]
+    C --> E["Success\nnotification"]
+    E -->|"Tap"| F["Open Obsidian\nNote shortcut"]
     F --> G["Open Obsidian"]
     G --> H["Wait 2 seconds"]
-    H --> I["Open archived note"]
-#+end_src
+    H --> I["Open archived\nnote"]
+#+end_mermaid
 
 To reproduce my setup:
 
