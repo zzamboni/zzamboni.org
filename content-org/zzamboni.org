@@ -88,6 +88,7 @@ This file is the source for all new and updated content on [[http://zzamboni.org
     - [[#resume-toolkit-from-personal-cv-pipeline-to-reusable-toolkit][resume-toolkit: from personal CV pipeline to reusable toolkit]]
     - [[#bringing-my-json-resume-cv-home-to-hugo][Bringing my JSON Resume CV home to Hugo]]
   - [[#personal-knowledge-management][Personal knowledge management]]
+    - [[#migrating-from-notion-to-obsidian][Migrating from Notion to Obsidian]]
     - [[#building-an-ios-share-sheet-integration-for-obsidian-with-scriptable][Building an iOS Share Sheet integration for Obsidian with Scriptable]]
   - [[#security][Security]]
     - [[#new-course-cissp-training][New course: CISSP Training]]
@@ -5062,6 +5063,31 @@ The next improvement is to make data synchronization less manual. At the moment,
 It's a small architectural victory: *one source of truth, multiple outputs, and no need to rebuild the entire publishing system just to change how one page looks*.
 
 ** Personal knowledge management :pkm:
+
+*** DRAFT Migrating from Notion to Obsidian :obsidian:notion:
+:PROPERTIES:
+:export_date: <2026-12-02 Wed>
+:export_hugo_bundle: 2026-12-02-migrating-from-notion-to-obsidian
+:export_file_name: index
+:custom_id: migrating-from-notion-to-obsidian
+:END:
+#+begin_description
+A few notes on moving my digital filing cabinet from Notion to Obsidian, and the plugins I have settled on for now.
+#+end_description
+
+I recently moved my digital filing cabinet from [[https://www.notion.so/][Notion]] to [[https://obsidian.md/][Obsidian]]. The main attraction for me is having my notes and documents as local files in open formats, while still being able to access them from my computer and my phone.
+
+The migration itself was surprisingly uneventful. The official [[https://obsidian.md/help/plugins/importer][Importer]] plugin did a very good job, including importing my Notion databases. I also took the opportunity to bring back my old Evernote notes.
+
+I have settled on the following plugins for now:
+
+- [[https://github.com/remotely-save/remotely-save][Remotely Save]] for synchronization. I experimented with Self-hosted LiveSync and looked into Git-based synchronization, but Remotely Save has been working well for me, so I see no reason to change it.
+- [[https://community.obsidian.md/plugins/autodater][AutoDater]] to maintain =Created= and =Updated= properties automatically. I prefer keeping these dates in the notes themselves rather than relying on filesystem timestamps, which don't always survive synchronization.
+- [[https://notebooknavigator.com/][Notebook Navigator]] for browsing my notes. Apart from its nice interface, it allows me to sort notes by my custom date properties, which is particularly useful for my document archive.
+
+I also built a small [[/2026-12-01-obsidian-ios-share-sheet-scriptable/][iOS Share Sheet integration]] to make filing documents from my phone as convenient as possible.
+
+So far I'm quite happy with the move. There are many more plugins to explore, but for now I'd rather spend some time actually using Obsidian.
 
 *** DRAFT Building an iOS Share Sheet integration for Obsidian with Scriptable :obsidian:ios:scriptable:shortcuts:automation:howto:
 :PROPERTIES:
