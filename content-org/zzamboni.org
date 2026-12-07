@@ -5077,17 +5077,19 @@ A few notes on moving my digital filing cabinet from Notion to Obsidian, and the
 
 I recently moved my digital filing cabinet from [[https://www.notion.so/][Notion]] to [[https://obsidian.md/][Obsidian]]. The main attraction for me is having my notes and documents as local files in open formats, while still being able to access them from my computer and my phone.
 
-The migration itself was surprisingly uneventful. The official [[https://obsidian.md/help/plugins/importer][Importer]] plugin did a very good job, including importing my Notion databases. I also took the opportunity to bring back my old Evernote notes.
+The migration itself was surprisingly uneventful. The official [[https://obsidian.md/help/plugins/importer][Importer]] plugin did a very good job, including importing my Notion databases. I also took the opportunity to bring back my old Evernote notes. I now use Obsidian's built-in [[https://obsidian.md/help/bases][Bases]] for my database-like views, using folders to determine which notes belong in each one.
 
-I have settled on the following plugins for now:
+These are the community plugins I have settled on so far:
 
 - [[https://github.com/remotely-save/remotely-save][Remotely Save]] for synchronization. I experimented with Self-hosted LiveSync and looked into Git-based synchronization, but Remotely Save has been working well for me, so I see no reason to change it.
-- [[https://community.obsidian.md/plugins/autodater][AutoDater]] to maintain =Created= and =Updated= properties automatically. I prefer keeping these dates in the notes themselves rather than relying on filesystem timestamps, which don't always survive synchronization.
-- [[https://notebooknavigator.com/][Notebook Navigator]] for browsing my notes. Apart from its nice interface, it allows me to sort notes by my custom date properties, which is particularly useful for my document archive.
+- [[https://community.obsidian.md/plugins/autodater][AutoDater]] to maintain =Created= and =Updated= properties automatically on both desktop and iOS. I prefer keeping these dates in the notes themselves rather than relying on filesystem timestamps.
+- [[https://notebooknavigator.com/][Notebook Navigator]] for browsing my notes. It lets me sort by the last update date and group notes by their original creation date, which is particularly useful for my document archive. I also use [[https://community.obsidian.md/plugins/fluid-sidebar][Fluid Sidebar]] on iOS.
+- [[https://community.obsidian.md/plugins/obsidian-tasks-plugin][Tasks]] for task management. I use it for recurring tasks and a dashboard that brings together the tasks that need my attention. I'm also experimenting with using it as the basis for a GTD workflow, following the "capture first, process later" philosophy.
+- [[https://community.obsidian.md/plugins/image-manager][Image Manager]] for finding stock images, downloading them into my vault, and using them as note banners or inline images. I like that the images are stored locally along with everything else.
 
-I also built a small [[#obsidian-ios-share-sheet-scriptable][iOS Share Sheet integration]] to make filing documents from my phone as convenient as possible.
+I also built a small [[#obsidian-ios-share-sheet-scriptable][iOS Share Sheet integration]] to make filing documents from my phone as convenient as possible. My document-scanning shortcut now feeds into the same workflow. For backups, I added my Obsidian directory to my existing [[https://rclone.org/][rclone]] setup, which stores encrypted copies in Backblaze B2 independently of synchronization.
 
-So far I'm quite happy with the move. There are many more plugins to explore, but for now I'd rather spend some time actually using Obsidian.
+So far I'm quite happy with the move. One of the things I like most about Obsidian is that I can gradually build the environment I want without changing the underlying format of my notes.
 
 *** DRAFT Building an iOS Share Sheet integration for Obsidian with Scriptable :obsidian:ios:scriptable:shortcuts:automation:howto:
 :PROPERTIES:
