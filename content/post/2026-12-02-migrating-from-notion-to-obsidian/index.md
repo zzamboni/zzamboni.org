@@ -6,6 +6,7 @@ date = 2026-12-02T00:00:00+01:00
 tags = ["pkm", "obsidian", "notion"]
 draft = true
 creator = "Emacs (Org mode + ox-hugo)"
+featureimage = "img/generated/2026-12-02-migrating-from-notion-to-obsidian.webp"
 +++
 
 I recently moved my digital filing cabinet from [Notion](https://www.notion.so/) to [Obsidian](https://obsidian.md/). This was triggered by recent changes in Notion's pricing and limits, but Obsidian had been on my radar for a long time. Its main attraction for me is having my notes and documents as local files in open formats, while still being able to access them from my computer and my phone.

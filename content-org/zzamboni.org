@@ -5070,6 +5070,7 @@ It's a small architectural victory: *one source of truth, multiple outputs, and 
 :export_hugo_bundle: 2026-12-02-migrating-from-notion-to-obsidian
 :export_file_name: index
 :custom_id: migrating-from-notion-to-obsidian
+:export_hugo_custom_front_matter: :featureimage img/generated/2026-12-02-migrating-from-notion-to-obsidian.webp
 :END:
 #+begin_description
 A few notes on moving my digital filing cabinet from Notion to Obsidian, and the plugins I have settled on for now.
