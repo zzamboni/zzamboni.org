@@ -5176,7 +5176,15 @@ My /File In Obsidian/ shortcut accepts shared content and dispatches it to the s
 - For text, run the script with input type /Text/.
 - Otherwise, run the script with input type /Files or Images/.
 
-Each branch calls the same =Archive to Obsidian= script, with the appropriate typed input. I enable /Open When Run/ for the Scriptable actions, since the current implementation uses an interactive title dialog and a file bookmark created in the Scriptable app. Running everything invisibly in the background would be nice, but for now I prefer the reliable implementation.
+Each branch calls the same =Archive to Obsidian= script, with the appropriate typed input. I use the following settings on all three /Run Script/ actions:
+
+- /Open When Run/: enabled, since the current implementation uses an interactive title dialog and a file bookmark created in the Scriptable app.
+- /Allow Long Running/: enabled, otherwise the action can time out while I am editing the title. On my iOS version this also produces a brief progress indicator in the Dynamic Island, which I have decided to live with.
+- /Show When Run/: disabled. I tested this and the Scriptable title dialog still works; there is no need to enable this option.
+
+To avoid leaving Scriptable in the foreground after archiving, I use /Get Current App/ at the beginning of the shortcut and save its result in a variable. After the outermost /End If/, I use /Open App/ with that variable. This returns me to the app from which I shared the content, while the success notification appears independently. Opening Obsidian is entirely optional.
+
+I also enabled /Allow Sharing Large Amounts of Data/ under Settings → Apps → Shortcuts → Advanced as a precaution for large attachments, although I have not established that it is necessary. If Scriptable's scripts disappear when away from Wi-Fi, check that iCloud Drive is enabled under Settings → Cellular: disabling it was the cause in my case.
 
 **** Opening the archived note
 
