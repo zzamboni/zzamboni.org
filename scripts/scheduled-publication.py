@@ -60,8 +60,9 @@ def due_posts(inventory, sitemap, since, now):
 
 def inventory(now):
     return subprocess.run(
-        ["hugo", "list", "published", "--environment", "production", "--baseURL",
-         f"https://{HOST}/", "--clock", now.isoformat()],
+        ["hugo", "list", "published", "--environment", "production",
+         "--clock", now.isoformat()],
+        env={**os.environ, "HUGO_BASEURL": f"https://{HOST}/"},
         check=True, capture_output=True, text=True, timeout=180,
     ).stdout
 

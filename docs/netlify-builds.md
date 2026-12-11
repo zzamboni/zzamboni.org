@@ -254,3 +254,22 @@ site across a Zurich publication boundary. It never calls Netlify. Verify
 the first real scheduled publication against the production deploy log, the
 article URL and the subsequent no-op check. Normal pushes and draft/staging
 on-demand hooks remain unchanged.
+
+### Testing on staging before activation
+
+Pull staging, install the pinned tools with mise, and run the two commands
+above. No Netlify credentials are needed for the simulated integration test;
+it constructs its own temporary content and sitemap, without changing the
+checkout. The expected results are zero due articles before publication and
+one due article afterwards. The final test deliberately rejects an apply
+request with simulated inputs (an argument error here is expected).
+
+For a real content preview, use a temporary test article on staging with a
+future date and draft = false. Run hugo list future, and use normal local
+serve versus serve-drafts to check exclusion/inclusion. To test the actual
+staging Netlify deployment, use its existing on-demand build hook once
+before and once after the chosen publication time; remove the test article
+before promoting staging. This is optional and consumes staging build minutes.
+The scheduler deliberately cannot request a deployment from staging. A manual
+workflow dispatch becomes available after promotion to the default branch;
+for now use the push-triggered validation job or the local fixture tests.

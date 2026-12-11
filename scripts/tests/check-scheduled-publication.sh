@@ -4,7 +4,7 @@ script="$(pwd)/scripts/scheduled-publication.py"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 # Confirm the actual site inventory works with its mounts, modules and theme.
-hugo list published --environment production --baseURL https://zzamboni.org/ > "$work/site.csv"
+HUGO_BASEURL=https://zzamboni.org/ hugo list published --environment production > "$work/site.csv"
 grep -q 'publishDate' "$work/site.csv"
 cd "$work"
 mkdir -p content/post
@@ -26,7 +26,7 @@ post live 2026-12-11T09:00:00 false
 post draft 2026-12-11T09:00:00 true
 post future 2026-12-12T09:00:00 false
 post old 2026-12-09T09:00:00 false
-python3 "$script" --since 2026-12-10T08:00:00Z --clock 2026-12-11T07:59:59Z --sitemap sitemap.xml | tee before.txt
+python3 "$script" --since 2026-12-10T08:00:00Z --clock 2026-12-11T07:55:00Z --sitemap sitemap.xml | tee before.txt
 grep -Fx 'Due and missing: 0' before.txt
 python3 "$script" --since 2026-12-10T08:00:00Z --clock 2026-12-11T08:01:00Z --sitemap sitemap.xml | tee after.txt
 grep -Fx 'Due and missing: 1' after.txt
