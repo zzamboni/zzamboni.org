@@ -1,0 +1,71 @@
+name: Scheduled article publication
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check only; never request a build
+        type: boolean
+        default: true
+  push:
+    branches: [staging, main]
+    paths:
+      - '.github/workflows/scheduled-publication.yml'
+      - 'scripts/scheduled-publication.py'
+      - 'scripts/tests/test_scheduled_publication.py'
+      - 'scripts/tests/check-scheduled-publication.sh'
+      - 'mise.toml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-publication
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: jdx/mise-action@v3
+      - name: Test publication detector
+        run: python3 -m unittest discover -s scripts/tests -p test_scheduled_publication.py -v
+      - name: Exercise pinned Hugo with simulated dates
+        run: bash scripts/tests/check-scheduled-publication.sh
+
+  check:
+    if: >-
+      (github.event_name == 'workflow_dispatch' &&
+       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging')) ||
+      (github.event_name == 'schedule' && github.ref == 'refs/heads/main' &&
+       vars.SCHEDULED_PUBLICATION_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: jdx/mise-action@v3
+      - name: Check for due articles
+        env:
+          SCHEDULED_PUBLICATION_ENABLED: ${{ vars.SCHEDULED_PUBLICATION_ENABLED }}
+          NETLIFY_PRODUCTION_SITE_ID: ${{ vars.NETLIFY_PRODUCTION_SITE_ID }}
+          NETLIFY_PUBLICATION_API_TOKEN: ${{ secrets.NETLIFY_PUBLICATION_API_TOKEN }}
+          NETLIFY_PRODUCTION_BUILD_HOOK: ${{ secrets.NETLIFY_PRODUCTION_BUILD_HOOK }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" == refs/heads/main && "$SCHEDULED_PUBLICATION_ENABLED" == true && "$DRY_RUN" != true ]]; then
+            python3 scripts/scheduled-publication.py --apply | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            python3 scripts/scheduled-publication.py | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

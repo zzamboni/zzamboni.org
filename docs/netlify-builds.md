@@ -195,3 +195,62 @@ To verify the configuration, push a staging-only change and confirm the
 ordinary Netlify build is skipped; then trigger **Build staging site** from
 Pages CMS or GitHub Actions and confirm the staging deployment updates.
 This verification intentionally consumes one staging build.
+
+## Scheduled article publication
+
+Finished posts can be exported with a future date. In Org, change the heading
+to DONE and set EXPORT_DATE (an Org timestamp is recommended), export with
+ox-hugo, and inspect the resulting Markdown: draft must not be true and the
+effective Hugo publication date must be in the future. Hugo's default date-to-publishDate fallback applies when no explicit publication
+date is present. Check with `hugo list future`.
+Production still excludes drafts and future content. Draft builds and
+`mise run serve-drafts` include both. Draft site refreshes remain on demand.
+
+The Scheduled article publication workflow checks at minute 17 of each hour
+(UTC; Hugo interprets zoneless front matter in Europe/Zurich), and can be run
+manually in dry-run mode. The detector uses `hugo list published` in production
+configuration, compares regular post pages with effective publication dates
+between the currently published production deploy's creation time and now,
+and checks their absence from that deploy's immutable sitemap. This avoids
+triggering builds for historical posts deliberately missing from the sitemap.
+It covers Org exports and the mounted post sources. It does not attempt to
+repair arbitrary missing content dated before the current deployment.
+
+If due posts are found, live mode checks the production identity and hook's
+site/branch, checks again that the published deploy has not changed, and
+defers when a deploy is running or production is locked. All due posts share
+one build-hook request. No POST retries; an unsuccessful scheduled build can
+be retried on the next check, with a circuit breaker after two failed builds
+with the scheduled trigger title since the last published deploy. Investigate
+and run a normal production build to reset the window. The deploy list check
+covers the latest 100 deploys; external deploys can still race the hook in the
+small interval after checking. API, unexpected sitemap or inventory errors
+fail closed. Hook acceptance is not confirmation of publication.
+
+### One-time activation (after promoting to main)
+
+1. In the production Netlify project (zzamboni, https://zzamboni.org), create
+   a build hook targeting main. Do not reuse the draft or staging hook.
+2. Add GitHub Actions repository secret NETLIFY_PRODUCTION_BUILD_HOOK with its
+   URL, and NETLIFY_PUBLICATION_API_TOKEN with a Netlify token able to read
+   the production project's metadata, deploys and build hooks. Use the
+   least-privileged token available; rotate or revoke when no longer needed.
+3. Add Actions repository variable NETLIFY_PRODUCTION_SITE_ID with
+   e5ae9eeb-01ec-4b37-90ad-2f4b3877a7d6 (production project ID).
+4. With SCHEDULED_PUBLICATION_ENABLED unset, manually run the workflow on
+   main with dry_run checked. Inspect the result and verify the immutable
+   sitemap is accessible. Scheduled jobs are skipped until enabled.
+5. Set Actions repository variable SCHEDULED_PUBLICATION_ENABLED to true.
+   Unset or change it to disable automatic requests. Manual runs default to
+   dry run; staging can never request a production build. GitHub only
+   discovers scheduled/manual workflows from the default branch.
+
+Staging/main pushes touching the detector run the fixture checks without any
+Netlify credentials or deployments. For local validation, run
+`python3 -m unittest discover -s scripts/tests -p test_scheduled_publication.py -v`
+and `bash scripts/tests/check-scheduled-publication.sh` with the pinned tools
+installed. The latter tests the actual site's inventory and a tiny simulated
+site across a Zurich publication boundary. It never calls Netlify. Verify
+the first real scheduled publication against the production deploy log, the
+article URL and the subsequent no-op check. Normal pushes and draft/staging
+on-demand hooks remain unchanged.
