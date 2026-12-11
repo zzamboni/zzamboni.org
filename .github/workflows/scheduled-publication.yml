@@ -44,7 +44,7 @@ jobs:
   check:
     if: >-
       (github.event_name == 'workflow_dispatch' &&
-       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging')) ||
+       github.ref == 'refs/heads/main') ||
       (github.event_name == 'schedule' && github.ref == 'refs/heads/main' &&
        vars.SCHEDULED_PUBLICATION_ENABLED == 'true')
     runs-on: ubuntu-latest

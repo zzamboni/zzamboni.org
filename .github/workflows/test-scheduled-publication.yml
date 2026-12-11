@@ -1,0 +1,46 @@
+name: Test scheduled publication on staging
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check only (uncheck to request a staging build if an article is due)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-publication
+  cancel-in-progress: false
+
+jobs:
+  check-staging:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out staging implementation
+        uses: actions/checkout@v7
+        with:
+          ref: staging
+          submodules: recursive
+          persist-credentials: false
+      - uses: jdx/mise-action@v3
+      - name: Check staging for due articles
+        env:
+          NETLIFY_PUBLICATION_API_TOKEN: ${{ secrets.NETLIFY_PUBLICATION_API_TOKEN }}
+          NETLIFY_STAGING_BUILD_HOOK: ${{ secrets.NETLIFY_STAGING_BUILD_HOOK }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$NETLIFY_PUBLICATION_API_TOKEN" ]]; then
+            echo "::error::Set NETLIFY_PUBLICATION_API_TOKEN in repository Actions secrets."
+            exit 1
+          fi
+          args=(--target staging)
+          if [[ "$DRY_RUN" == false ]]; then
+            args+=(--apply)
+          fi
+          python3 scripts/scheduled-publication.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

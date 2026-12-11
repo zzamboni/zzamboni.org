@@ -160,13 +160,13 @@ See the [Pages CMS actions documentation](https://pagescms.org/docs/configuratio
 
 ## On-demand staging builds
 
-The staging Netlify project uses `NETLIFY_ON_DEMAND=true` in its build
+The staging branch deployment of the zzamboni Netlify project uses `NETLIFY_ON_DEMAND=true` in its build
 environment. Like the draft project, ordinary Git-triggered builds are skipped
 by `scripts/netlify-ignore.mjs`. Keep Netlify builds **Active**, not stopped,
 so the build hook can bypass the ignore check. Do not set
 `NETLIFY_FORCE_BUILD=true` persistently, since it takes precedence.
 
-Create a Netlify build hook on the **staging** project targeting the
+Create a Netlify build hook on the **zzamboni** project targeting the
 `staging` branch, and store its URL in the GitHub Actions repository secret
 `NETLIFY_STAGING_BUILD_HOOK`. Do not commit the hook URL. This is distinct
 from the draft site's hook and secret.
@@ -242,7 +242,7 @@ fail closed. Hook acceptance is not confirmation of publication.
    sitemap is accessible. Scheduled jobs are skipped until enabled.
 5. Set Actions repository variable SCHEDULED_PUBLICATION_ENABLED to true.
    Unset or change it to disable automatic requests. Manual runs default to
-   dry run; staging can never request a production build. GitHub only
+   dry run; the staging launcher can never request a production build. GitHub only
    discovers scheduled/manual workflows from the default branch.
 
 Staging/main pushes touching the detector run the fixture checks without any
@@ -270,6 +270,25 @@ serve versus serve-drafts to check exclusion/inclusion. To test the actual
 staging Netlify deployment, use its existing on-demand build hook once
 before and once after the chosen publication time; remove the test article
 before promoting staging. This is optional and consumes staging build minutes.
-The scheduler deliberately cannot request a deployment from staging. A manual
-workflow dispatch becomes available after promotion to the default branch;
-for now use the push-triggered validation job or the local fixture tests.
+### Manual end-to-end staging test
+
+Open Actions > **Test scheduled publication on staging** > Run workflow.
+Select **main** (the launcher lives there for discovery and explicitly checks
+out staging). It uses the same detector as production with --target staging.
+It never receives the production hook or enables the production scheduler.
+
+The staging URL is a branch deploy of the production Netlify project, not
+a separate project. The detector uses the latest ready staging branch deploy,
+not the site's main published_deploy; it verifies its immutable sitemap
+against the branch alias. The API token must be set as the repository secret
+NETLIFY_PUBLICATION_API_TOKEN. The existing NETLIFY_STAGING_BUILD_HOOK secret
+is reused and verified against the project's hooks and the staging branch.
+No site ID variable is needed for this test.
+
+With dry_run checked (default), the workflow reports due posts without any
+build. Uncheck dry_run to allow one staging hook request if posts are due.
+Set the test article to a fresh future date, manually deploy staging before
+that date, run the dry-run before and after the date, then run with dry_run
+unchecked after the date. After the resulting deploy completes, run again
+and confirm zero due posts. Do not promote the temporary test article.
+The production scheduler remains disabled until separately enabled.

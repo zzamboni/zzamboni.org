@@ -1,6 +1,8 @@
 import importlib.util
 from pathlib import Path
 import unittest
+from unittest.mock import patch
+from datetime import datetime
 
 spec = importlib.util.spec_from_file_location("scheduled", Path(__file__).resolve().parents[1] / "scheduled-publication.py")
 scheduled = importlib.util.module_from_spec(spec)
@@ -42,14 +44,15 @@ class PublicationTests(unittest.TestCase):
             scheduled.due_posts(HEADER + row("/post/a/", "2026-12-11T09:00:00"), set(), SINCE, NOW)
 
     def test_deploy_guards(self):
-        published = {"created_at": SINCE.isoformat()}
+        published = {"created_at": SINCE.isoformat(), "branch": "main"}
         self.assertIsNone(scheduled.blocked([{"state": "ready"}], published))
         self.assertIsNotNone(scheduled.blocked([{"state": "building"}], published))
         self.assertIsNotNone(scheduled.blocked([{"state": "unknown"}], published))
         self.assertIsNotNone(scheduled.blocked([], {**published, "locked": True}))
-        failure = {"state": "error", "title": scheduled.TITLE, "created_at": NOW.isoformat()}
+        failure = {"state": "error", "title": scheduled.TITLE, "created_at": NOW.isoformat(), "branch": "main"}
         self.assertIsNone(scheduled.blocked([failure], published))
         self.assertIsNotNone(scheduled.blocked([failure, failure], published))
+        self.assertIsNone(scheduled.blocked([failure, {**failure, "branch": "staging"}], published))
 
     def test_production_identity(self):
         deploy = {"id": "abc", "state": "ready", "branch": "main", "context": "production",
@@ -61,6 +64,65 @@ class PublicationTests(unittest.TestCase):
             scheduled.published_deploy({**site, "custom_domain": "draft.example"})
         with self.assertRaises(ValueError):
             scheduled.published_deploy({**site, "published_deploy": {**deploy, "links": {"permalink": "https://evil.example"}}})
+
+    def test_staging_identity(self):
+        site = {"id": scheduled.SITE_ID, "name": "zzamboni", "custom_domain": "zzamboni.org",
+                "build_settings": {"repo_branch": "main"}}
+        deploy = {"id": "abc", "site_id": scheduled.SITE_ID, "state": "ready", "branch": "staging",
+                  "context": "branch-deploy", "created_at": SINCE.isoformat(),
+                  "links": {"permalink": "https://abc--zzamboni.netlify.app"}}
+        main = {**deploy, "id": "def", "branch": "main", "context": "production"}
+        failed = {**deploy, "id": "123", "state": "error", "created_at": NOW.isoformat()}
+        self.assertEqual(scheduled.staging_deploy(site, [main, failed, deploy])["id"], "abc")
+        with self.assertRaises(ValueError):
+            scheduled.staging_deploy(site, [main, failed])
+        with self.assertRaises(ValueError):
+            scheduled.staging_deploy({**site, "id": "wrong"}, [deploy])
+
+    def test_staging_sitemap(self):
+        xml = f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://{scheduled.STAGING_HOST}/</loc></url></urlset>'
+        self.assertEqual(scheduled.sitemap_paths(xml, (scheduled.HOST, scheduled.STAGING_HOST)), {"/"})
+        with self.assertRaises(ValueError):
+            scheduled.sitemap_paths(xml)
+
+    def test_staging_apply_guard(self):
+        env = {"GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "schedule"}
+        with patch.dict(scheduled.os.environ, env, clear=True), patch.object(scheduled.sys, "argv", ["script", "--target", "staging", "--apply"]):
+            with self.assertRaises(SystemExit):
+                scheduled.main()
+
+    def test_staging_manual_pipeline(self):
+        env = {"GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "workflow_dispatch",
+               "GITHUB_WORKFLOW_REF": "zzamboni/zzamboni.org/.github/workflows/test-scheduled-publication.yml@refs/heads/main",
+               "NETLIFY_PUBLICATION_API_TOKEN": "token",
+               "NETLIFY_STAGING_BUILD_HOOK": "https://api.netlify.com/build_hooks/test"}
+        deploy = {"id": "abc", "immutable_url": "https://abc--zzamboni.netlify.app",
+                  "created_at": SINCE.isoformat(), "branch": "staging"}
+        xml = f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE}/</loc></url></urlset>'.encode()
+        data = HEADER + row("/post/due/")
+        for apply, inventory, hook_branch, expected_posts in [
+            (False, data, "staging", 0), (True, HEADER, "staging", 0),
+            (True, data, "staging", 1), (True, data, "main", 0),
+        ]:
+            with self.subTest(apply=apply, hook_branch=hook_branch, due=bool(inventory != HEADER)):
+                argv = ["script", "--target", "staging"] + (["--apply"] if apply else [])
+                hook = {"url": env["NETLIFY_STAGING_BUILD_HOOK"], "branch": hook_branch}
+                with patch.dict(scheduled.os.environ, env, clear=True), patch.object(scheduled.sys, "argv", argv), \
+                        patch.object(scheduled, "datetime", wraps=datetime) as clock, \
+                        patch.object(scheduled, "current_deploy", return_value=deploy), \
+                        patch.object(scheduled, "inventory", return_value=inventory), \
+                        patch.object(scheduled, "api", side_effect=[[hook], []]), \
+                        patch.object(scheduled, "request", return_value=xml) as request:
+                    clock.now.return_value = NOW
+                    if apply and hook_branch == "main":
+                        with self.assertRaises(ValueError):
+                            scheduled.main()
+                    else:
+                        scheduled.main()
+                    posts = [c for c in request.call_args_list if c.kwargs.get("data") is not None]
+                    self.assertEqual(len(posts), expected_posts)
+                    if posts:
+                        self.assertIn("trigger_branch=staging", posts[0].args[0])
 
 
 if __name__ == "__main__":
