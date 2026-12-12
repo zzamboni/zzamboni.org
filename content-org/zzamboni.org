@@ -45,6 +45,7 @@ This file is the source for all new and updated content on [[http://zzamboni.org
     - [[#books-section][Books section]]
     - [[#code-section][Code section]]
 - [[#ideas][Ideas]]
+  - [[#testing-automated-publication][Testing automated publication]]
 - [[#posts][Posts]]
   - [[#literate-configurations][Literate configurations]]
     - [[#my-doom-emacs-configuration-with-commentary][My Doom Emacs configuration, with commentary]]
@@ -543,7 +544,20 @@ A comic-summarizing utility. Modular and extensible. It's one of my oldest open-
 :END:
 
 Ideas for new blog posts and posts in progress.
+** DONE Testing automated publication
+:PROPERTIES:
+:ID: 9ad13ab3-ee4e-4cec-9cc5-3e3fcb90a966
+:export_hugo_bundle: 2026-12-12-testing-automated-publication
+:export_file_name: index
+:custom_id: testing-automated-publication
+:export_hugo_custom_front_matter: :featured_image /images/tram-zurich.jpg
+:export_date: [2026-12-12 Sat 20:15]
+:END:
+#+BEGIN_DESCRIPTION
+This is a test of the automated publication workflow.
+#+END_DESCRIPTION
 
+Test one two three.
 * Posts
 :PROPERTIES:
 :export_hugo_section: post
