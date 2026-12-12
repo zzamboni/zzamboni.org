@@ -8,7 +8,7 @@ run = "HUGO_PARAMS_DEPLOYMENTBANNER=local HUGO_PARAMS_SHOWBUILDTIMESTAMP=true hu
 
 [tasks.serve-drafts]
 description = "Build and serve the site locally"
-run = "HUGO_PARAMS_DEPLOYMENTBANNER=local HUGO_PARAMS_SHOWBUILDTIMESTAMP=true hugo serve -D --navigateToChanged"
+run = "HUGO_PARAMS_DEPLOYMENTBANNER=local HUGO_PARAMS_SHOWBUILDTIMESTAMP=true hugo serve -D -F --navigateToChanged"
 
 [tasks.blowfish-upgrade]
 description = "Update stable Blowfish and supported Hugo, with override review"
