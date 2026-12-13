@@ -206,9 +206,10 @@ date is present. Check with `hugo list future`.
 Production still excludes drafts and future content. Draft builds and
 `mise run serve-drafts` include both. Draft site refreshes remain on demand.
 
-The Scheduled article publication workflow checks at minute 17 of each hour
-(UTC; Hugo interprets zoneless front matter in Europe/Zurich), and can be run
-manually in dry-run mode. The detector uses `hugo list published` in production
+The Scheduled article publication workflow has a native GitHub cron fallback
+at minutes 17 and 47 of each hour (UTC; Hugo interprets zoneless front matter
+in Europe/Zurich). It can also be dispatched manually or by the Netlify
+scheduler described below. Manual dispatch defaults to dry-run mode. The detector uses `hugo list published` in production
 configuration, compares regular post pages with effective publication dates
 between the currently published production deploy's creation time and now,
 and checks their absence from that deploy's immutable sitemap. This avoids
@@ -292,3 +293,58 @@ that date, run the dry-run before and after the date, then run with dry_run
 unchecked after the date. After the resulting deploy completes, run again
 and confirm zero due posts. Do not promote the temporary test article.
 The production scheduler remains disabled until separately enabled.
+
+### Independent Netlify scheduler
+
+The scheduled function `netlify/functions/publication-scheduler.mjs` dispatches
+the existing GitHub workflow at minutes 7, 22, 37 and 52 of every hour (UTC).
+This bypasses GitHub's unreliable cron event delivery, not the runner or the
+existing publication detector. No direct Netlify build request is made by
+this function. No new dependencies are required.
+
+Activation in the **zzamboni** Netlify project (not draft-zzamboni):
+
+1. Create a fine-grained GitHub personal access token restricted to
+   zzamboni/zzamboni.org, with repository Actions read/write permission
+   and an appropriate expiration. Content write access is not required.
+   Actions write is repository-wide, not limited to a single workflow.
+2. In Netlify environment variables, add PUBLICATION_GITHUB_TOKEN (secret)
+   with the token, PUBLICATION_CRON_ENABLED=true, and
+   PUBLICATION_CRON_DRY_RUN=true. Scope all three to Functions and the
+   Production deploy context only. Do not put credentials in Git.
+3. Deploy the new code and variables together where practical. Environment
+   variable changes require a new deploy. Confirm the function has a
+   Scheduled badge and a next execution time on the Functions page.
+4. On the published production deployment, use Run now. The function log
+   should show an accepted dispatch and, on API version 2026-03-10,
+   the returned workflow run URL. Check that GitHub's corresponding
+   workflow_dispatch run succeeds without requesting a build. The
+   scheduler cannot dispatch from branch deploys, previews, unpublished
+   deploys or the separate draft project, even if manually invoked.
+5. Confirm at least one automatic invocation in the function logs. Then
+   set PUBLICATION_CRON_DRY_RUN=false and redeploy to enable publication.
+   The existing GitHub SCHEDULED_PUBLICATION_ENABLED=true remains required.
+6. Once Netlify scheduling is reliable, set GitHub Actions repository
+   variable SCHEDULED_PUBLICATION_GITHUB_CRON_ENABLED=false to skip native
+   cron checks. Unset it or set true to restore the fallback. Native cron
+   events may still appear as skipped runs; manual and external dispatch
+   remain available. Disable the separate diagnostic heartbeat workflow
+   when no longer needed.
+
+The function logs invocation and skip/dispatch outcomes without logging
+tokens or response bodies. There is a 15-second request timeout and no
+automatic POST retry. An accepted request does not establish workflow
+success or publication. Both trigger paths share GitHub workflow concurrency
+and the existing Netlify deploy safeguards. During overlap there may be
+extra checks, so disable the fallback once the new scheduler is verified.
+
+Disable PUBLICATION_CRON_ENABLED and redeploy to stop Netlify dispatches.
+For an immediate stop to publication from either scheduler, set the GitHub
+SCHEDULED_PUBLICATION_ENABLED variable to false (in-flight jobs may still
+complete). Revoke the dedicated GitHub token if necessary.
+
+Local no-network tests: `node --test scripts/tests/publication-scheduler.test.mjs`.
+The publication validation workflow also runs these tests on relevant pushes.
+
+References: [Netlify Scheduled Functions](https://docs.netlify.com/build/functions/scheduled-functions/)
+and [GitHub workflow dispatch API](https://docs.github.com/en/rest/actions/workflows?apiVersion=2026-03-10#create-a-workflow-dispatch-event).
