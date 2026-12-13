@@ -11,8 +11,8 @@
 #+macro: updatetime {{{time(%B %e\, %Y)}}}
 #+macro: leanpubbook #+hugo: {{< leanpubbook book="$1" $2 >}}
 #+macro: icon @@hugo:{{< icon $1 >}}@@
-#+macro: feature @@hugo:{{< feature icon="$1" title="$2" url="$3" label="$4" />}}@@
-#+macro: shortcut @@hugo:{{< feature icon="$1" title="$2" url="https://www.icloud.com/shortcuts/$3" label="Get Shortcut" />}}@@
+#+macro: feature @@hugo:{{< feature icon="$1" title="$2" url="$3" label="$4" image="$5" />}}@@
+#+macro: shortcut @@hugo:{{< shortcut icon="$1" title="$2" url="https://www.icloud.com/shortcuts/$3" image="$4" />}}@@
 
 # The zz/* functions used in the macros are defined in my Emacs configuration:
 # https://github.com/zzamboni/dot-emacs/blob/master/init.org
@@ -3592,8 +3592,8 @@ In [[#using-pages-cms-alongside-org-mode-and-hugo][a previous post]], I describe
 To achieve this, I built two [[https://support.apple.com/guide/shortcuts/welcome/ios][iOS Shortcuts]] that send links and photos to corresponding custom [[https://docs.netlify.com/build/functions/overview/][Netlify Functions]]. The functions create files in GitHub, from where Hugo and Blowfish render them like any other post. The Shortcuts are linked below. 
 
 #+begin_feature-grid
-{{{shortcut(link,Post Link,cad708218dd348598a43ba394e7f75b5)}}}
-{{{shortcut(image,Post Photos,437c4651085e42da9b465c3f0d2857da)}}}
+{{{shortcut(link,Post Link,cad708218dd348598a43ba394e7f75b5,/img/shortcut-icons/post-link.png)}}}
+{{{shortcut(image,Post Photos,437c4651085e42da9b465c3f0d2857da,/img/shortcut-icons/post-photos.png)}}}
 #+end_feature-grid
 
 #+begin_note
@@ -5103,37 +5103,52 @@ A couple of demonstrative screenshots for my "Cars" database in Notion and in Ob
 #+caption: Car database view in Obsidian
 [[attachment:cars-obsidian.png]]
 
-*** DRAFT Building an iOS Share Sheet integration for Obsidian with Scriptable :obsidian:ios:scriptable:shortcuts:automation:howto:
+*** DONE Building an iOS Share Sheet integration for Obsidian with Scriptable :obsidian:ios:scriptable:shortcuts:automation:howto:
 :PROPERTIES:
-:export_date: <2026-12-01 Tue>
+:export_date: [2026-12-13 Sun 17:00]
 :export_hugo_bundle: 2026-12-01-obsidian-ios-share-sheet-scriptable
 :export_file_name: index
 :custom_id: obsidian-ios-share-sheet-scriptable
 :export_hugo_custom_front_matter: :featureimage img/generated/2026-12-01-obsidian-ios-share-sheet-scriptable.webp
+:ID:       1f26bc09-5091-4056-acda-31dafee79bb3
 :END:
 #+begin_description
-How I built a Share Sheet action to archive documents, images, links and text directly into my Obsidian vault, using Scriptable for the implementation and two small iOS shortcuts for the integration.
+How I built a Share Sheet action to archive documents, images, links and text directly from iOS into my Obsidian vault.
 #+end_description
 
-As part of moving my digital filing cabinet to [[https://obsidian.md/][Obsidian]], I wanted to preserve one of the most important aspects of my previous setup: being able to file something away from my phone with as little friction as possible. A PDF invoice, a screenshot, a webpage or a piece of text should all be equally easy to archive.
+As part of moving my digital filing cabinet to [[https://obsidian.md/][Obsidian]], I wanted to preserve (and improve) one of the most important aspects of my previous setup: being able to file something from my phone with as little friction as possible. Whether it's a PDF invoice, a screenshot, a webpage or a piece of text, they should all be equally easy to archive.
 
-I now have a single action called /File In Obsidian/ in the iOS Share Sheet. I select it, edit the suggested title if necessary, and the document is filed in my vault. A notification confirms that the operation succeeded, and tapping it opens the newly created note in Obsidian. My existing vault synchronization takes care of getting it to my other devices.
+To this effect, I built a single action called /File In Obsidian/ in the iOS Share Sheet: I select it, edit the suggested title if necessary, and the document is filed in my vault. A notification confirms that the operation succeeded, and tapping it opens the newly created note in Obsidian. My existing vault synchronization mechanism takes care of getting it to my other devices.
 
-Getting there required a surprising amount of plumbing, but the resulting setup is quite simple to use and, more importantly, to maintain.
+Getting there required setting up some plumbing, but the resulting setup is quite simple to use and to maintain.
 
-**** Why Scriptable?
+#+attr_shortcode: :figureClass grid-w25
+#+begin_gallery
+#+caption: Sharing a PDF file to Obsidian: sharing sheet
+[[attachment:obsidian-sharing-1.png]]
+#+caption: Sharing a PDF file to Obsidian: entering the title
+[[attachment:obsidian-sharing-2.png]]
+#+caption: Sharing a PDF file to Obsidian: click notification to open new note in Obsidian
+[[attachment:obsidian-sharing-3.png]]
+#+caption: Sharing a PDF file to Obsidian: new note in Obsidian
+[[attachment:obsidian-sharing-4.png]]
+#+end_gallery
 
-I could implement much of this in [[https://support.apple.com/guide/shortcuts/welcome/ios][Shortcuts]], but as the logic grew, I wanted something I could edit on my computer, keep under version control and update without rearranging a collection of graphical actions on my phone.
+**** Using Scriptable
 
-[[https://scriptable.app/][Scriptable]] lets me write JavaScript on iOS and provides APIs for working with files, presenting dialogs, receiving shared content and scheduling notifications. I already use it for some home-screen widgets, so I added the archiving script to my [[https://github.com/zzamboni/scriptable-widgets][Scriptable repository]].
+Much of this would be doable with default [[https://support.apple.com/guide/shortcuts/welcome/ios][Shortcuts]], but I've always disliked that Shortcuts require graphical editing. Particularly as the logic grows, I find it much easier to edit the code on my computer. [[https://scriptable.app/][Scriptable]] lets me write JavaScript on iOS and provides APIs for working with files, presenting dialogs, receiving shared content and scheduling notifications. I already use it for some home-screen widgets, so I added the archiving script to my [[https://github.com/zzamboni/scriptable-widgets][Scriptable repository]].
 
-The division of responsibilities is straightforward: Shortcuts handles the iOS integration, Scriptable handles the archiving logic, and Obsidian handles the resulting notes. There is no server or Obsidian plugin required for the capture itself.
+A couple of simple Shortcuts are needed for iOS integration, but Scriptable handles all the archiving logic, and Obsidian handles the resulting notes. There is no server or Obsidian plugin required for the capture itself.
 
 **** What the script does
 
-The complete implementation is in [[https://github.com/zzamboni/scriptable-widgets/blob/main/scripts/Archive%20to%20Obsidian.js][Archive to Obsidian.js]]. It accepts files, images, URLs and plain text, suggests a title based on the input, and prompts me to confirm or edit it.
+The complete implementation is in [[https://github.com/zzamboni/scriptable-widgets/blob/main/scripts/Archive to Obsidian.js][Archive to Obsidian.js]]. It accepts files, images, URLs and plain text, suggests a title based on the input, and prompts the user to confirm or edit it.
 
-I keep the following configuration at the top of the script:
+#+begin_tip
+If you already have Scriptable installed, you can download the script from [[https://github.com/zzamboni/scriptable-widgets/releases/download/v2026-12-13/Archive.to.Obsidian.scriptable][Archive to Obsidian.scriptable]] and then share the downloaded file with Scriptable to install it.
+#+end_tip
+
+The following configuration block is at the top of the script:
 
 #+begin_src javascript
 const CONFIG = {
@@ -5148,47 +5163,50 @@ const CONFIG = {
 };
 #+end_src
 
-The bookmark gives Scriptable access to the root of my vault. The script creates a Markdown note in =Document Archive=, saves any attachments in =Attachments=, and inserts relative Markdown links (or embeds for supported media). It preserves the original format of shared files and avoids saving an image twice when iOS supplies both an image and a file representation.
+The bookmark gives Scriptable access to the root of my vault (more details below). The script creates a Markdown note in =Document Archive=, saves any attachments in =Attachments=, and inserts relative Markdown links (or embeds for supported media). It preserves the original format of shared files.
 
-For example, a PDF might produce the following note, named =2026-12-01 Electricity bill.md=:
+For example, a PDF might produce the following note, named =2026-12-13 Electricity bill.md=:
 
 #+begin_src markdown
 ---
-Created: 2026-12-01T17:00:00
-Updated: 2026-12-01T17:00:00
+Created: 2026-12-13T15:03:28
+Updated: 2026-12-13T15:03:28
 ---
 
-![2026-12-01 Electricity bill - invoice.pdf](../Attachments/2026-12-01%20Electricity%20bill%20-%20invoice.pdf)
+![2026-12-13 Electricity bill.pdf](../Attachments/2026-12-13%20Electricity%20bill.pdf)
 #+end_src
 
-The timestamps are explicit note properties rather than filesystem timestamps. This is useful for my archive because I can sort notes by their creation or update date without depending on modification times surviving synchronization.
-
-The script also handles filename collisions, attempts to remove copied attachments if archiving fails, and has an optional debug mode. None of this logic needs to be duplicated in Shortcuts.
+The script also handles filename collisions, attempts to remove copied attachments if archiving fails, and has an optional debug mode.
 
 **** Connecting it to the Share Sheet
 
-Scriptable has a native Share Sheet action, but it requires me to select /Run Script/ and then choose the script. I wanted a dedicated action instead.
+Scriptable has a native Share Sheet action, but it requires selecting first /Run Script/ and then choosing the script. I wanted a dedicated action for reduced friction, which resulted in the need for the first integration shortcut.
 
-My /File In Obsidian/ shortcut accepts shared content and dispatches it to the same Scriptable script. One complication is that Scriptable's /Run Script/ action expects a particular input type. I tried setting the type dynamically from the shortcut input, but that did not work. The solution was to use a small dispatcher:
+#+begin_feature-grid
+{{{shortcut(,File in Obsidian,3816bf95b7de4dcaae7ab3006c478468,/img/shortcut-icons/file-in-obsidian.png)}}}
+#+end_feature-grid
 
-- Get Type of Shortcut Input.
-- For URLs or Safari webpages, extract the URLs and run the script with input type /URLs/.
-- For text, run the script with input type /Text/.
-- Otherwise, run the script with input type /Files or Images/.
+The /File In Obsidian/ shortcut accepts shared content and dispatches it to the same Scriptable script, passing the input with the appropriate type (Files, URLs, Images, etc.)
 
-Each branch calls the same =Archive to Obsidian= script, with the appropriate typed input. I use the following settings on all three /Run Script/ actions:
+In case you are interested, I use the following settings on all three /Run Script/ actions:
 
-- /Open When Run/: enabled, since the current implementation uses an interactive title dialog and a file bookmark created in the Scriptable app.
-- /Allow Long Running/: enabled, otherwise the action can time out while I am editing the title. On my iOS version this also produces a brief progress indicator in the Dynamic Island, which I have decided to live with.
-- /Show When Run/: disabled. I tested this and the Scriptable title dialog still works; there is no need to enable this option.
-
-To avoid leaving Scriptable in the foreground after archiving, I use /Get Current App/ at the beginning of the shortcut and save its result in a variable. After the outermost /End If/, I use /Open App/ with that variable. This returns me to the app from which I shared the content, while the success notification appears independently. Opening Obsidian is entirely optional.
+- /Open When Run/: enabled, since the current implementation uses an interactive title dialog and a file bookmark created in the Scriptable app. A side effect of this is that Scriptable comes to the front while the script is running (as seen in the second screenshot above), but it sends you back to the original application at the end.
+- /Allow Long Running/: enabled, otherwise the action can time out while I am editing the title. On my iOS version this also produces a brief progress indicator in the Dynamic Island (a seen in the third screenshot above). I haven't found a way to avoid this.
 
 I also enabled /Allow Sharing Large Amounts of Data/ under Settings → Apps → Shortcuts → Advanced as a precaution for large attachments, although I have not established that it is necessary. If Scriptable's scripts disappear when away from Wi-Fi, check that iCloud Drive is enabled under Settings → Cellular: disabling it was the cause in my case.
 
+#+begin_gallery
+#+caption: Settings used for the "Run Script" action in the /File in Obsidian/ Shorcut.
+[[attachment:scriptable-run-settings.png]]
+#+caption: Allow Sharing Large Amount of Data in Shortcuts settings.
+[[attachment:shortcuts-setting-large-data.png]]
+#+caption: Enable iCloud Drive in Cellular settings to prevent Scriptable scripts disappearing when you are not on Wi-Fi.
+[[attachment:cellular-icloud-drive-setting.png]]
+#+end_gallery
+
 **** Opening the archived note
 
-Scriptable's [[https://docs.scriptable.app/notification/][Notification API]] has an =openURL= property, and [[https://help.obsidian.md/uri][Obsidian has a URI scheme]] for opening a particular note. It seemed natural to combine them:
+Scriptable's [[https://scriptable.app/docs/reference/notification/][Notification API]] has an =openURL= property, and [[https://help.obsidian.md/uri][Obsidian has a URI scheme]] for opening a particular note. We combine this to produce a notification that, when tapped, opens the new note in Obsidian:
 
 #+begin_src javascript
 const vaultName = fm.fileName(vault, true);
@@ -5198,11 +5216,15 @@ const obsidianURL = "obsidian://open?vault=" +
   encodeURIComponent(relativePath);
 #+end_src
 
-There was one problem: tapping the notification would sometimes open Obsidian and report that the note did not exist, even though the file had been written successfully. Delaying the notification, even by ten seconds, did not reliably solve it. Trying the absolute filesystem path instead opened Obsidian without opening the note.
+There was one problem with this simple approach: tapping the notification would sometimes open Obsidian and report that the note did not exist, even though the file had been written successfully. Delaying the notification did not reliably solve it. My hypothesis is that Obsidian needs to return to the foreground before it recognizes files created externally.
 
-My working hypothesis is that Obsidian needs to return to the foreground before it recognizes files created externally. Waiting while it is in the background does not necessarily help.
+The solution was another very small shortcut, called /Open Obsidian Note/.
 
-The solution was another very small shortcut, called /Open Obsidian Note/, with three actions:
+#+begin_feature-grid
+{{{shortcut(,Open Obsidian Note,4edd6b021cde4264a0a05f838abb3d8c,/img/shortcut-icons/open-obsidian-note.png)}}}
+#+end_feature-grid
+
+This Shortcut is very simple it only has three actions:
 
 1. Open App: Obsidian.
 2. Wait: 2 seconds.
@@ -5216,7 +5238,7 @@ const launcherURL = "shortcuts://run-shortcut?name=" +
   "&input=text&text=" + encodeURIComponent(obsidianURL);
 #+end_src
 
-The shortcut receives the original URI as text, brings Obsidian to the foreground, waits, and then opens the note. The two levels of URL encoding are intentional: the Obsidian URI is itself a parameter of the Shortcuts URI.
+The shortcut receives the original URI as text, brings Obsidian to the foreground, waits, and then opens the note. 
 
 This works on my phone, and the success notification can once again be delivered immediately.
 
@@ -5226,7 +5248,7 @@ This works on my phone, and the success notification can once again be delivered
 flowchart TD
     A["iOS Share Sheet"] --> B["File In\nObsidian\nshortcut"]
     B --> C["Archive to\nObsidian\n(Scriptable)"]
-    C --> D["Markdown note\nand attachments"]
+    C --> D["New Markdown\nnote and\nattachments"]
     C --> E["Success\nnotification"]
     E -->|"Tap"| F["Open Obsidian\nNote shortcut"]
     F --> G["Open Obsidian"]
@@ -5237,12 +5259,11 @@ flowchart TD
 To reproduce my setup:
 
 1. Install [[https://scriptable.app/][Scriptable]] and [[https://obsidian.md/][Obsidian]], and have a vault accessible on your phone.
-2. Install [[https://raw.githubusercontent.com/zzamboni/scriptable-widgets/main/scripts/Archive%20to%20Obsidian.scriptable][the packaged archiving script]], or copy the JavaScript source into Scriptable.
-3. In Scriptable's settings, create a file bookmark named =ObsidianVault= pointing to the vault root. Adjust the folder names in =CONFIG= if desired. The vault directory name should match the name registered in Obsidian.
-4. Create the /File In Obsidian/ dispatcher shortcut described above, enable it in the Share Sheet and select the supported input types.
-5. Create the /Open Obsidian Note/ launcher shortcut. Its name must match =openNoteShortcut= in the script configuration.
-
-The repository also includes a [[https://github.com/zzamboni/scriptable-widgets/blob/main/Sync%20Widgets.js][Sync Widgets]] utility which downloads my scripts from GitHub and backs up the previous versions before replacing them. I can now edit the archive implementation on my computer, commit the changes, and run the sync utility on my phone. This made the experiments with notification handling particularly easy.
+2. Install the script: download  [[https://github.com/zzamboni/scriptable-widgets/releases/download/v2026-12-13/Archive.to.Obsidian.scriptable][Archive to Obsidian.scriptable]] and share it to Scriptable, or copy the JavaScript source into Scriptable.
+3. In Scriptable's settings, create a file bookmark named =ObsidianVault= pointing to the vault root: /Settings/ -> /File Bookmarks/, then click "+", /Pick Folder/ and navigate to /On my Phone/ -> /Obsidian/ -> Your vault name.
+4.  Adjust the folder names in =CONFIG= (at the top of the script in Scriptable) if desired. The vault directory name should match the name registered in Obsidian.
+5. Download the /File In Obsidian/ dispatcher shortcut described above, enable it in the Share Sheet and select the supported input types.
+6. Download the /Open Obsidian Note/ launcher shortcut. Its name must match =openNoteShortcut= in the script configuration.
 
 **** The end result
 

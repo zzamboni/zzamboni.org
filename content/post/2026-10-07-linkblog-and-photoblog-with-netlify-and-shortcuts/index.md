@@ -16,8 +16,8 @@ In [a previous post]({{< relref "2026-09-28-using-pagescms-alongside-org-and-hug
 To achieve this, I built two [iOS Shortcuts](https://support.apple.com/guide/shortcuts/welcome/ios) that send links and photos to corresponding custom [Netlify Functions](https://docs.netlify.com/build/functions/overview/). The functions create files in GitHub, from where Hugo and Blowfish render them like any other post. The Shortcuts are linked below.
 
 {{< feature-grid >}}
-{{< feature icon="link" title="Post Link" url="https://www.icloud.com/shortcuts/cad708218dd348598a43ba394e7f75b5" label="Get Shortcut" />}}
-{{< feature icon="image" title="Post Photos" url="https://www.icloud.com/shortcuts/437c4651085e42da9b465c3f0d2857da" label="Get Shortcut" />}}
+{{< shortcut icon="link" title="Post Link" url="https://www.icloud.com/shortcuts/cad708218dd348598a43ba394e7f75b5" image="/img/shortcut-icons/post-link.png" />}}
+{{< shortcut icon="image" title="Post Photos" url="https://www.icloud.com/shortcuts/437c4651085e42da9b465c3f0d2857da" image="/img/shortcut-icons/post-photos.png" />}}
 {{< /feature-grid >}}
 
 {{< note >}}
