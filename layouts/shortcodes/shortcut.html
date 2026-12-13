@@ -1,0 +1,32 @@
+{{ $icon := .Get "icon" }}
+{{ $image := .Get "image" }}
+{{ $title := .Get "title" | default "Shortcut" }}
+{{ $url := .Get "url" }}
+
+{{ $imageSrc := "" }}
+{{ if $image }}
+  {{ if or (strings.HasPrefix $image "http://") (strings.HasPrefix $image "https://") (strings.HasPrefix $image "//") }}
+    {{ $imageSrc = $image }}
+  {{ else }}
+    {{ $imagePath := strings.TrimPrefix "/" $image }}
+    {{ $imageResource := .Page.Resources.GetMatch $imagePath }}
+    {{ if not $imageResource }}
+      {{ $imageResource = resources.Get $imagePath }}
+    {{ end }}
+    {{ with $imageResource }}
+      {{ $imageSrc = .RelPermalink }}
+    {{ else }}
+      {{ $imageSrc = $image | relURL }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+<a class="shortcut-card" href="{{ $url | safeURL }}">
+  {{ if $imageSrc }}
+    <img class="nozoom" src="{{ $imageSrc | safeURL }}" alt="" loading="lazy" decoding="async">
+  {{ else if $icon }}
+    <span class="shortcut-card__icon">{{ partial "icon.html" $icon }}</span>
+  {{ end }}
+  <span class="shortcut-card__title">{{ $title | markdownify }}</span>
+  {{ .Inner }}
+</a>

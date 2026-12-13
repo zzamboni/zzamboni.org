@@ -107,6 +107,64 @@
   height: 100%;
 }
 
+/* Compact, Apple-inspired link tiles for iOS Shortcuts. */
+.shortcut-card {
+  box-sizing: border-box;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  justify-self: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: #fff;
+  color: #111827;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.14);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.shortcut-card:hover {
+  color: #111827;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 0.65rem 1.5rem rgba(0, 0, 0, 0.2);
+}
+
+.shortcut-card:focus-visible {
+  outline: 3px solid rgb(var(--color-primary-500));
+  outline-offset: 4px;
+}
+
+.shortcut-card img,
+.shortcut-card__icon {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: none;
+}
+
+.shortcut-card img {
+  object-fit: contain;
+}
+
+.shortcut-card__icon {
+  display: grid;
+  place-items: center;
+  font-size: 3.5rem;
+}
+
+.shortcut-card__title {
+  max-width: 100%;
+  color: #111827;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
 /* .article-link--simple:has(.linky-marker) {
   background: rgba(var(--color-primary-500), 0.05);
   border: 1px solid rgba(var(--color-primary-500), 0.20);
