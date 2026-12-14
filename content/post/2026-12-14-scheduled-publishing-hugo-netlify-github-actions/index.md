@@ -7,9 +7,9 @@ publishDate = 2026-12-14T16:00:00+01:00
 tags = ["blogging", "hugo", "netlify", "github", "automation", "howto"]
 draft = false
 creator = "Emacs (Org mode + ox-hugo)"
+featureimage = "img/generated/2026-12-14-scheduled-publishing-hugo-netlify-github-actions.webp"
 series = ["My website setup"]
 series_order = 16
-featureimage = "img/generated/2026-12-14-scheduled-publishing-hugo-netlify-github-actions.webp"
 +++
 
 I normally publish articles as soon as I finish writing them. But with the holidays coming up, I thought it would be nice to finish a few articles ahead of time and have them published while I am on vacation. Hugo already supports future-dated posts, so how difficult could it be? (Famous last words!)
@@ -92,7 +92,13 @@ After the first night, my Netlify function usage graph looked rather different! 
 
 {{< figure src="netlify-serverless-executions-graph.png" caption="<span class=\"figure-number\">Figure 2: </span>Netlify's serverless executions graph after overnight testing." >}}
 
-So far, the new scheduler has been dispatching the workflow regularly at the expected times. This article will be the first operational test of the scheduler, so if you see it published, it means everything worked as expected.
+So far, the new scheduler has been dispatching the workflow regularly at the expected times. This article will be the first operational test of the scheduler, so if you see it published, it means everything is working as expected.
+
+{{< note title="Update" icon="star" >}}
+It worked! The GitHub workflow output confirms it:
+
+{{< figure src="first-article-publication-check.png" caption="<span class=\"figure-number\">Figure 3: </span>Scheduled publication output when new articles are available for publication." >}}
+{{< /note >}}
 
 If you want to adapt this to your own site, the [build documentation in my repository](https://github.com/zzamboni/zzamboni.org/blob/main/docs/netlify-builds.md#scheduled-article-publication) has the details, including the required secrets, configuration switches and tests.
 

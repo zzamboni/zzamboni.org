@@ -2916,7 +2916,7 @@ In the next posts I will log some of the further configuration I have done in my
 *** Implementation and workflows
 
 **** DONE Reliable scheduled publishing with Hugo, Netlify and GitHub Actions :hugo:netlify:github:automation:howto:
-CLOSED: [2026-12-14 Mon 14:25] SCHEDULED: [2026-12-14 Mon 16:00]
+CLOSED: [2026-12-14 Mon 14:25] SCHEDULED: <2026-12-14 Mon 16:00>
 :PROPERTIES:
 :export_hugo_bundle: 2026-12-14-scheduled-publishing-hugo-netlify-github-actions
 :export_file_name: index
@@ -3013,9 +3013,14 @@ After the first night, my Netlify function usage graph looked rather different! 
 #+caption: Netlify's serverless executions graph after overnight testing.
 [[attachment:netlify-serverless-executions-graph.png]]
 
-So far, the new scheduler has been dispatching the workflow regularly at the expected times. This article will be the first operational test of the scheduler, so if you see it published, it means everything worked as expected.
+So far, the new scheduler has been dispatching the workflow regularly at the expected times. This article will be the first operational test of the scheduler, so if you see it published, it means everything is working as expected.
 
-# TODO: Add the result of the first unattended production publication and, optionally, screenshots of the Netlify usage graph and GitHub execution history.
+#+attr_shortcode: :title Update :icon star
+#+begin_note
+It worked! The GitHub workflow output confirms it:
+#+caption: Scheduled publication output when new articles are available for publication.
+[[attachment:first-article-publication-check.png]]
+#+end_note
 
 If you want to adapt this to your own site, the [[https://github.com/zzamboni/zzamboni.org/blob/main/docs/netlify-builds.md#scheduled-article-publication][build documentation in my repository]] has the details, including the required secrets, configuration switches and tests.
 
