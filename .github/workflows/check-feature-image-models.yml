@@ -22,7 +22,7 @@ jobs:
           python-version: "3.13"
       - name: Install OpenAI SDK
         run: pip install openai pillow pyyaml
-      - name: Verify configured model catalog entries
+      - name: Verify catalog and live text-model compatibility
         id: models
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -40,7 +40,7 @@ jobs:
         run: |
           title="OpenAI feature-image model compatibility check failed"
           existing=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq '.[] | select(.title == "OpenAI feature-image model compatibility check failed") | .number' | head -n 1)
-          body="The weekly model catalog check failed. Review the [workflow run]($RUN_URL) and update FEATURE_IMAGE_MODELS / FEATURE_IMAGE_TEXT_MODELS or the script defaults. This check does not generate images."
+          body="The weekly model compatibility check failed. Review the [workflow run]($RUN_URL) and update FEATURE_IMAGE_MODELS / FEATURE_IMAGE_TEXT_MODELS or the script defaults. It checks catalog visibility and sends minimal Responses API text probes to catch deprecated models. It does not generate images."
           if [[ -n "$existing" ]]; then
             gh issue comment "$existing" --body "$body"
           else
