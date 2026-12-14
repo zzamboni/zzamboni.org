@@ -2931,13 +2931,7 @@ I normally publish articles as soon as I finish writing them. But with the holid
 
 ***** A publication date is not a publishing schedule
 
-In my Org file I can mark a finished article =DONE= and give it a future export date, for example:
-
-#+begin_src org
-:EXPORT_DATE: [2026-12-20 Sun 09:00]
-#+end_src
-
-After exporting with ox-hugo and pushing to GitHub, Hugo will exclude the article from production until that date. The catch is that the site is static: nothing happens when the clock reaches 9 a.m. unless Netlify builds it again.
+In my Org file I can mark a finished article =DONE= and schedule it for a future date. After exporting with ox-hugo and pushing to GitHub, Hugo will exclude the article from production until its publication date. The catch is that the site is static: nothing happens when that time arrives unless Netlify builds it again.
 
 I could rebuild the site periodically, but that would make short work of my monthly allowance of build minutes. Instead, with some help from ChatGPT, I put together a [[https://github.com/zzamboni/zzamboni.org/blob/main/scripts/scheduled-publication.py][Python script]] that runs in [[https://github.com/zzamboni/zzamboni.org/blob/main/.github/workflows/scheduled-publication.yml][GitHub Actions]]. It:
 
@@ -2946,6 +2940,38 @@ I could rebuild the site periodically, but that would make short work of my mont
 - Requests a production build through a Netlify build hook only if there is something new to publish, after checking that there is no deployment in progress and verifying the hook's target.
 
 Several articles becoming due at the same time require only one build. Once they appear in the deployed sitemap, subsequent checks do nothing. The draft site and =mise run serve-drafts= now include future posts as well as drafts, so I can preview scheduled articles.
+
+***** Scheduling an article in Org mode
+
+While testing this very article, I discovered a little wrinkle in my authoring workflow. I initially tried setting =EXPORT_DATE= to a future date, but when I mark an article =DONE=, Org automatically adds a =CLOSED= timestamp with the current time. [[https://ox-hugo.scripter.co/doc/dates/][ox-hugo]] gives that timestamp precedence over =EXPORT_DATE= when generating Hugo's =date= field, so the article would be published immediately!
+
+It turns out there is a much nicer way to do this: use Org's native =SCHEDULED= timestamp (=C-c C-s=, or =M-x org-schedule=). I can keep the =CLOSED= timestamp as a record of when I finished writing, and schedule publication separately. For example, the planning line of a =DONE= article might look like this:
+
+#+begin_src org
+CLOSED: [2026-12-14 Mon 10:59] SCHEDULED: <2026-12-21 Mon 09:00>
+#+end_src
+
+ox-hugo exports the two timestamps into separate fields:
+
+#+begin_src toml
+date = 2026-12-14T10:59:00+01:00
+publishDate = 2026-12-21T09:00:00+01:00
+draft = false
+#+end_src
+
+Hugo respects =publishDate= when deciding whether an article is ready to publish, and my publication detector already uses that field. However, Blowfish displays the article's =date=, which in this case is the date I finished writing it rather than the date it will be published.
+
+Fortunately, I don't have to modify any of the theme's templates. Hugo lets me [[https://gohugo.io/configuration/front-matter/][configure the precedence of front matter dates]], so I added the following to =config/_default/hugo.toml=:
+
+#+begin_src toml
+[frontmatter]
+  # Use publishDate as the date if available, otherwise fall back to the default.
+  date = ["publishDate", ":default"]
+#+end_src
+
+Now Hugo uses the publication date as the article's date when one is explicitly provided. This also makes chronological ordering consistent with publication. In my tests, the resulting precedence is =SCHEDULED=, then =CLOSED=, then =EXPORT_DATE=.
+
+My workflow is now quite simple: mark an article =DONE= to publish immediately, or give it a future =SCHEDULED= timestamp to publish later. I still use =EXPORT_DATE= for ordering drafts or assigning dates explicitly when there is no completion or publication timestamp. I can check scheduled articles with =hugo list future= before pushing. No custom Emacs Lisp needed!
 
 ***** The unreliable clock
 
