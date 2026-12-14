@@ -64,6 +64,22 @@ class FeatureImageModelChecks(unittest.TestCase):
         self.assertIn("deprecated", str(caught.exception))
         self.assertEqual(client.responses.create.call_count, 2)
 
+    def test_deprecated_response_triggers_ordered_fallback(self):
+        class DeprecatedModel(Exception):
+            status_code = 404
+            body = {}
+
+        operation = Mock(side_effect=[
+            DeprecatedModel("The model `gpt-6-luna` has been deprecated"),
+            SimpleNamespace(output_text="Visual brief"),
+        ])
+        result = module.call_with_model_fallback(operation, "text", input="hello")
+        self.assertEqual(result.output_text, "Visual brief")
+        self.assertEqual(
+            [call.kwargs["model"] for call in operation.call_args_list],
+            ["gpt-6-luna", "gpt-6.1-terra"],
+        )
+
     def test_missing_fallback_is_reported(self):
         client = self.client(text_ids=("gpt-6-luna",))
         with patch.object(module, "OpenAI", return_value=client):
