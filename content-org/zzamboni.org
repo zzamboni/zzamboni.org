@@ -2923,6 +2923,7 @@ CLOSED: [2026-12-14 Mon 14:25] SCHEDULED: [2026-12-14 Mon 16:00]
 :CUSTOM_ID: scheduled-publishing-hugo-netlify-github-actions
 :export_hugo_custom_front_matter+: :series '("My website setup")' :series_order 16
 :EXPORT_DATE: <2026-12-14 Mon 12:05>
+:export_hugo_custom_front_matter: :featureimage img/generated/2026-12-14-scheduled-publishing-hugo-netlify-github-actions.webp
 :END:
 #+begin_description
 How I schedule articles for publication on my Hugo site, and why I ended up using a Netlify function to trigger GitHub Actions.

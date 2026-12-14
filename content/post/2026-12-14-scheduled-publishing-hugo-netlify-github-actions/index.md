@@ -9,6 +9,7 @@ draft = false
 creator = "Emacs (Org mode + ox-hugo)"
 series = ["My website setup"]
 series_order = 16
+featureimage = "img/generated/2026-12-14-scheduled-publishing-hugo-netlify-github-actions.webp"
 +++
 
 I normally publish articles as soon as I finish writing them. But with the holidays coming up, I thought it would be nice to finish a few articles ahead of time and have them published while I am on vacation. Hugo already supports future-dated posts, so how difficult could it be? (Famous last words!)
