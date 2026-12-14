@@ -2915,6 +2915,69 @@ In the next posts I will log some of the further configuration I have done in my
 
 *** Implementation and workflows
 
+**** DRAFT Reliable scheduled publishing with Hugo, Netlify and GitHub Actions :hugo:netlify:github:automation:howto:
+:PROPERTIES:
+:export_date: <2026-12-14 Mon>
+:export_hugo_bundle: 2026-12-14-scheduled-publishing-hugo-netlify-github-actions
+:export_file_name: index
+:CUSTOM_ID: scheduled-publishing-hugo-netlify-github-actions
+:export_hugo_custom_front_matter+: :series '("My website setup")' :series_order 16
+:END:
+#+begin_description
+How I schedule articles on my Hugo site without wasting build minutes, and why I ended up using a Netlify scheduled function to trigger GitHub Actions.
+#+end_description
+
+I normally publish articles as soon as I finish writing them. But with the holidays coming up, I thought it would be nice to finish a few articles ahead of time and have them published while I am on vacation. Hugo already supports future-dated posts, so how difficult could it be? (Famous last words.)
+
+***** A publication date is not a publishing schedule
+
+In my Org file I can mark a finished article =DONE= and give it a future export date, for example:
+
+#+begin_src org
+:EXPORT_DATE: [2026-12-20 Sun 09:00]
+#+end_src
+
+After exporting with ox-hugo and pushing to GitHub, Hugo will exclude the article from production until that date. The catch is that the site is static: nothing happens when the clock reaches 9 a.m. unless Netlify builds it again.
+
+I could rebuild the site periodically, but that would make short work of my monthly allowance of build minutes. Instead, with some help from ChatGPT, I put together a [[https://github.com/zzamboni/zzamboni.org/blob/main/scripts/scheduled-publication.py][Python script]] that runs in [[https://github.com/zzamboni/zzamboni.org/blob/main/.github/workflows/scheduled-publication.yml][GitHub Actions]]. It:
+
+- Gets the timestamp and immutable sitemap of the currently published Netlify deployment.
+- Uses =hugo list published= to find articles whose publication dates fall between that deployment's creation time and now, and which are missing from its sitemap.
+- Requests a production build through a Netlify build hook only if there is something new to publish, after checking that there is no deployment in progress and verifying the hook's target.
+
+Several articles becoming due at the same time require only one build. Once they appear in the deployed sitemap, subsequent checks do nothing. The draft site and =mise run serve-drafts= now include future posts as well as drafts, so I can preview scheduled articles.
+
+***** The unreliable clock
+
+I initially configured the workflow to run once an hour using GitHub Actions' =schedule= trigger. Everything worked in staging, and manually triggering the workflow in production published my first scheduled article. Unfortunately, the automatic executions were few and far between. In one case, I could see only one scheduled execution over many hours.
+
+To rule out a problem with my code, I added a separate heartbeat workflow which did nothing but run =date -u= every five minutes. That did not run on schedule either. [[https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule][GitHub's documentation]] mentions that scheduled events can be delayed or dropped under high load. Whatever the precise cause in my case, I needed a more dependable clock, not a different publication detector.
+
+***** Netlify to the rescue
+
+It turns out Netlify has [[https://docs.netlify.com/build/functions/scheduled-functions/][scheduled functions]]. I added a small [[https://github.com/zzamboni/zzamboni.org/blob/main/netlify/functions/publication-scheduler.mjs][JavaScript function]] to the same repository, which calls GitHub's workflow dispatch API every fifteen minutes. The schedule is defined right in the function:
+
+#+begin_src javascript
+export const config = {
+  schedule: "7,22,37,52 * * * *",
+};
+#+end_src
+
+The function uses a dedicated fine-grained GitHub token with Actions read/write permission for my website repository, stored in Netlify's environment variables. It only dispatches from the published production deployment, has a dry-run mode for testing, and logs the resulting workflow run ID when available. The existing GitHub cron is now disabled via a configuration variable, but I can re-enable it if needed.
+
+The division of labor is perhaps a little circular: Netlify tells GitHub to check whether Hugo has anything new to publish, and GitHub tells Netlify to build only when necessary. Each component does what it is good at, and I haven't needed another service.
+
+***** How much does it cost?
+
+After the first night, my Netlify function usage graph looked rather different! But at 96 invocations per day, this amounts to fewer than 3,000 invocations even in a 31-day month, or about 2.4% of the 125,000 monthly invocations included in my plan. The standard GitHub-hosted runners are free for my public repository, and checking does not use any Netlify build minutes.
+
+So far, the new scheduler has been dispatching the workflow regularly at the expected times. I still need to see my first real article published without any intervention, but at least the clock is ticking.
+
+# TODO: Add the result of the first unattended production publication and, optionally, screenshots of the Netlify usage graph and GitHub execution history.
+
+If you want to adapt this to your own site, the [[https://github.com/zzamboni/zzamboni.org/blob/main/docs/netlify-builds.md#scheduled-article-publication][build documentation in my repository]] has the details, including the required secrets, configuration switches and tests. Now I just need to get back to writing those articles!
+
+
 **** DRAFT Building a personal publishing dashboard on my iPhone :ios:scriptable:hugo:netlify:automation:
 :PROPERTIES:
 :export_date: <2026-11-26 Thu>
