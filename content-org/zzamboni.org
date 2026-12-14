@@ -2915,37 +2915,38 @@ In the next posts I will log some of the further configuration I have done in my
 
 *** Implementation and workflows
 
-**** DRAFT Reliable scheduled publishing with Hugo, Netlify and GitHub Actions :hugo:netlify:github:automation:howto:
+**** DONE Reliable scheduled publishing with Hugo, Netlify and GitHub Actions :hugo:netlify:github:automation:howto:
+CLOSED: [2026-12-14 Mon 14:25] SCHEDULED: [2026-12-14 Mon 16:00]
 :PROPERTIES:
-:export_date: <2026-12-14 Mon>
 :export_hugo_bundle: 2026-12-14-scheduled-publishing-hugo-netlify-github-actions
 :export_file_name: index
 :CUSTOM_ID: scheduled-publishing-hugo-netlify-github-actions
 :export_hugo_custom_front_matter+: :series '("My website setup")' :series_order 16
+:EXPORT_DATE: <2026-12-14 Mon 12:05>
 :END:
 #+begin_description
-How I schedule articles on my Hugo site without wasting build minutes, and why I ended up using a Netlify scheduled function to trigger GitHub Actions.
+How I schedule articles for publication on my Hugo site, and why I ended up using a Netlify function to trigger GitHub Actions.
 #+end_description
 
-I normally publish articles as soon as I finish writing them. But with the holidays coming up, I thought it would be nice to finish a few articles ahead of time and have them published while I am on vacation. Hugo already supports future-dated posts, so how difficult could it be? (Famous last words.)
+I normally publish articles as soon as I finish writing them. But with the holidays coming up, I thought it would be nice to finish a few articles ahead of time and have them published while I am on vacation. Hugo already supports future-dated posts, so how difficult could it be? (Famous last words!)
 
 ***** A publication date is not a publishing schedule
 
-In my Org file I can mark a finished article =DONE= and schedule it for a future date. After exporting with ox-hugo and pushing to GitHub, Hugo will exclude the article from production until its publication date. The catch is that the site is static: nothing happens when that time arrives unless Netlify builds it again.
+In my Org file I can mark a finished article as =DONE= and schedule it for a future date. After exporting with ox-hugo and pushing to GitHub, Hugo will exclude the article from production until its publication date. The catch is that the site is static: nothing happens when that time arrives unless Netlify builds it again.
 
-I could rebuild the site periodically, but that would make short work of my monthly allowance of build minutes. Instead, with some help from ChatGPT, I put together a [[https://github.com/zzamboni/zzamboni.org/blob/main/scripts/scheduled-publication.py][Python script]] that runs in [[https://github.com/zzamboni/zzamboni.org/blob/main/.github/workflows/scheduled-publication.yml][GitHub Actions]]. It:
+A simple solution would be to rebuild the site periodically, but that would quickly exhaust my monthly allowance of Netlify build minutes. Instead, with some help from ChatGPT, I put together a [[https://github.com/zzamboni/zzamboni.org/blob/main/scripts/scheduled-publication.py][Python script]] that runs in [[https://github.com/zzamboni/zzamboni.org/blob/main/.github/workflows/scheduled-publication.yml][GitHub Actions]]. Here's what it does:
 
-- Gets the timestamp and immutable sitemap of the currently published Netlify deployment.
-- Uses =hugo list published= to find articles whose publication dates fall between that deployment's creation time and now, and which are missing from its sitemap.
-- Requests a production build through a Netlify build hook only if there is something new to publish, after checking that there is no deployment in progress and verifying the hook's target.
+- Gets the timestamp and immutable sitemap of the currently published Netlify production deployment.
+- Uses =hugo list published= on a checkout of my git repo to find articles whose publication dates fall between that deployment's creation time and now, and which are missing from its sitemap.
+- Requests a production build through a Netlify build hook only if there is something new to publish, after checking that there is no deployment in progress.
 
-Several articles becoming due at the same time require only one build. Once they appear in the deployed sitemap, subsequent checks do nothing. The draft site and =mise run serve-drafts= now include future posts as well as drafts, so I can preview scheduled articles.
+Thanks to this structure, several articles becoming due at the same time require only one build, and once they appear in the deployed sitemap, subsequent checks do nothing.
 
 ***** Scheduling an article in Org mode
 
-While testing this very article, I discovered a little wrinkle in my authoring workflow. I initially tried setting =EXPORT_DATE= to a future date, but when I mark an article =DONE=, Org automatically adds a =CLOSED= timestamp with the current time. [[https://ox-hugo.scripter.co/doc/dates/][ox-hugo]] gives that timestamp precedence over =EXPORT_DATE= when generating Hugo's =date= field, so the article would be published immediately!
+While testing scheduled publication for this very article, I discovered a little wrinkle in my authoring workflow. I initially tried setting =EXPORT_DATE= to a future date, but when I mark an article as =DONE=, Org automatically adds a =CLOSED= timestamp with the current time. [[https://ox-hugo.scripter.co/doc/dates/][ox-hugo]] gives that timestamp precedence over =EXPORT_DATE= when generating Hugo's =date= field, so the article would be published immediately!
 
-It turns out there is a much nicer way to do this: use Org's native =SCHEDULED= timestamp (=C-c C-s=, or =M-x org-schedule=). I can keep the =CLOSED= timestamp as a record of when I finished writing, and schedule publication separately. For example, the planning line of a =DONE= article might look like this:
+It turns out there is a much nicer way to do this: use Org's native =SCHEDULED= timestamp (=C-c C-s=, or =M-x org-schedule=). I can keep the =CLOSED= timestamp as a record of when I finished writing, and schedule publication separately. For example, the planning line of a =DONE= article might look like this (note: you need to first schedule the article before closing it to get both timestamps, otherwise you only get =SCHEDULED=)):
 
 #+begin_src org
 CLOSED: [2026-12-14 Mon 10:59] SCHEDULED: <2026-12-21 Mon 09:00>
@@ -2959,9 +2960,9 @@ publishDate = 2026-12-21T09:00:00+01:00
 draft = false
 #+end_src
 
-Hugo respects =publishDate= when deciding whether an article is ready to publish, and my publication detector already uses that field. However, Blowfish displays the article's =date=, which in this case is the date I finished writing it rather than the date it will be published.
+Hugo respects =publishDate= when deciding whether an article is ready to publish, and my publication detector already uses that field. 
 
-Fortunately, I don't have to modify any of the theme's templates. Hugo lets me [[https://gohugo.io/configuration/front-matter/][configure the precedence of front matter dates]], so I added the following to =config/_default/hugo.toml=:
+This led to another wrinkle: Blowfish displays the article's =date=, which in this case is the date I finished writing it rather than the date it will be published. Fortunately, I don't have to modify any of the theme's templates. Hugo allows [[https://gohugo.io/configuration/front-matter/][configuring the precedence of front matter dates]], so I added the following to =config/_default/hugo.toml=:
 
 #+begin_src toml
 [frontmatter]
@@ -2971,17 +2972,22 @@ Fortunately, I don't have to modify any of the theme's templates. Hugo lets me [
 
 Now Hugo uses the publication date as the article's date when one is explicitly provided. This also makes chronological ordering consistent with publication. In my tests, the resulting precedence is =SCHEDULED=, then =CLOSED=, then =EXPORT_DATE=.
 
-My workflow is now quite simple: mark an article =DONE= to publish immediately, or give it a future =SCHEDULED= timestamp to publish later. I still use =EXPORT_DATE= for ordering drafts or assigning dates explicitly when there is no completion or publication timestamp. I can check scheduled articles with =hugo list future= before pushing. No custom Emacs Lisp needed!
+My workflow is now quite simple: mark an article =DONE= to publish immediately, or give it a future =SCHEDULED= timestamp to publish later. I still use =EXPORT_DATE= for ordering drafts or assigning dates explicitly when there is no completion or publication timestamp. I can check scheduled articles with =hugo list future= before pushing.
+
+#+begin_tip
+Saving a draft article with no =EXPORT_DATE= field causes its date to be rendered as "1 January 0001", which is less than ideal.  I added some code to my Doom Emacs config file to automatically add this timestamp if needed when saving my blog file. Feel free to reuse it from my Doom Config.
+#+end_tip
 
 ***** The unreliable clock
+:PROPERTIES:
+:ID:       2e8a4373-3e8a-4052-b36f-1ca879c63793
+:END:
 
 I initially configured the workflow to run once an hour using GitHub Actions' =schedule= trigger. Everything worked in staging, and manually triggering the workflow in production published my first scheduled article. Unfortunately, the automatic executions were few and far between. In one case, I could see only one scheduled execution over many hours.
 
-To rule out a problem with my code, I added a separate heartbeat workflow which did nothing but run =date -u= every five minutes. That did not run on schedule either. [[https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule][GitHub's documentation]] mentions that scheduled events can be delayed or dropped under high load. Whatever the precise cause in my case, I needed a more dependable clock, not a different publication detector.
+To rule out a problem with my code, I added a separate heartbeat workflow which did nothing but run =date -u= every five minutes. That did not run on schedule either. [[https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule][GitHub's documentation]] mentions that scheduled events can be delayed or dropped under high load. Whatever the precise cause in my case, I needed a more dependable clock!
 
-***** Netlify to the rescue
-
-It turns out Netlify has [[https://docs.netlify.com/build/functions/scheduled-functions/][scheduled functions]]. I added a small [[https://github.com/zzamboni/zzamboni.org/blob/main/netlify/functions/publication-scheduler.mjs][JavaScript function]] to the same repository, which calls GitHub's workflow dispatch API every fifteen minutes. The schedule is defined right in the function:
+It turns out Netlify has [[https://docs.netlify.com/build/functions/scheduled-functions/][scheduled functions]]. I added a small [[https://github.com/zzamboni/zzamboni.org/blob/main/netlify/functions/publication-scheduler.mjs][JavaScript function]] to the my website repository, which calls GitHub's workflow dispatch API every fifteen minutes. The schedule is defined right in the function:
 
 #+begin_src javascript
 export const config = {
@@ -2989,20 +2995,30 @@ export const config = {
 };
 #+end_src
 
-The function uses a dedicated fine-grained GitHub token with Actions read/write permission for my website repository, stored in Netlify's environment variables. It only dispatches from the published production deployment, has a dry-run mode for testing, and logs the resulting workflow run ID when available. The existing GitHub cron is now disabled via a configuration variable, but I can re-enable it if needed.
+The function uses a dedicated fine-grained GitHub token with Actions read/write permission for my website repository, stored in Netlify's environment secrets.
 
-The division of labor is perhaps a little circular: Netlify tells GitHub to check whether Hugo has anything new to publish, and GitHub tells Netlify to build only when necessary. Each component does what it is good at, and I haven't needed another service.
+And it works! Since I switched, the scheduled publication checker workflow has triggered every 15 minutes as expected!
+
+#+caption: Regular executions of the Scheduled Publications Checker workflow in GitHub.
+[[attachment:github-scheduled-publications-checker-runs.png]]
 
 ***** How much does it cost?
+:PROPERTIES:
+:ID:       d4ad1fe4-b759-46ef-a249-4ff43efd620f
+:END:
 
-After the first night, my Netlify function usage graph looked rather different! But at 96 invocations per day, this amounts to fewer than 3,000 invocations even in a 31-day month, or about 2.4% of the 125,000 monthly invocations included in my plan. The standard GitHub-hosted runners are free for my public repository, and checking does not use any Netlify build minutes.
+After the first night, my Netlify function usage graph looked rather different! But at 96 invocations per day (24 x 4), this amounts to fewer than 3,000 invocations even in a 31-day month, well within the 125,000 monthly invocations included in my plan. The standard GitHub-hosted runners are free for my public repository, and checking does not use any Netlify build minutes.
 
-So far, the new scheduler has been dispatching the workflow regularly at the expected times. I still need to see my first real article published without any intervention, but at least the clock is ticking.
+#+caption: Netlify's serverless executions graph after overnight testing.
+[[attachment:netlify-serverless-executions-graph.png]]
+
+So far, the new scheduler has been dispatching the workflow regularly at the expected times. This article will be the first operational test of the scheduler, so if you see it published, it means everything worked as expected.
 
 # TODO: Add the result of the first unattended production publication and, optionally, screenshots of the Netlify usage graph and GitHub execution history.
 
-If you want to adapt this to your own site, the [[https://github.com/zzamboni/zzamboni.org/blob/main/docs/netlify-builds.md#scheduled-article-publication][build documentation in my repository]] has the details, including the required secrets, configuration switches and tests. Now I just need to get back to writing those articles!
+If you want to adapt this to your own site, the [[https://github.com/zzamboni/zzamboni.org/blob/main/docs/netlify-builds.md#scheduled-article-publication][build documentation in my repository]] has the details, including the required secrets, configuration switches and tests.
 
+Now I just need to get back to finishing those articles I want to schedule 😆
 
 **** DRAFT Building a personal publishing dashboard on my iPhone :ios:scriptable:hugo:netlify:automation:
 :PROPERTIES:
