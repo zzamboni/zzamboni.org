@@ -423,6 +423,9 @@ def check_models() -> None:
             problems.append(f"Preferred {family} model {configured[0]} is unavailable; fallback {present[0]} is visible")
 
         if family == "text":
+            for model in configured:
+                if model not in available:
+                    problems.append(f"Text model {model}: not visible in API model catalog")
             for model in present:
                 try:
                     client.responses.create(
@@ -436,7 +439,7 @@ def check_models() -> None:
                     problems.append(f"Text model {model}: Responses API probe failed: {type(exc).__name__}: {exc}")
 
     if problems:
-        raise SystemExit("Model compatibility check failed:\\n" + "\\n".join(problems))
+        raise SystemExit("Model compatibility check failed:\n" + "\n".join(problems))
     print("Model compatibility check passed (no images generated).")
 
 
