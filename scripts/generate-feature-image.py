@@ -37,7 +37,7 @@ ORG_SOURCE = Path("content-org/zzamboni.org")
 GENERATED_DIR = Path("assets/img/generated")
 
 DEFAULT_IMAGE_MODELS = "gpt-image-2.5-flare,gpt-image-2.5-sunburst,gpt-image-2,gpt-image-1.5"
-DEFAULT_TEXT_MODELS = "gpt-5-mini,gpt-5"
+DEFAULT_TEXT_MODELS = "gpt-6-luna,gpt-6.1-terra"
 
 
 def model_candidates(family: str) -> list[str]:
@@ -404,20 +404,40 @@ def candidates(limit: int | None) -> None:
 
 
 def check_models() -> None:
-    """Catalog-only preflight: no text or image generation and no generation charges."""
-    available = {model.id for model in OpenAI().models.list().data}
+    """Verify catalog visibility and run tiny text-only compatibility probes.
+
+    A model may remain listed after being deprecated, so catalog checks alone
+    cannot confirm that the Responses API still accepts it. No images are
+    generated; each configured text model receives one minimal request.
+    """
+    client = OpenAI()
+    available = {model.id for model in client.models.list().data}
     problems = []
     for family in ("image", "text"):
         configured = model_candidates(family)
         present = [model for model in configured if model in available]
-        print(f"{family}: configured={', '.join(configured)}; visible={', '.join(present) or '(none)'}")
+        print(f"{family}: configured={', '.join(configured)}; visible={', '.join(present) or '(none)'}", flush=True)
         if not present:
             problems.append(f"No configured {family} model is visible to the API key")
         elif configured[0] not in available:
             problems.append(f"Preferred {family} model {configured[0]} is unavailable; fallback {present[0]} is visible")
+
+        if family == "text":
+            for model in present:
+                try:
+                    client.responses.create(
+                        model=model,
+                        input="Reply OK.",
+                        store=False,
+                        max_output_tokens=32,
+                    )
+                    print(f"Text model {model}: Responses API accepted minimal request", flush=True)
+                except Exception as exc:
+                    problems.append(f"Text model {model}: Responses API probe failed: {type(exc).__name__}: {exc}")
+
     if problems:
-        raise SystemExit("Model compatibility check failed:\n" + "\n".join(problems))
-    print("Model catalog check passed (generation compatibility not tested).")
+        raise SystemExit("Model compatibility check failed:\\n" + "\\n".join(problems))
+    print("Model compatibility check passed (no images generated).")
 
 
 def main() -> None:
