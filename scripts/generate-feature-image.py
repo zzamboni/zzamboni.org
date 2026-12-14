@@ -67,6 +67,7 @@ def model_unavailable(exc: Exception) -> bool:
     return "model" in message and any(fragment in message for fragment in (
         "does not exist", "not found", "do not have access",
         "don't have access", "not available", "not accessible",
+        "deprecated",
     ))
 
 
