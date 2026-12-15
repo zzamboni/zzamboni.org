@@ -1,8 +1,6 @@
 name: Scheduled article publication
 
 on:
-  schedule:
-    - cron: '17,47 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
