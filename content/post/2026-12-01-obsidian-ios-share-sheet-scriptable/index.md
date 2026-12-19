@@ -38,7 +38,11 @@ A couple of simple Shortcuts are needed for iOS integration, but Scriptable hand
 The complete implementation is in [Archive to Obsidian.js](https://github.com/zzamboni/scriptable-widgets/blob/main/scripts/Archive%20to%20Obsidian.js). It accepts files, images, URLs and plain text, suggests a title based on the input, and prompts the user to confirm or edit it.
 
 {{< tip >}}
-If you already have Scriptable installed, you can download the script from [Archive to Obsidian.scriptable](https://github.com/zzamboni/scriptable-widgets/releases/download/v2026-12-13/Archive.to.Obsidian.scriptable) and then share the downloaded file with Scriptable to install it.
+If you already have Scriptable installed, you can download the script  [Archive to Obsidian.scriptable](https://github.com/zzamboni/scriptable-widgets/releases/download/v2026-12-13/Archive.to.Obsidian.scriptable) and then share the downloaded file with Scriptable to install it.
+
+{{< feature-grid >}}
+{{< scriptable icon="" title="Archive to Obsidian" url="https://github.com/zzamboni/scriptable-widgets/releases/download/v2026-12-13/Archive.to.Obsidian.scriptable" image="/img/shortcut-icons/file-in-obsidian.png" title2="" />}}
+{{< /feature-grid >}}
 {{< /tip >}}
 
 The following configuration block is at the top of the script:

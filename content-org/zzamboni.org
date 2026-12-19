@@ -13,6 +13,7 @@
 #+macro: icon @@hugo:{{< icon $1 >}}@@
 #+macro: feature @@hugo:{{< feature icon="$1" title="$2" url="$3" label="$4" image="$5" />}}@@
 #+macro: shortcut @@hugo:{{< shortcut icon="$1" title="$2" url="https://www.icloud.com/shortcuts/$3" image="$4" />}}@@
+#+macro: scriptable @@hugo:{{< scriptable icon="$1" title="$2" url="$3" image="$4" title2="$5" />}}@@
 
 # The zz/* functions used in the macros are defined in my Emacs configuration:
 # https://github.com/zzamboni/dot-emacs/blob/master/init.org
@@ -5256,7 +5257,11 @@ A couple of simple Shortcuts are needed for iOS integration, but Scriptable hand
 The complete implementation is in [[https://github.com/zzamboni/scriptable-widgets/blob/main/scripts/Archive to Obsidian.js][Archive to Obsidian.js]]. It accepts files, images, URLs and plain text, suggests a title based on the input, and prompts the user to confirm or edit it.
 
 #+begin_tip
-If you already have Scriptable installed, you can download the script from [[https://github.com/zzamboni/scriptable-widgets/releases/download/v2026-12-13/Archive.to.Obsidian.scriptable][Archive to Obsidian.scriptable]] and then share the downloaded file with Scriptable to install it.
+If you already have Scriptable installed, you can download the script  [[https://github.com/zzamboni/scriptable-widgets/releases/download/v2026-12-13/Archive.to.Obsidian.scriptable][Archive to Obsidian.scriptable]] and then share the downloaded file with Scriptable to install it.
+
+#+begin_feature-grid
+{{{scriptable(,Archive to Obsidian,https://github.com/zzamboni/scriptable-widgets/releases/download/v2026-12-13/Archive.to.Obsidian.scriptable,/img/shortcut-icons/file-in-obsidian.png)}}}
+#+end_feature-grid
 #+end_tip
 
 The following configuration block is at the top of the script:
