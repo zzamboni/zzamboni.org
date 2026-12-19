@@ -16,6 +16,11 @@ upstream = "layouts/shortcodes/feature.html"
 reason = "Provide Apple-inspired, compact shortcut tiles with centered imagery and title, linking the entire tile to the shortcut."
 
 [[overrides]]
+local = "layouts/shortcodes/scriptable.html"
+upstream = "layouts/shortcodes/feature.html"
+reason = "Render compact Scriptable script and widget cards with a full URL and a Scriptable app badge."
+
+[[overrides]]
 local = "layouts/tags/terms.html"
 upstream = "layouts/_default/terms.html"
 reason = "Only Tags replaces the default taxonomy text list with a tag cloud; other taxonomies use the theme template."

@@ -165,6 +165,24 @@
   line-height: 1.5;
 }
 
+.scriptable-card__art {
+  position: relative;
+  display: inline-flex;
+}
+
+.shortcut-card .scriptable-card__badge {
+  position: absolute;
+  top: -0.35rem;
+  right: -0.35rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid #fff;
+  border-radius: 0.4rem;
+  object-fit: cover;
+  z-index: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
 /* .article-link--simple:has(.linky-marker) {
   background: rgba(var(--color-primary-500), 0.05);
   border: 1px solid rgba(var(--color-primary-500), 0.20);

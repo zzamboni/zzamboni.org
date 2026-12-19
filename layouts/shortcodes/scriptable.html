@@ -1,0 +1,31 @@
+{{ $icon := .Get "icon" }}
+{{ $image := .Get "image" }}
+{{ $title := .Get "title" | default "Scriptable" }}
+{{ $title2 := .Get "title2" }}
+{{ $url := .Get "url" }}
+
+{{ $imageSrc := "" }}
+{{ if $image }}
+  {{ if or (strings.HasPrefix $image "http://") (strings.HasPrefix $image "https://") (strings.HasPrefix $image "//") }}
+    {{ $imageSrc = $image }}
+  {{ else }}
+    {{ $imagePath := strings.TrimPrefix "/" $image }}
+    {{ $imageResource := .Page.Resources.GetMatch $imagePath }}
+    {{ if not $imageResource }}
+      {{ $imageResource = resources.Get $imagePath }}
+    {{ end }}
+    {{ with $imageResource }}
+      {{ $imageSrc = .RelPermalink }}
+    {{ else }}
+      {{ $imageSrc = $image | relURL }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $scriptableIcon := resources.Get "img/scriptable-app-icon.jpg" }}
+
+<a class="shortcut-card scriptable-card" href="{{ $url | safeURL }}">
+  <span class="scriptable-card__art">{{- if $imageSrc -}}<img class="nozoom" src="{{ $imageSrc | safeURL }}" alt="" loading="lazy" decoding="async">{{- else if $icon -}}<span class="shortcut-card__icon">{{ partial "icon.html" $icon }}</span>{{- end -}}<img class="scriptable-card__badge nozoom" src="{{ $scriptableIcon.RelPermalink }}" alt="Scriptable" loading="lazy" decoding="async">
+  </span>
+  <span class="shortcut-card__title">{{ $title | markdownify }}{{ with $title2 }}<br>{{ . | markdownify }}{{ end }}</span>
+  {{ .Inner }}
+</a>
