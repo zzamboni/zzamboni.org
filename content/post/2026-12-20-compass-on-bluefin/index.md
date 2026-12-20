@@ -103,7 +103,7 @@ systemctl --user daemon-reload
 systemctl --user enable --now app-org.tunaos.compass.service
 ```
 
-The other small annoyance was the generic app icon. I extracted `org.tunaos.compass.svg` from the AppImage, copied it under `~/.local/share/icons/hicolor/scalable/apps/`, and used its *absolute path* in the `Icon`` line of `~/.local/share/applications/org.tunaos.compass.desktop=. GNOME picked up the real icon right away.
+The other small annoyance was the generic app icon. I extracted `org.tunaos.compass.svg` from the AppImage, copied it under `~/.local/share/icons/hicolor/scalable/apps/`, and put the SVG's *absolute path* in the desktop entry's icon setting at `~/.local/share/applications/org.tunaos.compass.desktop`. GNOME picked up the real icon right away.
 
 ## The result
 
