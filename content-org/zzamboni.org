@@ -68,7 +68,8 @@ This file is the source for all new and updated content on [[http://zzamboni.org
     - [[#using-and-writing-completions-in-elvish][Using and writing completions in Elvish]]
     - [[#bang-bang---shell-shortcuts-in-elvish][Bang-Bang (!!, !$) Shell Shortcuts in Elvish]]
     - [[#elvish-an-awesome-unix-shell][Elvish, an awesome Unix shell]]
-  - [[#linux-on-mac][Linux on Mac]]
+  - [[#running-linux-on-mac][Running Linux on Mac]]
+    - [[#compass-on-bluefin-a-modern-linux-launcher][Compass on Bluefin: a modern Linux launcher]]
     - [[#fixing-wake-from-sleep-in-linux-on-a-mac-when-using-ethernet][Fixing wake-from-sleep in Linux on a Mac when using Ethernet]]
     - [[#reviving-an-old-mac-with-linux-part-1---installing-linux][Reviving an old Mac with Linux (part 1 - installing Linux)]]
     - [[#reviving-an-old-mac-with-linux-part-2---prettifying-boot][Reviving an old Mac with Linux (part 2 - prettifying boot)]]
@@ -277,6 +278,7 @@ Some topics deserve more than a single post. These series bring related articles
 :export_hugo_bundle: series/linux-on-mac
 :export_file_name: _index
 :export_hugo_custom_front_matter+: :featureImage img/series/linux-on-mac.webp
+:CUSTOM_ID: linux-on-mac
 :END:
 
 Articles about bringing back to life some older Macs using Linux, making them fast and usable again.
@@ -2660,9 +2662,9 @@ I am very happy with Elvish, and if you are interested in this sort of thing, I 
 
 I will post more Elvish tips and tricks over time.
 
-** Linux on Mac :linux:mac:
+** Running Linux on Mac :linux:mac:
 
-*** DRAFT Compass on Bluefin: a Linux launcher with working snippets :bluefin:gnome:wayland:howto:
+*** DRAFT Compass on Bluefin: a modern Linux launcher :bluefin:gnome:wayland:howto:
 :PROPERTIES:
 :EXPORT_DATE: <2026-12-20 Sun>
 :export_hugo_bundle: 2026-12-20-compass-on-bluefin
@@ -2671,24 +2673,22 @@ I will post more Elvish tips and tricks over time.
 :export_hugo_custom_front_matter+: :series '("Linux on Mac")' :series_order 4
 :END:
 #+begin_description
-How I set up Compass on Fedora Bluefin with working snippets, clipboard history, GNOME shortcuts and a safe way to roll back.
+How I set up Compass on Fedora Bluefin with working snippets, clipboard history and GNOME shortcuts.
 #+end_description
 
-I've been using Linux on my old MacBook Pro, and one thing I missed from macOS was Raycast. Not so much the app launcher, but the little extras: clipboard history, quick commands, and especially text snippets. I found [[https://github.com/tuna-os/compass][Compass]], and it turns out to be a pretty nice replacement.
+I've been using [[#linux-on-mac][Linux on my old MacBook Pro]], and one thing I missed from macOS was Raycast. Not so much the app launcher, but the other features: clipboard history, quick commands, and especially text snippets. I found [[https://tunaos.org/compass][Compass]], and it turns out to be a pretty nice replacement. It even supports (some) Raycast extensions natively!
 
-I'm running Fedora Bluefin with GNOME on Wayland. Compass works well here, but getting /all/ its features working took a few extra steps. Here's what finally worked for me.
-
-Bluefin briefly shipped Compass through an experimental Homebrew tap, then [[https://github.com/ublue-os/bluefin/pull/5237][removed it]] after some desktop issues. I had the Homebrew 0.28.8 build working, but wanted to try 0.30.2. The [[https://github.com/tuna-os/compass/releases/tag/v0.30.2][official AppImage]] made that easy. I also kept my old Homebrew install around, just in case.
+Bluefin briefly shipped Compass through its [[https://github.com/ublue-os/homebrew-experimental-tap][experimental Homebrew tap]], but [[https://github.com/ublue-os/bluefin/pull/5237][removed it]] after some desktop issues, so I decided to use the [[https://github.com/tuna-os/compass/releases/tag/v0.30.2][official AppImage]].
 
 **** Why the AppImage instead of Flatpak?
 
-The Flatpak is the easiest way to install Compass, but it doesn't include the keyboard input helper needed for /automatic/ snippet expansion. You can still pick a snippet from the launcher, but typing a keyword and having it expand anywhere requires a native helper that can read keyboard events.
+The Flatpak is the easiest way to install Compass, but it doesn't include the keyboard input helper needed for automatic snippet expansion. You can still pick a snippet from the launcher, but typing a keyword and having it expand anywhere requires a native helper that can read keyboard events.
 
 That's the part I really wanted, so I used the AppImage.
 
-**** Install it without losing the old version
+**** Installing the Compass AppImage
 
-I put each version in its own directory and use a =current= symlink to choose which one runs:
+To make future upgrades easier, I put each version in its own directory and use a =current= symlink to choose which one runs:
 
 #+begin_src sh
 mkdir -p ~/.local/opt/compass/0.30.2
@@ -2706,14 +2706,7 @@ When a new version comes out, I can install it beside this one and change the sy
 
 **** The trick to getting snippets to expand
 
-Initially, =compass doctor= said the input server was running and could inject keystrokes, but typing my keywords did nothing. The useful clue was in =compass logs=:
-
-#+begin_src text
-Failed to open /dev/input/event0: Permission denied (os error 13)
-no keyboard could be opened under /dev/input; snippet keywords will not expand
-#+end_src
-
-The AppImage can't carry Linux file capabilities inside it. The [[https://github.com/tuna-os/compass/blob/v0.30.2/packaging/README.md#the-input-server][Compass documentation]] says to extract the input helper, grant it =CAP_DAC_OVERRIDE=, and point Compass to that copy:
+For automatic snippet expansion to work, Compass needs to run an input server that monitors and injects keystrokes. For this, the input server needs the =CAP_DAC_OVERRIDE= capability. The AppImage can't carry Linux file capabilities inside it, but the [[https://github.com/tuna-os/compass/blob/v0.30.2/packaging/README.md#the-input-server][Compass documentation]] says to extract the input helper, grant it =CAP_DAC_OVERRIDE=, and point Compass to that copy:
 
 #+begin_src sh
 ./Compass-x86_64.AppImage --appimage-extract usr/libexec/compass/compass-input-server
@@ -2722,9 +2715,11 @@ sudo setcap cap_dac_override+ep ./compass-input-server
 getcap ./compass-input-server
 #+end_src
 
-This is a real privilege: =CAP_DAC_OVERRIDE= can bypass ordinary file permissions. Only do it for a helper you trust, and remember to repeat it when you install a newer version.
+#+begin_warning
+This is a powerful privilege: =CAP_DAC_OVERRIDE= can bypass ordinary file permissions. Only do it for a helper you trust, and remember to repeat it when you install a newer version.
+#+end_warning
 
-I made a small wrapper at =~/bin/compass= so the helper is always configured, even when I start Compass outside systemd:
+I made a small wrapper at =~/bin/compass= so the helper is always configured, even when I start Compass by hand:
 
 #+begin_src sh
 #!/bin/sh
@@ -2734,13 +2729,11 @@ exec "$HOME/.local/opt/compass/current/Compass-x86_64.AppImage" "$@"
 
 Make the wrapper executable with =chmod +x ~/bin/compass= and make sure =~/bin= comes before Homebrew in your =PATH=. Now =compass= always runs my selected AppImage.
 
-**** Two GNOME details: shortcuts and startup
+**** GNOME integration: startup and hotkeys
 
-For clipboard history and window switching, I installed the [[https://github.com/tuna-os/compass/blob/v0.30.2/extensions/gnome-shell/README.md][Compass GNOME Shell extension]].
+For enabling clipboard history and window switching, I installed the [[https://github.com/tuna-os/compass/blob/v0.30.2/extensions/gnome-shell/README.md][Compass GNOME Shell extension]].
 
-Global shortcuts needed another fix. At first, GNOME's portal rejected Compass's requests with =An app id is required=. My service was called =compass.service=, which didn't identify the application properly. Renaming it to =app-org.tunaos.compass.service= fixed that.
-
-There was also a login-time race: shortcuts sometimes failed until I restarted the service. Making Compass start after GNOME's portal services fixed it. Here's my user unit, saved as =~/.config/systemd/user/app-org.tunaos.compass.service=:
+For starting Compass automatically on login, I created a custom systemd service. Here's my systemd service definition, saved as =~/.config/systemd/user/app-org.tunaos.compass.service=:
 
 #+begin_src ini
 [Unit]
@@ -2767,13 +2760,45 @@ systemctl --user daemon-reload
 systemctl --user enable --now app-org.tunaos.compass.service
 #+end_src
 
-The other small annoyance was the generic app icon. I extracted =org.tunaos.compass.svg= from the AppImage, copied it under =~/.local/share/icons/hicolor/scalable/apps/=, and put the SVG's /absolute path/ in the desktop entry's icon setting at =~/.local/share/applications/org.tunaos.compass.desktop=. GNOME picked up the real icon right away.
+A couple of things to keep in mind:
 
+- For Compass global keybindings to work, the service has to have the correct name. I had initially named it =compass.service=. Renaming it to =app-org.tunaos.compass.service= fixed that.
+- Shortcuts sometimes failed until I restarted the service. Making Compass start after GNOME's portal services fixed it (see the =After= and =Wants= lines).
+
+The other small annoyance was the app icon, which was showing up as a generic icon. First, I extracted =org.tunaos.compass.svg= from the AppImage, copied it under =~/.local/share/icons/hicolor/scalable/apps/=:
+
+#+begin_src sh
+cd ~/.local/opt/compass/0.30.2
+./Compass-x86_64.AppImage --appimage-extract usr/share/icons/hicolor/scalable/apps/org.tunaos.compass.svg
+mkdir -p ~/.local/share/icons/hicolor/scalable/apps
+cp squashfs-root/usr/share/icons/hicolor/scalable/apps/org.tunaos.compass.svg ~/.local/share/icons/hicolor/scalable/apps/
+#+end_src
+
+Then, created =~/.local/share/applications/org.tunaos.compass.desktop=:
+
+#+begin_src ini
+[Desktop Entry]
+Type=Application
+Name=Compass
+Comment=Application launcher
+Exec=compass start
+Icon=org.tunaos.compass
+Terminal=false
+Categories=Utility;
+#+end_src
+
+#+begin_tip
+The icon was not being picked up at first. The trick was to rebuild the icon cache:
+#+begin_src sh
+gtk4-update-icon-cache -f -t ~/.local/share/icons/hicolor
+touch ~/.local/share/icons/hicolor
+#+end_src
+#+end_tip
 **** The result
 
 I now have =Super+Space= for Compass, =Super+Shift+V= for clipboard history, and snippet keywords that expand across my desktop. All the shortcuts are managed inside Compass itself. It's fast, even on my old MacBook Pro.
 
-It took more tinkering than installing Raycast on macOS, but the end result is exactly what I wanted. And because the AppImage, wrapper, and systemd unit are mine to manage, a change in Bluefin's bundled apps won't break my setup again.
+It took more tinkering than installing Raycast on macOS, but the end result is exactly what I wanted.
 
 *** DONE Fixing wake-from-sleep in Linux on a Mac when using Ethernet :howto:networking:troubleshooting:
 CLOSED: [2025-10-22 Wed 23:28]
