@@ -105,8 +105,8 @@ My repository contains a `netlify.toml` file which is used to configure some Hug
     # Show the Colophon timestamp
     export HUGO_PARAMS_SHOWBUILDTIMESTAMP=true
     if [ "$BUILD_DRAFTS" = "true" ]; then
-      echo "Build command: hugo --gc --minify --buildDrafts -b $URL"
-      hugo --gc --minify --buildDrafts -b $URL
+      echo "Build command: hugo --gc --minify --buildDrafts --buildFuture -b $URL"
+      hugo --gc --minify --buildDrafts --buildFuture -b $URL
     else
       echo "Build command: hugo --gc --minify -b $URL"
       hugo --gc --minify -b $URL

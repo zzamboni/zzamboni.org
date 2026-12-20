@@ -13,7 +13,7 @@ series_order = 1
 
 {{< leanpubbook book="lit-config" style="float:right" >}}
 
-Last update: **November 22, 2026**
+Last update: **December 21, 2026**
 
 In my ongoing series of [literate config files](/tags/literateconfig/), I am now posting my [Doom Emacs](https://github.com/hlissner/doom-emacs/) config. I switched to Doom from my [hand-crafted Emacs config](/post/my-emacs-configuration-with-commentary/) some time ago, and I have been really enjoying it. Hope you find it useful!
 
@@ -743,23 +743,30 @@ buffer for local headings; included headings have a full Hugo reference instead 
         (dolist (marker markers) (set-marker marker nil))))))
 ```
 
-Finally, the main interactive function that gets invoked through a hotkey. With no prefix, the command inserts a new link using the selected heading as its description. With `C-u`, it replaces the link at point but keeps its existing description—including Org markup—or its visible URL if the link had no description.
+Finally, the main interactive function that gets invoked through a hotkey. With no prefix, I can select text to use as the new link's description; otherwise, the command uses the selected heading's title. With `C-u`, it replaces the link at point but keeps its existing description—including Org markup—or its visible URL if the link had no description.
 
 ```emacs-lisp
 (defun zz/org-insert-heading-link (&optional replace)
-  "Insert a heading link.  With REPLACE, retain the link description at point."
+  "Insert a heading link using the active region or heading title as description.
+With REPLACE, retain the link description at point."
   (interactive "P")
   (require 'org-id)
   (require 'json)
-  (let* ((element (and replace (org-element-context)))
+  (let* ((selection (and (not replace) (use-region-p)))
+         (selected-text (when selection
+                          (buffer-substring-no-properties
+                           (region-beginning) (region-end))))
+         (element (and replace (org-element-context)))
          (link (and element (if (eq (org-element-type element) 'link)
                                 element
                               (org-element-lineage element '(link) t))))
          (origin (copy-marker (point) t))
-         (start (and link (copy-marker (org-element-property :begin link))))
-         (end (and link (copy-marker
-                        (- (org-element-property :end link)
-                           (org-element-property :post-blank link)) t)))
+         (start (cond (link (copy-marker (org-element-property :begin link)))
+                      (selection (copy-marker (region-beginning)))))
+         (end (cond (link (copy-marker
+                           (- (org-element-property :end link)
+                              (org-element-property :post-blank link)) t))
+                    (selection (copy-marker (region-end) t))))
          (description
           (when link
             (if (org-element-property :contents-begin link)
@@ -785,11 +792,12 @@ Finally, the main interactive function that gets invoked through a hotkey. With 
                          (nth 3 target))))
             (unless (org-string-nw-p path)
               (user-error "Selected heading has no usable anchor"))
-            (if replace
+            (if (or replace selection)
                 (progn
                   (goto-char start)
                   (delete-region start end)
-                  (insert (org-link-make-string path description)))
+                  (insert (org-link-make-string path (or selected-text description)))
+                  (deactivate-mark))
               (goto-char origin)
               (org-insert-link nil path title))))
       (dolist (marker (list origin start end))
@@ -1060,7 +1068,7 @@ I use `ox-typst` for Typst export, with `C-c C-e y` as the shortcut in my custom
 ```
 
 
-### Hugo posts {#hugo-posts}
+### Blogging with Hugo and ox-hugo {#blogging-with-hugo-and-ox-hugo}
 
 I write my blog posts in Org and export them with `ox-hugo`. I install it explicitly and load it after `ox`. I also ask it to export keyboard markup as code, which works with my site's styling.
 
@@ -1143,6 +1151,37 @@ Configure `mermaid` blocks as "raw" ([reference](https://ox-hugo.scripter.co/doc
 (after! ox-hugo
   (add-to-list 'org-hugo-special-block-type-properties
                '("mermaid" . (:raw t))))
+```
+
+When saving an article in `TODO` or `DRAFT` states, ensure it has an `EXPORT_DATE` property, so that it's sorted correctly in the draft preview, instead of defaulting to `1 January 0001`.
+
+When the article is finished and marked as `DONE`, Org automatically adds a `CLOSED` timestamp which takes precedence. If  `SCHEDULED` is added (with `C-c C-s` or `M-x org-schedule`), then it takes precedence over `CLOSED`.
+
+```emacs-lisp
+(after! org
+  (defun zz/org-hugo-ensure-draft-dates (&rest _)
+    "Assign a date to Hugo drafts that do not have one."
+    (when (and (derived-mode-p 'org-mode)
+               buffer-file-name
+               (string-suffix-p "/content-org/zzamboni.org"
+                                buffer-file-name))
+      (org-with-wide-buffer
+       (org-map-entries
+        (lambda ()
+          (when (and
+                 (member (org-get-todo-state) '("TODO" "DRAFT"))
+                 (org-entry-get nil "EXPORT_FILE_NAME")
+                 (not (org-entry-get nil "EXPORT_DATE")))
+            (org-entry-put
+             nil "EXPORT_DATE"
+             (format-time-string (org-time-stamp-format t)))))
+        nil 'file))))
+
+  (add-hook 'before-save-hook #'zz/org-hugo-ensure-draft-dates))
+
+(after! ox-hugo
+  (advice-add 'org-hugo-export-wim-to-md
+              :before #'zz/org-hugo-ensure-draft-dates))
 ```
 
 In my website Org file, I run `M-x zz/org-hugo-add-to-series` from anywhere inside a post. I choose a series and the command gives the post the next part number, counting drafts. If the post is already in that series, it keeps its number. I export the post as usual.
