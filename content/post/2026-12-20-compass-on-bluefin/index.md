@@ -2,10 +2,12 @@
 title = "Compass on Bluefin: a modern Linux launcher"
 author = ["Diego Zamboni"]
 summary = "How I set up Compass on Fedora Bluefin with working snippets, clipboard history and GNOME shortcuts."
-date = 2026-12-20T00:00:00+01:00
+date = 2026-12-21T00:35:00+01:00
+publishDate = 2026-12-22T08:00:00+01:00
 tags = ["linux", "mac", "bluefin", "gnome", "wayland", "howto"]
-draft = true
+draft = false
 creator = "Emacs (Org mode + ox-hugo)"
+featureimage = "img/compass-icon.svg"
 series = ["Linux on Mac"]
 series_order = 4
 +++
