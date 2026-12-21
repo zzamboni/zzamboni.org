@@ -2665,7 +2665,7 @@ I will post more Elvish tips and tricks over time.
 ** Running Linux on Mac :linux:mac:
 
 *** DONE Compass on Bluefin: a modern Linux launcher :bluefin:gnome:wayland:howto:
-CLOSED: [2026-12-21 Mon 00:35] SCHEDULED: <2026-12-22 Tue 08:00>
+CLOSED: [2026-12-21 Mon 00:35] SCHEDULED: <2026-12-22 Tue 15:00>
 :PROPERTIES:
 :EXPORT_DATE: <2026-12-20 Sun>
 :export_hugo_bundle: 2026-12-20-compass-on-bluefin
