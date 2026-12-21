@@ -348,3 +348,24 @@ The publication validation workflow also runs these tests on relevant pushes.
 
 References: [Netlify Scheduled Functions](https://docs.netlify.com/build/functions/scheduled-functions/)
 and [GitHub workflow dispatch API](https://docs.github.com/en/rest/actions/workflows?apiVersion=2026-03-10#create-a-workflow-dispatch-event).
+
+## Scheduled posts on iPhone
+
+Non-draft Netlify builds run `scripts/scheduled_feed.py` before rendering.
+It uses Hugo's future inventory and writes an unlinked, **public**
+`/scheduled.json` containing the generation time and each upcoming non-draft
+post's title, UTC publication time and URL path. No article bodies are included.
+The feed is a build snapshot. A passed deadline does not confirm publication.
+Keep builds for schedule edits, cancellations and other site changes even
+when no new post is due. The scheduled detector already skips unnecessary
+hook requests.
+
+Copy [Scheduled Posts.js](../scripts/scriptable/Scheduled%20Posts.js) into a
+new Scriptable script named **Scheduled Posts**. Run it once to see the full
+list and cache it on the phone. Add a medium or large Scriptable widget,
+edit it and select that script. Tap a title for its draft preview (requires
+a recent on-demand draft build), or the widget background for the full list.
+Publication times use Zürich time and show local time when different.
+The widget requests refreshes every 15 minutes, subject to iOS scheduling.
+An offline copy can miss schedule changes. The timestamp shows the feed build
+in device time. No token is needed.
