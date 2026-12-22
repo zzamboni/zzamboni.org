@@ -7,6 +7,7 @@ publishDate = 2027-01-05T15:00:00+01:00
 tags = ["emacs", "orgmode", "typst", "documentation", "howto"]
 draft = false
 creator = "Emacs (Org mode + ox-hugo)"
+featureimage = "img/generated/2026-10-31-org-mode-cheat-sheet-with-typst.webp"
 +++
 
 I have used Emacs for a long time, and my configuration has grown complex enough to accumulate plenty of useful commands that I promptly forget when I need them. For this reason I decided to create a [personal cheat sheet](https://github.com/zzamboni/dot-doom/blob/main/cheatsheet.pdf): short tables of tasks, keybindings, and command names I use in blogging, inserting images, and working with Org documents. My goal was not to document every possible Emacs command, but to focus on those I use infrequently enough to forget, but frequently enough to be necessary.
