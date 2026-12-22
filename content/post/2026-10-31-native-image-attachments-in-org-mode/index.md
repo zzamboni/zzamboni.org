@@ -9,6 +9,7 @@ draft = false
 creator = "Emacs (Org mode + ox-hugo)"
 series = ["My website setup"]
 series_order = 3
+featureimage = "img/generated/2026-10-31-native-image-attachments-in-org-mode.webp"
 +++
 
 A few years ago I [wrote about inserting screenshots into Org documents]({{< relref "2020-08-09-how-to-insert-screenshots-in-org-documents-on-macos" >}}) using `org-download` and `pngpaste`. That setup served me well, but my image-handling configuration gradually acquired wrappers for choosing filenames, copying existing files, and formatting links, and it felt increasingly fragile and disjoint.

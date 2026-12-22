@@ -723,6 +723,7 @@ CLOSED: [2026-12-21 Mon 18:44] SCHEDULED: <2026-12-29 Tue 15:00>
 :export_file_name: index
 :custom_id: native-image-attachments-in-org-mode
 :export_hugo_custom_front_matter+: :series '("My website setup")' :series_order 3
+:export_hugo_custom_front_matter: :featureimage img/generated/2026-10-31-native-image-attachments-in-org-mode.webp
 :END:
 #+begin_description
 How I modernized my media-capture setup in Org-mode.
