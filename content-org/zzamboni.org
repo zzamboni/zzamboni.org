@@ -834,6 +834,7 @@ CLOSED: [2026-12-21 Mon 22:51] SCHEDULED: <2027-01-05 Tue 15:00>
 :export_hugo_bundle: 2026-10-31-org-mode-cheat-sheet-with-typst
 :export_file_name: index
 :custom_id: org-mode-cheat-sheet-with-typst
+:export_hugo_custom_front_matter: :featureimage img/generated/2026-10-31-org-mode-cheat-sheet-with-typst.webp
 :END:
 #+begin_description
 Why and how to maintain a personal Emacs cheat sheet with Org-mode
