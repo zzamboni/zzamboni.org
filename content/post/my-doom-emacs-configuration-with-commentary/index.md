@@ -2,7 +2,7 @@
 title = "My Doom Emacs configuration, with commentary"
 author = ["Diego Zamboni"]
 summary = "I switched from my hand-crafted Emacs config to Doom Emacs some time ago, and I am very happy with it. This is my full, working Doom Emacs config in literate form."
-date = 2020-10-19T09:07:00+02:00
+date = 2020-10-19T09:07:00-05:00
 tags = ["config", "literateprogramming", "literateconfig", "howto", "emacs", "doom"]
 draft = false
 creator = "Emacs (Org mode + ox-hugo)"
@@ -13,13 +13,17 @@ series_order = 1
 
 {{< leanpubbook book="lit-config" style="float:right" >}}
 
-Last update: **December 21, 2026**
+Last update: **December 22, 2026**
 
 In my ongoing series of [literate config files](/tags/literateconfig/), I am now posting my [Doom Emacs](https://github.com/hlissner/doom-emacs/) config. I switched to Doom from my [hand-crafted Emacs config](/post/my-emacs-configuration-with-commentary/) some time ago, and I have been really enjoying it. Hope you find it useful!
 
 As usual, the post below is included directly from my live [doom.org](https://github.com/zzamboni/dot-doom/blob/master/doom.org) file.
 
 If you are interested in writing your own Literate Config files, check out my book [Literate Config](https://leanpub.com/lit-config) on Leanpub!
+
+{{< figure src="doom-emacs-color.png" >}}
+
+This is my [literate](https://leanpub.com/lit-config) Doom Emacs configuration. I use Emacs keybindings, Vertico and Corfu for completion, and Org for pretty much everything involving notes, tasks, writing, and publishing. I keep the code and its explanations together here, and generate the actual configuration files from it. My [cheat sheet](https://github.com/zzamboni/dot-doom/blob/main/cheatsheet.pdf) is where I look when I forget a command.
 
 
 ## Maintaining this configuration {#maintaining-this-configuration}
@@ -543,8 +547,6 @@ I leave the automatic Roam backlinks buffer off. If I want it later, Doom's opti
 (zz/add-file-keybinding "C-c z d" "~/org/diary.org" "diary.org")
 
 (setq org-roam-directory "~/Dropbox/Personal/org-roam/")
-
-(setq org-attach-id-dir "attachments/")
 ```
 
 
@@ -555,6 +557,8 @@ I use Org's built-in `org-attach` and `yank-media` to paste images. My `C-y` com
 For image export, I need bare links such as `[[attachment:image.png]]`. Org 9.8's image handler adds a filename description, so the advice below strips it while I paste an image. Other attachment links can still have descriptions. This hooks into a private Org function, so I'll need to check it when I upgrade Org.
 
 ```emacs-lisp
+(setq org-attach-id-dir "attachments/")
+
 (after! org
   (setq org-attach-use-inheritance t
         org-attach-preferred-new-method 'id
@@ -1072,8 +1076,6 @@ I use `ox-typst` for Typst export, with `C-c C-e y` as the shortcut in my custom
 
 I write my blog posts in Org and export them with `ox-hugo`. I install it explicitly and load it after `ox`. I also ask it to export keyboard markup as code, which works with my site's styling.
 
-My `h` capture template, based on the [ox-hugo capture example](https://ox-hugo.scripter.co/doc/org-capture-setup/), adds a post under `Ideas` in my website's Org source. It sets up a dated page bundle, a readable anchor, an attachment ID, and a default featured image, so I can get straight to writing.
-
 ```emacs-lisp
 (package! ox-hugo)
 ```
@@ -1085,7 +1087,8 @@ My `h` capture template, based on the [ox-hugo capture example](https://ox-hugo.
   (setq org-hugo-use-code-for-kbd t))
 ```
 
-I want Hugo to put assets in the same place whether I opened the source file myself or Emacs restored it at startup. To make that consistent, I normalize the export directory through `org-export-before-processing-functions`. That hook runs in the temporary export buffer, so my source buffer's directory stays as it was.
+
+#### Directory style for ox-hugo exports {#directory-style-for-ox-hugo-exports}
 
 I currently set `zz/org-hugo-directory-style` to `abbreviated` to get flat asset copying for my site under the home directory. This relies on a path-comparison bug in ox-hugo 0.12.1, so an upstream fix could change it. Setting it to `canonical` uses ox-hugo's nested asset layout instead. The workaround doesn't guarantee flat copying outside the home directory, and the exporter's separate rules for static files and bundle-named directories still apply.
 
@@ -1097,7 +1100,11 @@ Abbreviated preserves flat assets under HOME with ox-hugo 0.12.1,
 but relies on its path-comparison bug, not a supported layout option."
   :type '(choice (const canonical) (const abbreviated))
   :group 'org-export-hugo)
+```
 
+I discovered an inconsistency in the folder name used, depending on whether I opened the source file myself or Emacs restored it at startup. To make it consistent, I normalize the export directory through `org-export-before-processing-functions`.
+
+```emacs-lisp
 (defun zz/org-hugo-normalize-export-directory (backend)
   "Normalize the temporary export buffer's directory for Hugo BACKEND."
   (when (org-export-derived-backend-p backend 'hugo)
@@ -1110,6 +1117,56 @@ but relies on its path-comparison bug, not a supported layout option."
   (add-hook 'org-export-before-processing-functions
             #'zz/org-hugo-normalize-export-directory))
 ```
+
+
+#### Mermaid block configuration {#mermaid-block-configuration}
+
+Configure `mermaid` blocks as "raw" ([reference](https://ox-hugo.scripter.co/doc/org-special-blocks/?utm_source=chatgpt.com#raw-org-contents)) so that they are exported as-is instead of using HTML entities.
+
+```emacs-lisp
+(after! ox-hugo
+  (add-to-list 'org-hugo-special-block-type-properties
+               '("mermaid" . (:raw t))))
+```
+
+
+#### Article dates {#article-dates}
+
+When saving an article in `TODO` or `DRAFT` states, ensure it has an `EXPORT_DATE` property, so that it's sorted correctly in the draft preview, instead of defaulting to `1 January 0001`.
+
+When the article is finished and marked as `DONE`, Org automatically adds a `CLOSED` timestamp which takes precedence. If  `SCHEDULED` is added (with `C-c C-s` or `M-x org-schedule`), then it takes precedence over `CLOSED`.
+
+```emacs-lisp
+(after! org
+  (defun zz/org-hugo-ensure-draft-dates (&rest _)
+    "Assign a date to Hugo drafts that do not have one."
+    (when (and (derived-mode-p 'org-mode)
+               buffer-file-name
+               (string-suffix-p "/content-org/zzamboni.org"
+                                buffer-file-name))
+      (org-with-wide-buffer
+       (org-map-entries
+        (lambda ()
+          (when (and
+                 (member (org-get-todo-state) '("TODO" "DRAFT"))
+                 (org-entry-get nil "EXPORT_FILE_NAME")
+                 (not (org-entry-get nil "EXPORT_DATE")))
+            (org-entry-put
+             nil "EXPORT_DATE"
+             (format-time-string (org-time-stamp-format t)))))
+        nil 'file))))
+
+  (add-hook 'before-save-hook #'zz/org-hugo-ensure-draft-dates))
+
+(after! ox-hugo
+  (advice-add 'org-hugo-export-wim-to-md
+              :before #'zz/org-hugo-ensure-draft-dates))
+```
+
+
+#### Capture template for new blog posts {#capture-template-for-new-blog-posts}
+
+My `h` capture template, based on the [ox-hugo capture example](https://ox-hugo.scripter.co/doc/org-capture-setup/), adds a post under `Ideas` in my website's Org source. It sets up a dated page bundle, a readable anchor, a new attachment ID, and a default featured image, so I can get straight to writing.
 
 ```emacs-lisp
 (after! org-capture
@@ -1145,44 +1202,8 @@ but relies on its path-comparison bug, not a supported layout option."
                  :jump-to-captured t)))
 ```
 
-Configure `mermaid` blocks as "raw" ([reference](https://ox-hugo.scripter.co/doc/org-special-blocks/?utm_source=chatgpt.com#raw-org-contents)) so that they are exported as-is instead of using HTML entities.
 
-```emacs-lisp
-(after! ox-hugo
-  (add-to-list 'org-hugo-special-block-type-properties
-               '("mermaid" . (:raw t))))
-```
-
-When saving an article in `TODO` or `DRAFT` states, ensure it has an `EXPORT_DATE` property, so that it's sorted correctly in the draft preview, instead of defaulting to `1 January 0001`.
-
-When the article is finished and marked as `DONE`, Org automatically adds a `CLOSED` timestamp which takes precedence. If  `SCHEDULED` is added (with `C-c C-s` or `M-x org-schedule`), then it takes precedence over `CLOSED`.
-
-```emacs-lisp
-(after! org
-  (defun zz/org-hugo-ensure-draft-dates (&rest _)
-    "Assign a date to Hugo drafts that do not have one."
-    (when (and (derived-mode-p 'org-mode)
-               buffer-file-name
-               (string-suffix-p "/content-org/zzamboni.org"
-                                buffer-file-name))
-      (org-with-wide-buffer
-       (org-map-entries
-        (lambda ()
-          (when (and
-                 (member (org-get-todo-state) '("TODO" "DRAFT"))
-                 (org-entry-get nil "EXPORT_FILE_NAME")
-                 (not (org-entry-get nil "EXPORT_DATE")))
-            (org-entry-put
-             nil "EXPORT_DATE"
-             (format-time-string (org-time-stamp-format t)))))
-        nil 'file))))
-
-  (add-hook 'before-save-hook #'zz/org-hugo-ensure-draft-dates))
-
-(after! ox-hugo
-  (advice-add 'org-hugo-export-wim-to-md
-              :before #'zz/org-hugo-ensure-draft-dates))
-```
+#### Series management {#series-management}
 
 In my website Org file, I run `M-x zz/org-hugo-add-to-series` from anywhere inside a post. I choose a series and the command gives the post the next part number, counting drafts. If the post is already in that series, it keeps its number. I export the post as usual.
 

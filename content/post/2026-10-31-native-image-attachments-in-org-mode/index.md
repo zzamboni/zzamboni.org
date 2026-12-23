@@ -7,9 +7,9 @@ publishDate = 2026-12-29T15:00:00+01:00
 tags = ["emacs", "orgmode", "doom", "blogging", "howto"]
 draft = false
 creator = "Emacs (Org mode + ox-hugo)"
+featureimage = "img/generated/2026-10-31-native-image-attachments-in-org-mode.webp"
 series = ["My website setup"]
 series_order = 3
-featureimage = "img/generated/2026-10-31-native-image-attachments-in-org-mode.webp"
 +++
 
 A few years ago I [wrote about inserting screenshots into Org documents]({{< relref "2020-08-09-how-to-insert-screenshots-in-org-documents-on-macos" >}}) using `org-download` and `pngpaste`. That setup served me well, but my image-handling configuration gradually acquired wrappers for choosing filenames, copying existing files, and formatting links, and it felt increasingly fragile and disjoint.
@@ -27,7 +27,7 @@ First, I configure the Org-mode attachment directory to be relative to the Org d
 (setq org-attach-id-dir "attachments/")
 ```
 
-Org partitions ID-based attachments into directories under that location. With attachment inheritance enabled, Org-mode traverses heading upwards until it finds a heading with a `CUSTOM_ID` and uses it instead of requiring a new directory for every subsection. My new-post capture template already supplies an ID, and Org can create one when needed elsewhere.
+Org partitions ID-based attachments into directories under that location. With attachment inheritance enabled, Org-mode traverses heading upwards until it finds a heading with an `ID` property and uses it instead of requiring a new directory for every subsection. My [new-post capture template]({{< relref "/post/my-doom-emacs-configuration-with-commentary/index.md#capture-template-for-new-blog-posts" >}}) already supplies an `ID`, and Org can create one when needed elsewhere.
 
 Here is the `org-attach` configuration block from [my Doom configuration]({{< relref "my-doom-emacs-configuration-with-commentary" >}}):
 
