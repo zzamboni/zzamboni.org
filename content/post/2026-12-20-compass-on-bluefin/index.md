@@ -55,7 +55,7 @@ getcap ./compass-input-server
 ```
 
 {{< warning >}}
-This is a powerful privilege: `CAP_DAC_OVERRIDE` can bypass ordinary file permissions. Only do it for a helper you trust, and remember to repeat it when you install a newer version.
+This is a powerful privilege: `CAP_DAC_OVERRIDE` can bypass ordinary file permissions. Make sure the helper file can only modified by you. Remember to repeat it when you install a newer version.
 {{< /warning >}}
 
 I made a small wrapper at `~/bin/compass` so the helper is always configured, even when I start Compass by hand:
