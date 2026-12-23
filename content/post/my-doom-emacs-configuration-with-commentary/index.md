@@ -2,7 +2,7 @@
 title = "My Doom Emacs configuration, with commentary"
 author = ["Diego Zamboni"]
 summary = "I switched from my hand-crafted Emacs config to Doom Emacs some time ago, and I am very happy with it. This is my full, working Doom Emacs config in literate form."
-date = 2020-10-19T09:07:00-05:00
+date = 2020-10-19T09:07:00+02:00
 tags = ["config", "literateprogramming", "literateconfig", "howto", "emacs", "doom"]
 draft = false
 creator = "Emacs (Org mode + ox-hugo)"
@@ -13,7 +13,7 @@ series_order = 1
 
 {{< leanpubbook book="lit-config" style="float:right" >}}
 
-Last update: **December 22, 2026**
+Last update: **December 23, 2026**
 
 In my ongoing series of [literate config files](/tags/literateconfig/), I am now posting my [Doom Emacs](https://github.com/hlissner/doom-emacs/) config. I switched to Doom from my [hand-crafted Emacs config](/post/my-emacs-configuration-with-commentary/) some time ago, and I have been really enjoying it. Hope you find it useful!
 
