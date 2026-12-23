@@ -16,14 +16,14 @@ I've been using [Linux on my old MacBook Pro]({{< relref "linux-on-mac" >}}), an
 
 {{< figure src="compass-screenshot.png" >}}
 
-Bluefin briefly shipped Compass through its [experimental Homebrew tap](https://github.com/ublue-os/homebrew-experimental-tap), but [removed it](https://github.com/ublue-os/bluefin/pull/5237) after some desktop issues, so I decided to use the [official AppImage](https://github.com/tuna-os/compass/releases/tag/v0.30.2).
+Bluefin briefly shipped Compass through its [experimental Homebrew tap](https://github.com/ublue-os/homebrew-experimental-tap), but [removed it](https://github.com/ublue-os/bluefin/pull/5237) after some desktop issues, so I decided to install it on my own.
 
 
 ## Why the AppImage instead of Flatpak? {#why-the-appimage-instead-of-flatpak}
 
-The Flatpak is the easiest way to install Compass, but it doesn't include the keyboard input helper needed for automatic snippet expansion. You can still pick a snippet from the launcher, but typing a keyword and having it expand anywhere requires a native helper that can read and generate keyboard events.
+The [Flatpak](https://tunaos.org/install?app=org.tunaos.compass) is the easiest way to install Compass, but due to the limitations of Flatpak sandboxing, it doesn't include the keyboard input helper needed for automatic snippet expansion. You can still pick a snippet from the launcher, but typing a keyword and having it expand anywhere requires a native helper that can read and generate keyboard events.
 
-That's the part I really wanted, so I used the AppImage.
+That's the part I really wanted, so I decided to use the [official AppImage distribution](https://github.com/tuna-os/compass/releases).
 
 
 ## Installing the Compass AppImage {#installing-the-compass-appimage}
@@ -73,7 +73,7 @@ Make the wrapper executable with `chmod +x ~/bin/compass` and make sure `~/bin` 
 
 ## GNOME integration: startup and hotkeys {#gnome-integration-startup-and-hotkeys}
 
-For enabling clipboard history and window switching, I installed the [Compass GNOME Shell extension](https://github.com/tuna-os/compass/blob/v0.30.2/extensions/gnome-shell/README.md).
+For enabling clipboard history and window switching, I installed the [Compass GNOME Shell extension](https://github.com/tuna-os/compass/blob/v0.30.2/extensions/gnome-shell/README.md) following its own instructions.
 
 For starting Compass automatically on login, I created a custom systemd service. Here's my systemd service definition, saved as `~/.config/systemd/user/app-org.tunaos.compass.service`:
 
