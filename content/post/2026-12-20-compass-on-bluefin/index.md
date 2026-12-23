@@ -14,12 +14,14 @@ series_order = 4
 
 I've been using [Linux on my old MacBook Pro]({{< relref "linux-on-mac" >}}), and one thing I missed from macOS was Raycast. Not so much the app launcher, but the other features: clipboard history, quick commands, and especially text snippets. I found [Compass](https://tunaos.org/compass), and it turns out to be a pretty nice replacement. It even supports (some) Raycast extensions natively!
 
+{{< figure src="compass-screenshot.png" >}}
+
 Bluefin briefly shipped Compass through its [experimental Homebrew tap](https://github.com/ublue-os/homebrew-experimental-tap), but [removed it](https://github.com/ublue-os/bluefin/pull/5237) after some desktop issues, so I decided to use the [official AppImage](https://github.com/tuna-os/compass/releases/tag/v0.30.2).
 
 
 ## Why the AppImage instead of Flatpak? {#why-the-appimage-instead-of-flatpak}
 
-The Flatpak is the easiest way to install Compass, but it doesn't include the keyboard input helper needed for automatic snippet expansion. You can still pick a snippet from the launcher, but typing a keyword and having it expand anywhere requires a native helper that can read keyboard events.
+The Flatpak is the easiest way to install Compass, but it doesn't include the keyboard input helper needed for automatic snippet expansion. You can still pick a snippet from the launcher, but typing a keyword and having it expand anywhere requires a native helper that can read and generate keyboard events.
 
 That's the part I really wanted, so I used the AppImage.
 
@@ -105,7 +107,7 @@ A couple of things to keep in mind:
 -   For Compass global keybindings to work, the service has to have the correct name. I had initially named it `compass.service`. Renaming it to `app-org.tunaos.compass.service` fixed that.
 -   Shortcuts sometimes failed until I restarted the service. Making Compass start after GNOME's portal services fixed it (see the `After` and `Wants` lines).
 
-The other small annoyance was the app icon, which was showing up as a generic icon. First, I extracted `org.tunaos.compass.svg` from the AppImage, copied it under `~/.local/share/icons/hicolor/scalable/apps/`:
+The other small annoyance was the app icon, which was showing up as a generic icon. First, I extracted `org.tunaos.compass.svg` from the AppImage and copied it under `~/.local/share/icons/hicolor/scalable/apps/`:
 
 ```sh
 cd ~/.local/opt/compass/0.30.2

@@ -2706,6 +2706,7 @@ CLOSED: [2026-12-21 Mon 00:35] SCHEDULED: <2026-12-22 Tue 15:00>
 :custom_id: compass-on-bluefin
 :export_hugo_custom_front_matter:  :featureimage img/compass-icon.svg
 :export_hugo_custom_front_matter+: :series '("Linux on Mac")' :series_order 4
+:ID:       5c758668-a27e-4ed4-9633-2618fc2787d6
 :END:
 #+begin_description
 How I set up Compass on Fedora Bluefin with working snippets, clipboard history and GNOME shortcuts.
@@ -2713,11 +2714,13 @@ How I set up Compass on Fedora Bluefin with working snippets, clipboard history 
 
 I've been using [[#linux-on-mac][Linux on my old MacBook Pro]], and one thing I missed from macOS was Raycast. Not so much the app launcher, but the other features: clipboard history, quick commands, and especially text snippets. I found [[https://tunaos.org/compass][Compass]], and it turns out to be a pretty nice replacement. It even supports (some) Raycast extensions natively!
 
+[[attachment:compass-screenshot.png]]
+
 Bluefin briefly shipped Compass through its [[https://github.com/ublue-os/homebrew-experimental-tap][experimental Homebrew tap]], but [[https://github.com/ublue-os/bluefin/pull/5237][removed it]] after some desktop issues, so I decided to use the [[https://github.com/tuna-os/compass/releases/tag/v0.30.2][official AppImage]].
 
 **** Why the AppImage instead of Flatpak?
 
-The Flatpak is the easiest way to install Compass, but it doesn't include the keyboard input helper needed for automatic snippet expansion. You can still pick a snippet from the launcher, but typing a keyword and having it expand anywhere requires a native helper that can read keyboard events.
+The Flatpak is the easiest way to install Compass, but it doesn't include the keyboard input helper needed for automatic snippet expansion. You can still pick a snippet from the launcher, but typing a keyword and having it expand anywhere requires a native helper that can read and generate keyboard events.
 
 That's the part I really wanted, so I used the AppImage.
 
@@ -2800,7 +2803,7 @@ A couple of things to keep in mind:
 - For Compass global keybindings to work, the service has to have the correct name. I had initially named it =compass.service=. Renaming it to =app-org.tunaos.compass.service= fixed that.
 - Shortcuts sometimes failed until I restarted the service. Making Compass start after GNOME's portal services fixed it (see the =After= and =Wants= lines).
 
-The other small annoyance was the app icon, which was showing up as a generic icon. First, I extracted =org.tunaos.compass.svg= from the AppImage, copied it under =~/.local/share/icons/hicolor/scalable/apps/=:
+The other small annoyance was the app icon, which was showing up as a generic icon. First, I extracted =org.tunaos.compass.svg= from the AppImage and copied it under =~/.local/share/icons/hicolor/scalable/apps/=:
 
 #+begin_src sh
 cd ~/.local/opt/compass/0.30.2
