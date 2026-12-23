@@ -56,7 +56,7 @@ flowchart TB
     end
 
 git["🐙 GitHub Repo"]
-hugo["🐡️ Hugo +<br/>Blowfish"]
+hugo["🐡️ Hugo +\nBlowfish"]
 netlify["☁️ Netlify"]
 site["🌐 zzamboni.org"]
 

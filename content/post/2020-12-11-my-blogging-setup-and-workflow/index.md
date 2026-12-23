@@ -91,6 +91,7 @@ My repository contains a `netlify.toml` file which is used to configure some Hug
 [build]
   ignore = "node ./scripts/netlify-ignore.mjs"
   command = """
+    set -e
     echo "BUILD_DRAFTS=$BUILD_DRAFTS"
     echo "CONTEXT=$CONTEXT"
     if [ "$BUILD_DRAFTS" = "true" ] && [ "$BRANCH" = "staging" ]; then
@@ -108,6 +109,7 @@ My repository contains a `netlify.toml` file which is used to configure some Hug
       echo "Build command: hugo --gc --minify --buildDrafts --buildFuture -b $URL"
       hugo --gc --minify --buildDrafts --buildFuture -b $URL
     else
+      python3 scripts/scheduled_feed.py "$URL"
       echo "Build command: hugo --gc --minify -b $URL"
       hugo --gc --minify -b $URL
     fi
@@ -141,6 +143,12 @@ My repository contains a `netlify.toml` file which is used to configure some Hug
 # Headers Configuration
 #------------------
 # Global Security Headers
+[[headers]]
+for = "/scheduled.json"
+[headers.values]
+Cache-Control = "no-cache, must-revalidate"
+X-Robots-Tag = "noindex, nofollow"
+
 [[headers]]
 for = "/*"
 [headers.values]
