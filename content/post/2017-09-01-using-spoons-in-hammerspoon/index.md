@@ -110,7 +110,7 @@ If we wanted to make the circle green, we can assign the configuration value lik
 The next time you invoke the `show()` method, either directly or through the hotkey, you will see the circle in the new color.
 
 {{< tip >}}
-(We will look at this in more detail in a future installment about Lua, but in case you were wondering...)
+(We look at this in more detail in [Just Enough Lua, Part 1]({{< relref "/post/2017-10-21-just-enough-lua-to-be-productive-in-hammerspoon-part1/index.md#dot-vs-colon-method-access-in-lua" >}}), but in case you were wondering...)
 
 You may have noticed that the configuration variable was accessed with a dot (`spoon.MouseCircle.color`), and we also used it for some function calls earlier (e.g. [`hs.notify.show`](https://www.hammerspoon.org/docs/hs.notify#show), whereas for the `show()` method we used a colon (`spoon.MouseCircle:show()`). The latter is Lua's object-method-call notation, and its effect is to pass the object on which the method is being called as an implicit first argument called `self`. This is simply a syntactic shortcut, i.e. the following two are equivalent:
 

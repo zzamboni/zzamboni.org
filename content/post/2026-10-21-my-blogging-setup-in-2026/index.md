@@ -136,7 +136,7 @@ The screenshots below show the complete process, from sharing a photo or link on
 
 {{< figure src="20261029-162927_link-photo-on-website.png" caption="<span class=\"figure-number\">Figure 8: </span>The end result: link and photo on my website homepage." >}}
 
-Both shortcuts default to creating drafts, but this can be configured. My upcoming post _Posting links and photos from my phone with Netlify and iOS Shortcuts_ walks through the functions, the Shortcuts, and how the pieces fit together.
+Both shortcuts default to creating drafts, but this can be configured. My [post about posting links and photos with iOS Shortcuts and Netlify functions]({{< relref "2026-10-07-linkblog-and-photoblog-with-netlify-and-shortcuts" >}}) walks through the functions, the Shortcuts, and how the pieces fit together.
 
 
 ## A specialized source for my CV {#a-specialized-source-for-my-cv}

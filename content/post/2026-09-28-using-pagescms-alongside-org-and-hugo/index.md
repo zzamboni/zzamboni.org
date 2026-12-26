@@ -148,4 +148,4 @@ The image workflow opens a pull request instead of merging its result. I can ins
 
 The two writing paths now have distinct jobs. Org mode is where I develop a deeper article; Pages CMS is where I can capture and edit a short post without turning it into a laptop project. Both still end up as files in Git and pages built by Hugo. The configuration is a collection of small choices, but together they remove just enough friction that a quick idea has a reasonable chance of becoming an actual post.
 
-In future posts I'll show how I have created link- and photo-specific sections (including custom rendering) of my blog, and matching iOS Shortcuts to easily post them.
+I later described the link- and photo-specific sections of my blog, including their custom rendering and matching iOS Shortcuts, in [Posting links and photos with iOS Shortcuts and Netlify functions]({{< relref "2026-10-07-linkblog-and-photoblog-with-netlify-and-shortcuts" >}}).

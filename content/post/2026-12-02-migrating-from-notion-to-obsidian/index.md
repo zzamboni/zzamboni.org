@@ -21,7 +21,7 @@ These are the community plugins I have settled on so far:
 -   [Tasks](https://community.obsidian.md/plugins/obsidian-tasks-plugin) for task management. I use it for recurring tasks (e.g. payments, etc.) and a dashboard that brings together the tasks that need my attention.
 -   [Image Manager](https://community.obsidian.md/plugins/image-manager) for finding stock images, downloading them into my vault, and using them as note banners or inline images. I like that the images are stored locally along with everything else.
 
-I also built a small iOS Share Sheet integration (I'll write more about that later) to make filing documents from my phone as convenient as possible. My document-scanning shortcut now feeds into the same workflow.
+I also built a small [iOS Share Sheet integration with Scriptable]({{< relref "2026-12-01-obsidian-ios-share-sheet-scriptable" >}}) to make filing documents from my phone as convenient as possible. My document-scanning shortcut now feeds into the same workflow.
 
 For backups, I added my Obsidian directory to my existing [rclone](https://rclone.org/) setup, which stores encrypted copies in Backblaze B2 independently of synchronization.
 

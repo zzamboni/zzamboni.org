@@ -33,4 +33,4 @@ Of course, Elvish is not without its quirks and drawbacks. None of these has bee
 
 I am very happy with Elvish, and if you are interested in this sort of thing, I encourage you to take a look. If you need a starting point, you can use [my configuration files](https://github.com/zzamboni/vcsh_elvish/tree/master/.elvish/) at as an example of the kind of things you can do with it.
 
-I will post more Elvish tips and tricks over time.
+I have posted more Elvish tips and tricks since then; see [the Elvish tag page](/tags/elvish/).

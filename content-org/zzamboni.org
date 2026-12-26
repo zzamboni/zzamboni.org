@@ -1341,7 +1341,7 @@ Another useful development tool is the =hs= command, which you can run from your
  {{{hsapi(hs.ipc,cliInstall)}}} creates symlinks under =/usr/local/= to the =hs= command and its manual page file, located inside the Hammerspoon application bundle. Under some circumstances (particularly if you build Hammerspoon from source, or if you install different versions of it), you may end up with broken symlinks. If the =hs= command stops working and =hs.ipc.cliInstall()= doesn't fix it, look for broken symlinks left behind from old versions of Hammerspoon.  Remove them and things should work again.
 #+end_warning
 
-Now you have all the tools for developing your Hammerspoon configuration. In the next installment we will look at how you can save yourself a lot of coding by using pre-made modules. In the meantime, feel free to look through my [[#my-hammerspoon-configuration--with-commentary][Hammerspoon configuration file]] for ideas, and please let me know your thoughts in the comments!
+Now you have all the tools for developing your Hammerspoon configuration. In the next installment, [[hugo-ref:/post/2017-09-01-using-spoons-in-hammerspoon/index.md][Using Spoons in Hammerspoon]], we look at how you can save yourself a lot of coding by using pre-made modules. In the meantime, feel free to look through my [[#my-hammerspoon-configuration--with-commentary][Hammerspoon configuration file]] for ideas, and please let me know your thoughts in the comments!
 
 *** DONE Using Spoons in Hammerspoon :howto:spoons:
 CLOSED: [2017-09-01 Fri 17:55]
@@ -1458,7 +1458,7 @@ The next time you invoke the =show()= method, either directly or through the hot
 
 #+begin_tip
 
-(We will look at this in more detail in a future installment about Lua, but in case you were wondering...)
+(We look at this in more detail in [[hugo-ref:/post/2017-10-21-just-enough-lua-to-be-productive-in-hammerspoon-part1/index.md#dot-vs-colon-method-access-in-lua][Just Enough Lua, Part 1]], but in case you were wondering...)
 
 You may have noticed that the configuration variable was accessed with a dot (=spoon.MouseCircle.color=), and we also used it for some function calls earlier (e.g. {{{hsapi(hs.notify,show)}}}, whereas for the =show()= method we used a colon (=spoon.MouseCircle:show()=). The latter is Lua's object-method-call notation, and its effect is to pass the object on which the method is being called as an implicit first argument called =self=. This is simply a syntactic shortcut, i.e. the following two are equivalent:
 
@@ -2693,7 +2693,7 @@ Of course, Elvish is not without its quirks and drawbacks. None of these has bee
 
 I am very happy with Elvish, and if you are interested in this sort of thing, I encourage you to take a look. If you need a starting point, you can use [[https://github.com/zzamboni/vcsh_elvish/tree/master/.elvish/][my configuration files]] at as an example of the kind of things you can do with it.
 
-I will post more Elvish tips and tricks over time.
+I have posted more Elvish tips and tricks since then; see [[/tags/elvish/][the Elvish tag page]].
 
 ** Running Linux on Mac :linux:mac:
 
@@ -2918,7 +2918,7 @@ CLOSED: [2025-10-14 Tue 22:23]
 I recently learned how to extend the life of an old Mac by installing Linux on it. It's like having a new machine!
 #+end_description
 
-I've been a Mac user and fan for many years. However, my current work machine is a Windows laptop (to which, reluctantly, I've gotten used by now), and my personal machine is a 13" 2015 Macbook Pro which was pretty beefed up at the time (16GB, 500GB SSD), but which has felt slower as macOS has progressed. Officially it can only run up to Monterey (macOS 12), and even then it felt quite slow. Some time ago I installed [[https://dortania.github.io/OpenCore-Legacy-Patcher/][OpenCore Legacy Patcher]] so I could use it with newer versions of macOS. Most recently I had updated it to Sequoia (macOS 15), and by this time the machine felt almost unusable. So I decided to bring it back to life by installing Linux on it. In this and following posts I will write about this process, including some tips and problems I've encountered along the way.
+I've been a Mac user and fan for many years. However, my current work machine is a Windows laptop (to which, reluctantly, I've gotten used by now), and my personal machine is a 13" 2015 Macbook Pro which was pretty beefed up at the time (16GB, 500GB SSD), but which has felt slower as macOS has progressed. Officially it can only run up to Monterey (macOS 12), and even then it felt quite slow. Some time ago I installed [[https://dortania.github.io/OpenCore-Legacy-Patcher/][OpenCore Legacy Patcher]] so I could use it with newer versions of macOS. Most recently I had updated it to Sequoia (macOS 15), and by this time the machine felt almost unusable. So I decided to bring it back to life by installing Linux on it. In this post and the [[hugo-ref:/series/linux-on-mac/_index.md][rest of the series]], I write about this process, including some tips and problems I've encountered along the way.
 
 Let me start by saying I'm extremely happy with the result! My old Mac feels like a new machine again - it's fast and responsive. It's also been great to catch up with the Linux desktop universe. The last time I had regularly used a Linux machine as my desktop was back in 2007 or so, when I had Gentoo Linux installed on my laptop at work. I've been pleasantly surprised by  the evolution of Linux desktop environments since then!
 
@@ -3822,7 +3822,7 @@ The screenshots below show the complete process, from sharing a photo or link on
 #+caption: The end result: link and photo on my website homepage.
 [[attachment:20261029-162927_link-photo-on-website.png]]
 
-Both shortcuts default to creating drafts, but this can be configured. My upcoming post /Posting links and photos from my phone with Netlify and iOS Shortcuts/ walks through the functions, the Shortcuts, and how the pieces fit together.
+Both shortcuts default to creating drafts, but this can be configured. My [[#linkblog-and-photoblog-from-my-phone][post about posting links and photos with iOS Shortcuts and Netlify functions]] walks through the functions, the Shortcuts, and how the pieces fit together.
 
 ***** A specialized source for my CV
 
@@ -4110,7 +4110,7 @@ The image workflow opens a pull request instead of merging its result. I can ins
 
 The two writing paths now have distinct jobs. Org mode is where I develop a deeper article; Pages CMS is where I can capture and edit a short post without turning it into a laptop project. Both still end up as files in Git and pages built by Hugo. The configuration is a collection of small choices, but together they remove just enough friction that a quick idea has a reasonable chance of becoming an actual post.
 
-In future posts I'll show how I have created link- and photo-specific sections (including custom rendering) of my blog, and matching iOS Shortcuts to easily post them.
+I later described the link- and photo-specific sections of my blog, including their custom rendering and matching iOS Shortcuts, in [[#linkblog-and-photoblog-from-my-phone][Posting links and photos with iOS Shortcuts and Netlify functions]].
 
 **** DONE When a local timestamp pretends to be UTC :hugo:pagescms:troubleshooting:howto:
 CLOSED: [2026-09-27 Sun 17:21]
@@ -5391,7 +5391,7 @@ These are the community plugins I have settled on so far:
 - [[https://community.obsidian.md/plugins/obsidian-tasks-plugin][Tasks]] for task management. I use it for recurring tasks (e.g. payments, etc.) and a dashboard that brings together the tasks that need my attention. 
 - [[https://community.obsidian.md/plugins/image-manager][Image Manager]] for finding stock images, downloading them into my vault, and using them as note banners or inline images. I like that the images are stored locally along with everything else.
 
-I also built a small iOS Share Sheet integration (I'll write more about that later) to make filing documents from my phone as convenient as possible. My document-scanning shortcut now feeds into the same workflow. 
+I also built a small [[#obsidian-ios-share-sheet-scriptable][iOS Share Sheet integration with Scriptable]] to make filing documents from my phone as convenient as possible. My document-scanning shortcut now feeds into the same workflow.
 
 For backups, I added my Obsidian directory to my existing [[https://rclone.org/][rclone]] setup, which stores encrypted copies in Backblaze B2 independently of synchronization.
 

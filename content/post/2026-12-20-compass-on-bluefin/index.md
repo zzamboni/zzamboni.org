@@ -108,7 +108,7 @@ A couple of things to keep in mind:
 -   Shortcuts sometimes failed until I restarted the service. Making Compass start after GNOME's portal services fixed it (see the `After` and `Wants` lines).
 
 {{< tip >}}
-If you're running Compass on an older Intel GPU, try adding `Environment=WGPU_BACKEND=gl` under `[Service]` in your systemd unit. On my Haswell-based MacBook Pro, Compass was taking a couple of seconds to appear after being idle, even though it was already running. Switching from Vulkan to OpenGL made it open almost instantly and also got rid of the "Haswell Vulkan support is incomplete" warnings. Don't forget to run `systemctl --user daemon-reload` and restart the Compass service after making the change.
+If you're running Compass on an older Intel GPU, try adding <kbd>Environment=WGPU_BACKEND=gl</kbd> under <kbd>[Service]</kbd> in your systemd unit. On my Haswell-based MacBook Pro, Compass was taking a couple of seconds to appear after being idle, even though it was already running. Switching from Vulkan to OpenGL made it open almost instantly and also got rid of the "Haswell Vulkan support is incomplete" warnings. Don't forget to run <kbd>systemctl --user daemon-reload</kbd> and restart the Compass service after making the change.
 {{< /tip >}}
 
 The other small annoyance was the app icon, which was showing up as a generic icon. First, I extracted `org.tunaos.compass.svg` from the AppImage and copied it under `~/.local/share/icons/hicolor/scalable/apps/`:
