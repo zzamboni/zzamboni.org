@@ -20,3 +20,5 @@ share_this_article:
   other: Share this article
 series_upcoming:
   other: Upcoming
+list_word_count_short:
+  other: "{{ .Count }}w"

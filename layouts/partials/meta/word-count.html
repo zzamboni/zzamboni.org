@@ -1,0 +1,6 @@
+{{/* Preserve the full word count, with a compact variant for narrow listings. */}}
+{{- $fullCount := i18n "article.word_count" .WordCount | markdownify -}}
+<span>
+  <span class="list-word-count-full">{{ $fullCount }}</span><abbr class="list-word-count-short" title="{{ $fullCount | plainify }}">{{- i18n "list_word_count_short" .WordCount -}}</abbr>
+</span>
+{{- /* Trim EOF */ -}}
