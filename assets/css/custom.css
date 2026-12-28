@@ -357,7 +357,42 @@
   }
 }
 @media (max-width: 767px) {
-  .home-feeds { grid-template-columns: minmax(0, 1fr); }
+  .home-feeds {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-block: 2rem;
+  }
+  .home-post-list { gap: 1.75rem; }
+
+  /* Keep summary markup but use compact, uncropped thumbnails beside it.
+     Scope to the homepage and Blog; linkblog icons and other lists stay intact. */
+  :is(.home-post-list, .blog-post-list) .article-link--simple:has(> .thumbnail):not(:has(.linky-marker)) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  :is(.home-post-list, .blog-post-list) .article-link--simple .thumbnail {
+    width: clamp(90px, 24vw, 135px);
+    min-height: 0;
+  }
+  :is(.home-post-list, .blog-post-list) .article-link--simple .thumbnail img {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 135px;
+    object-fit: contain;
+    transform: none;
+  }
+  :is(.home-post-list, .blog-post-list) .article-link--simple:has(> .thumbnail):not(:has(.linky-marker)) > .thumbnail + div {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0;
+    overflow-wrap: anywhere;
+  }
+  :is(.home-post-list, .blog-post-list) .article-link--simple:has(> .thumbnail):not(:has(.linky-marker)) > div:last-child {
+    display: none;
+  }
 }
 
 /* The archive module owns archive styles; retain the Blog's archive-link focus. */

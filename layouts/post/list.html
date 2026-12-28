@@ -58,7 +58,7 @@
     {{ $groupByYear := and (not $orderByWeight) $groupByYear }}
 
     {{ if not $cardView }}
-      <section class="space-y-10 w-full">
+      <section class="blog-post-list space-y-10 w-full">
         {{ if not $orderByWeight }}
           {{ range (.Paginate ($posts.GroupByDate "2006")).PageGroups }}
             {{ if $groupByYear }}

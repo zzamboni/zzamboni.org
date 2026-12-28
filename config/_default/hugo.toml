@@ -31,7 +31,7 @@ disableAliases = true
   date = ["publishDate", ":default"]
 
 [pagination]
-  pagerSize = 100
+  pagerSize = 20
 
 [imaging]
   anchor = 'Center'
