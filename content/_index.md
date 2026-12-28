@@ -7,6 +7,6 @@ draft = false
 creator = "Emacs (Org mode + ox-hugo)"
 +++
 
-I'm a cybersecurity professional, author and incurable tinkerer. I write about [security](/tags/security/), [automation](/tags/automation/), [Emacs](/tags/emacs/), [Hammerspoon](/tags/hammerspoon/), and the tools and workflows I use every day.
+I'm a cybersecurity professional, [author](https://leanpub.com/u/zzamboni) and incurable tinkerer. I write about [automation](/tags/automation/), [Emacs](/tags/emacs/), [Hammerspoon](/tags/hammerspoon/), and way too much about [this website]({{< relref "my-website-setup" >}}).
 
-[About me](/about/) · [CV](/vita/) · [Browse the archive by year](/archive/)
+[About me](/about/) · [CV](/vita/) · [Archive by year](/archive/)
