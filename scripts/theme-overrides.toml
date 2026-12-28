@@ -48,7 +48,7 @@ reason = "Article-only related content reuses Blowfish's related-card renderer."
 [[overrides]]
 local = "layouts/partials/home/custom.html"
 upstream = "layouts/partials/home/background.html"
-reason = "Site title and page content replace the theme author profile."
+reason = "Homepage title and page content replace the theme author profile."
 
 [[overrides]]
 local = "layouts/partials/extend-single-header.html"

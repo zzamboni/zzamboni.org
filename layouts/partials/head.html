@@ -15,8 +15,10 @@
     {{ $deploymentTitle = index $deploymentTitles . | default "PREVIEW" }}
   {{ end }}
   {{ if .IsHome }}
-    <title>{{ with $deploymentTitle }}{{ . }} · {{ end }}{{ .Site.Title | emojify }}</title>
-    <meta name="title" content="{{ .Site.Title | emojify }}">
+    {{ $homeTitle := .Title | default .Site.Title }}
+    {{ if ne $homeTitle .Site.Title }}{{ $homeTitle = printf "%s · %s" $homeTitle .Site.Title }}{{ end }}
+    <title>{{ with $deploymentTitle }}{{ . }} · {{ end }}{{ $homeTitle | plainify | emojify }}</title>
+    <meta name="title" content="{{ $homeTitle | plainify | emojify }}">
   {{ else }}
     <title>{{ with $deploymentTitle }}{{ . }} · {{ end }}{{ .Title | plainify | emojify }} &middot; {{ .Site.Title | emojify }}</title>
     <meta name="title" content="{{ .Title | plainify | emojify }} &middot; {{ .Site.Title | emojify }}">

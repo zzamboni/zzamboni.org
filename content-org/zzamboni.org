@@ -34,7 +34,7 @@ This file is the source for all new and updated content on [[http://zzamboni.org
 
 * Table of Contents                                          :TOC_3:noexport:
 - [[#static-pages][Static pages]]
-  - [[#zzamboniorg][zzamboni.org]]
+  - [[#diego-zamboni][Diego Zamboni]]
   - [[#website-sections][Website sections]]
     - [[#about][About]]
     - [[#curriculum-vitae][Curriculum Vitae]]
@@ -99,13 +99,17 @@ This file is the source for all new and updated content on [[http://zzamboni.org
 
 This section contains all the static pages.
 
-** zzamboni.org
+** Diego Zamboni
 :PROPERTIES:
 :export_hugo_section: /
 :export_file_name: _index
 :export_date: 2025-11-18
 :export_hugo_aliases: /new
 :END:
+
+I'm a cybersecurity professional, author and incurable tinkerer. I write about [[/tags/security/][security]], [[/tags/automation/][automation]], [[/tags/emacs/][Emacs]], [[/tags/hammerspoon/][Hammerspoon]], and the tools and workflows I use every day.
+
+[[/about/][About me]] · [[/vita/][CV]] · [[/archive/][Browse the archive by year]]
 
 ** Website sections
 :PROPERTIES:

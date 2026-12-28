@@ -1,4 +1,4 @@
-{{/* Based on Blowfish v3.8.0 home/background.html; use the site title and page content instead of the author profile. Custom feeds replace the theme's recent articles section. */}}
+{{/* Based on Blowfish v3.8.0 home/background.html; use the homepage title and page content instead of the author profile. Custom feeds replace the theme's recent articles section. */}}
 {{ $homepageImage := "" }}
 <article class="prose dark:prose-invert max-w-full">
   <div class="relative">
@@ -46,8 +46,8 @@
           {{ end }}
         </div>
         <div class="relative z-10 flex flex-col items-center justify-center px-1 py-1 text-center">
-          <h1 class="mb-2 py-8 text-4xl font-extrabold text-neutral-800 dark:text-neutral-200">
-            {{ default .Site.Title }}
+          <h1 class="mt-5 mb-2 text-4xl font-extrabold text-neutral-800 dark:text-neutral-200">
+            {{ .Title | default .Site.Title | emojify }}
           </h1>
           <section class="prose dark:prose-invert w-full">{{ .Content }}</section>
         </div>
