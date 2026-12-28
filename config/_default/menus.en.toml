@@ -77,6 +77,13 @@ title = "Diego's LinkedIn profile"
 identifier = "linkedin-link-header"
 weight = 110
 
+[[main]]
+pre = "leanpub"
+url = "https://leanpub.com/u/zzamboni"
+title = "Diego's Leanpub profile"
+identifier = "leanpub-link-header"
+weight = 120
+
 # Bottom menu
 
 [[footer]]
