@@ -13,6 +13,7 @@ creator = "Emacs (Org mode + ox-hugo)"
 featureimage = "img/learning-hs-cover.jpg"
 series = ["Learning Hammerspoon"]
 series_order = 5
+series_supplement = true
 +++
 
 {{< leanpubbook book="learning-hammerspoon" style="float:right" >}}

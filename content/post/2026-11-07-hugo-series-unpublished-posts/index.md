@@ -32,14 +32,21 @@ Enabling drafts for production would make their contents available too. Instead,
 
 ## Read metadata from the exported files {#read-metadata-from-the-exported-files}
 
-A small [helper partial](https://github.com/zzamboni/zzamboni.org/blob/main/layouts/partials/series/drafts.html) walks `content/post/` recursively. It opens Markdown files, extracts their TOML front matter, and keeps draft entries that have a series and part number. The records it returns contain only the title, series membership, and order:
+A small [helper partial](https://github.com/zzamboni/zzamboni.org/blob/main/layouts/partials/series/drafts.html) walks `content/post/` recursively. It opens Markdown files, extracts their TOML front matter, and keeps draft or future-dated entries that have a series and part number. The records it returns contain only the editorial metadata needed to build the list:
 
 ```go-html-template
-{{- if and $meta.draft $meta.series $meta.series_order -}}
-  {{- $drafts = $drafts | append (dict
-    "title" $meta.title
-    "series" $meta.series
-    "order" (int $meta.series_order)) -}}
+{{- if and $meta.series $meta.series_order -}}
+  {{- $future := false -}}
+  {{- with ($meta.publishDate | default $meta.date) -}}
+    {{- $future = gt (time.AsTime .) now -}}
+  {{- end -}}
+  {{- if or $meta.draft $future -}}
+    {{- $drafts = $drafts | append (dict
+      "title" $meta.title
+      "series" $meta.series
+      "order" (int $meta.series_order)
+      "supplement" ($meta.series_supplement | default false)) -}}
+  {{- end -}}
 {{- end -}}
 ```
 
@@ -50,7 +57,7 @@ This is deliberately specific to my current sources: TOML-frontmatter Markdown u
 
 ## Merge real pages and upcoming entries {#merge-real-pages-and-upcoming-entries}
 
-My [series template override](https://github.com/zzamboni/zzamboni.org/blob/main/layouts/partials/series/series_base.html) first collects the pages Hugo already knows about. It then adds matching draft records only when their part number is missing, and sorts the combined list by order.
+My [series template override](https://github.com/zzamboni/zzamboni.org/blob/main/layouts/partials/series/series_base.html) uses a shared helper that first collects the pages Hugo already knows about. It then adds matching unpublished records only when their part number is missing, and sorts the combined list by order.
 
 A record with a page gets the usual link, or the current-article label. A metadata-only record gets plain text and an _Upcoming_ label:
 
@@ -67,8 +74,8 @@ There is no anchor around the upcoming row. The title itself is intentionally pu
 
 On the draft site, Hugo already includes the unfinished pages. Those page entries take precedence over the metadata records, so they retain working links for review. Publishing an installment changes its normal page metadata, and the next production build automatically replaces its upcoming row with a link.
 
-The override applies to the series navigation at the top and bottom of articles. The series taxonomy landing page keeps its normal published-only listing.
+The series navigation at the top and bottom of articles and the series taxonomy landing page share the same ordered collection. On the landing page, the first part is marked Start here, and supplementary articles (such as book announcements) can be grouped under Additional resources with the `series_supplement` front matter flag.
 
-For validation, I check both a regular build and one with drafts enabled: upcoming titles should be visible in production navigation, while their page output, search entries, RSS entries, and sitemap entries remain absent. In the draft build, the same installments should be linked.
+For validation, I check both a regular build and one with drafts and future posts enabled: upcoming titles should be visible in production navigation, while their page output, search entries, RSS entries, and sitemap entries remain absent. In the draft build, the same installments should be linked.
 
 The result is a small editorial improvement: readers can see the intended shape of the series, and I can keep publishing it one installment at a time. There is no second reading list to maintain; the exported article metadata supplies it.
