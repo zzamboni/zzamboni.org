@@ -3,6 +3,7 @@
   {{ $class := cond (eq (len .) 1) "grid-w100" "grid-w50 md:grid-w33" }}
   <div class="gallery photo-gallery"
     data-label="{{ i18n "photo_lightbox" }}"
+    data-open-image="{{ i18n "photo_open_image" }}"
     data-previous="{{ i18n "photo_previous" }}"
     data-next="{{ i18n "photo_next" }}"
     data-close="{{ i18n "photo_close" }}">

@@ -77,7 +77,7 @@ Finally! Once you are happy with the results, we have come to the point of publi
 
 Netlify has impressive capabilities, but for a basic website like mine, a mostly default setup works well. This is what the Build Settings look like:
 
-{{< figure src="20201211-000928_zzamboni-netlify-build-settings.png" >}}
+{{< figure src="20201211-000928_zzamboni-netlify-build-settings.png" alt="Netlify build settings showing the GitLab repository, Hugo build command and docs publish directory." >}}
 
 Note that I change Hugo's `publishDir` parameter from its default value of `public` to `docs`, and configure Netlify to match (note that this could also be configured in `netlify.toml`, below). This is done by specifying the parameter in Hugo's [`config.toml`](https://gitlab.com/zzamboni/zzamboni.org/-/blob/master/config.toml#L9) file:
 

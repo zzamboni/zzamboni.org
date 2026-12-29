@@ -57,7 +57,7 @@ If you are automation-minded like me, you probably use [Homebrew](https://brew.s
 
 When you run Hammerspoon for the first time, you will see its icon appear in the menubar, and a notification telling you that it couldn't find a configuration file. Let's fix that!
 
-{{< figure src="hammerspoon-startup.png" >}}
+{{< figure src="hammerspoon-startup.png" alt="Hammerspoon macOS notification: No config file found. Click here for the Getting Started Guide." >}}
 
 {{< tip >}}
 If you click on the initial notification, your web browser will open to the excellent [Getting Started with Hammerspoon](http://www.hammerspoon.org/go/) page, which I highly recommend you read for more examples.
@@ -78,7 +78,7 @@ Let us start with a few simple examples. As tradition mandates, we will start wi
 
 Save the file, and from the Hammerspoon icon in the menubar, select "Reload config". Apparently nothing will happen, but if you then press <kbd>Ctrl​-​⌘​-​Alt​-​h</kbd> on your keyboard, you will see a notification on your screen welcoming you to the world of Hammerspoon.
 
-{{< figure src="hammerspoon-hello-world.png" >}}
+{{< figure src="hammerspoon-hello-world.png" alt="Hammerspoon notification titled Hello World! with the text Welcome to Hammerspoon." >}}
 
 Although it should be fairly self-explanatory, let us dissect this example to give you a clearer understanding of its components:
 

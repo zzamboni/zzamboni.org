@@ -20,7 +20,7 @@ I started getting errors from the TRAMP Emacs package because I was using <a hre
 <li>Changing my account's default shell back to `/bin/bash`</li>
 <li>Changing my Terminal.app preferences to run `/usr/local/bin/fish` when a shell opens, instead of the default login shell:
 
-<img hash='417871b0759962c66c27584a7a5a1c1e' src='/note/ef694fab-a850-4633-8a19-2cfa517f16a5/img/417871b0759962c66c27584a7a5a1c1e/General.png' style='height:auto;' type='image/png' width='485'/></li>
+<img alt="Terminal General preferences with the command path for the fish shell circled." hash='417871b0759962c66c27584a7a5a1c1e' src='/note/ef694fab-a850-4633-8a19-2cfa517f16a5/img/417871b0759962c66c27584a7a5a1c1e/General.png' style='height:auto;' type='image/png' width='485'/></li>
 <li>Log out and back in to have everything reloaded properly.</li>
 </ol>
 

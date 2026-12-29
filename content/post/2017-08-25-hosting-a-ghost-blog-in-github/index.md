@@ -73,15 +73,15 @@ So, without further ado, here are the detailed instructions. I ran these on my M
 
 6.  Your blog is running! You can visit it at <http://localhost:2368/>:
 
-    {{< figure src="ghost-initial-screen.png" >}}
+    {{< figure src="ghost-initial-screen.png" alt="Default Ghost blog homepage with its Welcome to Ghost example post." >}}
 
 7.  Go to <http://localhost:2368/ghost>, create your user and set up your blog info (use an email address you don't mind being public. See "[Security Considerations](#security-considerations)" below):
 
-    {{< figure src="ghost-setup-blog.png" >}}
+    {{< figure src="ghost-setup-blog.png" alt="Ghost setup page prompting for a blog title, name, email and password." >}}
 
 8.  You can now start creating content  and configuring the local Ghost instance.
 
-    {{< figure src="ghost-admin-screen.png" >}}
+    {{< figure src="ghost-admin-screen.png" alt="Ghost admin interface with the GitHub hosting article open in the editor." >}}
 
 9.  When you have things the way you like them, you can commit the changes to the git repository:
     ```text
@@ -128,15 +128,15 @@ Now all we need to do is enable [GitHub Pages](https://pages.github.com/) on our
 
 1.  Go to your repository's "Settings" screen:
 
-    {{< figure src="ghost-repo-settings-screen.png" >}}
+    {{< figure src="ghost-repo-settings-screen.png" alt="GitHub repository Settings page showing the repository name and enabled features." >}}
 
 2.  Scroll down to the "GitHub Pages" section, choose the "master branch /docs folder" option and click the "Save" button:
 
-    {{< figure src="ghost-repo-github-pages-setting.png" >}}
+    {{< figure src="ghost-repo-github-pages-setting.png" alt="GitHub Pages source dropdown with master branch /docs folder highlighted." >}}
 
 We are done! After a few minutes (usually takes 2-5 minutes for the contents to be published the first time, afterwards updates are nearly instantaneous), you will find your new website's content under `http://<github-username>.github.io/<github-repo-name>`. In our example, the URL is <https://zzamboni.github.io/test-ghost-blog/>:
 
-{{< figure src="ghost-published-blog.png" >}}
+{{< figure src="ghost-published-blog.png" alt="The Ghost test blog published at zzamboni.github.io/test-ghost-blog." >}}
 
 
 ## The update workflow {#the-workflow}

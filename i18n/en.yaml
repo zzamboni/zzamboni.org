@@ -1,5 +1,7 @@
 photo_lightbox:
   other: Photo gallery
+photo_open_image:
+  other: Open image
 photo_previous:
   other: Previous photo
 photo_next:

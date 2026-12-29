@@ -5,6 +5,11 @@
   {{- $url := urls.Parse (.Get "src") }}
   {{- $altText := .Get "alt" }}
   {{- $caption := .Get "caption" }}
+  {{/* Like Hugo's default figure, use the caption when alt is omitted.
+       Keep explicit alt (including alt="") and omit ox-hugo's figure number. */}}
+  {{- if and (not (isset .Params "alt")) $caption }}
+    {{- $altText = $caption | markdownify | replaceRE `<span class="figure-number">[^<]*</span>` "" | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+  {{- end }}
   {{/* ox-hugo exports ATTR_HTML :link; keep Blowfish's href taking precedence. */}}
   {{- $href := or (.Get "href") (.Get "link") }}
   {{- $class := .Get "class" }}

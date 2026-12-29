@@ -17,4 +17,4 @@ featureimage = "img/book-bundle-cover.png"
 
 You can get each book individually, or get them all as a [bundle](https://leanpub.com/b/diego)!
 
-{{< figure src="img/book-bundle-cover.png" class="nozoom" link="https://leanpub.com/b/diego" >}}
+{{< figure src="img/book-bundle-cover.png" alt="Browse Diego Zamboni’s book bundle on Leanpub." class="nozoom" link="https://leanpub.com/b/diego" >}}

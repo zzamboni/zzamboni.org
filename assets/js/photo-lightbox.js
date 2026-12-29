@@ -55,10 +55,19 @@
     let origin, counter;
     const lightbox = GLightbox({
       selector: null,
-      elements: links.map(link => {
+      elements: links.map((link, index) => {
         const caption = link.closest('figure')?.querySelector('figcaption');
+        const img = link.querySelector('img');
+        // An image with empty alt may be intentionally decorative, but its
+        // interactive lightbox link must still have an accessible name.
+        if (!img.alt.trim() && !link.getAttribute('aria-label')?.trim() &&
+            !link.getAttribute('aria-labelledby')?.trim() && !link.textContent.trim()) {
+          const label = gallery.dataset.openImage;
+          const captionText = caption?.textContent.trim();
+          link.setAttribute('aria-label', captionText ? `${label}: ${captionText}` : `${label} ${index + 1}`);
+        }
         return {
-          href: link.href, type: 'image', alt: link.querySelector('img').alt,
+          href: link.href, type: 'image', alt: img.alt,
           // Reuse rendered caption markup; alt text is not a visible caption.
           description: caption?.textContent.trim() ? caption.innerHTML : ''
         };

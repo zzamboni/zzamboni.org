@@ -110,3 +110,48 @@ Local Chromium automation covered desktop (1600/1280px), mobile emulation
 (390px), reduced motion, multi-photo and single-photo galleries. Real-device
 Safari/Firefox behavior and the deployed staging site still need a manual
 check. Browser emulation is not a substitute for those checks.
+
+## Accessible screenshots and image links
+
+For a figure with a descriptive caption, the existing figure shortcode
+automatically uses the caption as alt text, whether the figure is standalone or
+inside a gallery. It converts Markdown and HTML to plain text and omits the
+figure number added by ox-hugo. The visible caption is unchanged, including
+its formatting and links.
+
+```org
+#+caption: Compass settings with clipboard history and snippets enabled.
+[[attachment:launcher-settings.png]]
+```
+
+For an uncaptioned image, supply `#+attr_html: :alt ...`. If a caption is not
+an adequate description, an explicit alt takes precedence over the caption.
+An explicit empty `alt=""` in the normal Hugo figure shortcode is preserved
+for deliberately decorative images.
+
+For a clickable image that goes to another page, describe the destination or
+action rather than the filename:
+
+```org
+#+attr_html: :class nozoom :alt Browse my book bundle on Leanpub.
+[[https://leanpub.com/b/diego][file:img/book-bundle-cover.png]]
+```
+
+Keep the exported Markdown in sync (ox-hugo exports the caption and any
+explicit alt attribute to Hugo's figure shortcode). In Pages CMS and legacy
+Markdown, use the normal
+`![Description](image.png)` syntax; in legacy HTML use the image's `alt`
+attribute. Meaningful captions remain separate from alt text. Use empty alt
+text for intentionally decorative images, especially icons next to an
+already-labeled link.
+
+For lightbox links with no accessible name, the shared initializer supplies
+an action label from the figure caption or a numbered "Open image" fallback.
+It does not replace meaningful alt text, override explicit link names, or
+invent an image description.
+
+The December 2026 accessibility pass prioritized authored tutorial
+screenshots, linked images and broken local references. Historical photo
+archives, tiny decorative/ranking icons, images in externally included
+configuration articles and external link availability remain separate
+review tasks.

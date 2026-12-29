@@ -42,7 +42,7 @@ The CV is one thing. My publications are another: they were already in BibTeX, a
 
 -   [`scripts/build_publications.py`](https://gitlab.com/zzamboni/vita/-/blob/main/scripts/build_publications.py) reads my BibTeX sources from [`pubs-src`](https://gitlab.com/zzamboni/vita/-/tree/main/pubs-src).
 -   It generates publications HTML with [`templates/publications.html.j2`](https://gitlab.com/zzamboni/vita/-/blob/main/templates/publications.html.j2).
--   It also writes an aggregated [`zamboni-pubs.bib`](/vita/publications/zamboni-pubs.bib) for download.
+-   It also writes an aggregated [`zamboni-vita-pubs.bib`](/vita/publications/zamboni-vita-pubs.bib) for download.
 
 This kept the bibliographic source clean while giving me a consistent, reproducible output.
 
@@ -69,7 +69,7 @@ The main component here is the [`scripts/render_typst_cv.py`](https://gitlab.com
 For publications I tried to use Typst as well, since it has built-in support for [importing BibTeX files](https://typst.app/docs/reference/model/bibliography/). This worked well with a single bibliography, but I wanted to keep my [publications list](https://zzamboni.org/vita/publications/) structured by type. In the end I decided to stay with LaTeX and used a small wrapper so the output matches the HTML (**Update:** I've also eventually fixed this, processing the entire PDF generation with Typst. This makes the PDF rendering much faster, more predictable and consistent. Again, see [resume-toolkit: from personal CV pipeline to reusable toolkit]({{< relref "2026-03-27-from-personal-cv-pipeline-to-reusable-toolkit" >}}) for more details):
 
 -   [`pubs-src/zamboni-pubs.tex`](https://gitlab.com/zzamboni/vita/-/blob/main/pubs-src/zamboni-pubs.tex) is the source for the publications PDF. Note that this still uses the old AwesomeCV class, so my publications list still has the same style as my new CV.
--   A [`tectonic`](https://tectonic-typesetting.github.io/) build step produces [the PDF version of my publications list](https://zzamboni.org/vita/publications/zamboni-pubs.pdf), with the same structure (and even order of entries) of the [online version](https://zzamboni.org/vita/publications/).
+-   A [`tectonic`](https://tectonic-typesetting.github.io/) build step produces [the PDF version of my publications list](https://zzamboni.org/vita/publications/zamboni-vita-pubs.pdf), with the same structure (and even order of entries) of the [online version](https://zzamboni.org/vita/publications/).
 
 The output of both pipelines lands under `build/zamboni-jsonresume/{dev,prod}/vita/`, which mirrors the final website structure.
 

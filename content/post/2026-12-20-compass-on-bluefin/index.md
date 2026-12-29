@@ -14,7 +14,7 @@ series_order = 4
 
 I've been using [Linux on my old MacBook Pro]({{< relref "linux-on-mac" >}}), and one thing I missed from macOS was Raycast. Not so much the app launcher, but the other features: clipboard history, quick commands, and especially text snippets. I found [Compass](https://tunaos.org/compass), and it turns out to be a pretty nice replacement. It even supports (some) Raycast extensions natively!
 
-{{< figure src="compass-screenshot.png" >}}
+{{< figure src="compass-screenshot.png" alt="Compass launcher with a search field and actions for clipboard history, snippets, terminal programs and extensions." >}}
 
 Bluefin briefly shipped Compass through its [experimental Homebrew tap](https://github.com/ublue-os/homebrew-experimental-tap), but [removed it](https://github.com/ublue-os/bluefin/pull/5237) after some desktop issues, so I decided to install it on my own.
 

@@ -355,7 +355,7 @@ I have a few self-published books and courses, all of them available at [[https:
 
 You can get each book individually, or get them all as a [[https://leanpub.com/b/diego][bundle]]!
 
-#+attr_html: :class nozoom
+#+attr_html: :class nozoom :alt Browse Diego Zamboni’s book bundle on Leanpub.
 [[https://leanpub.com/b/diego][file:img/book-bundle-cover.png]]
 
 **** Learning CFEngine
@@ -1054,6 +1054,11 @@ As I'm taking notes or writing in Org-mode, I often want to insert screenshots i
 
 As I'm taking notes or writing in Org-mode, I often want to insert screenshots inline with the text. While Org supports [[https://orgmode.org/manual/Images.html][inserting and displaying inline images]], the assumption is that the image is already somewhere in the file system and we just want to link to it.
 
+#+attr_shortcode: :title Update (December 2026)
+#+begin_note
+I now use native Org image attachments instead of =org-download=. For my current workflow, see [[#goodbye-org-download-native-image-attachments-in-org-mode][Goodbye org-download: native image attachments in Org mode]]. The instructions below describe my earlier macOS setup.
+#+end_note
+
 The [[https://github.com/abo-abo/org-download][org-download]] package eases the task of downloading or copying images and attaching them to a document, and it even has an =org-download-screenshot= command, but this assumes you want to initiate the screenshot from within Emacs, whereas the workflow I prefer is like this:
 
 1. Capture screenshot using the macOS built-in screenshot tool ({{{keys(Shift ⌘ 5)}}}) and leave it in the clipboard.
@@ -1085,11 +1090,13 @@ Finally, I bind =org-download-screenshot= to {{{keys(Ctrl ⌘ y)}}} to keep it s
 Now when I want to insert a screenshot in a document, I simply press {{{keys(Shift ⌘ 5)}}}, capture the screenshot, switch back to Emacs, press  {{{keys(Ctrl ⌘ y)}}}, and done. It looks like this:
 
 #+DOWNLOADED: screenshot @ 2020-08-09 17:17:13
+#+attr_html: :alt Emacs displaying an Org-mode logo inline beneath an org-download timestamp.
 [[file:images/20200809-171713_screenshot.png]]
 
 And without inline image display, we can see that the screenshot is automatically stored inside the =images/= directory:
 
 #+DOWNLOADED: screenshot @ 2020-08-09 17:25:34
+#+attr_html: :alt The same Org image shown as a file link instead of an inline preview.
 [[file:images/20200809-172534_screenshot.png]]
 
 #+begin_tip
@@ -1115,10 +1122,12 @@ Recently I started thinking about how I could make my editing environment more v
 
 In the end, you can have an Emacs setup for editing org documents which looks very nice, with proportional fonts for text and monospaced fonts for code blocks, examples and other elements. To wet your appetite, here is what a fragment of my [[https://github.com/zzamboni/dot-emacs/blob/master/init.org][init.org]] file looked like with the Gruvbox theme:
 
+#+attr_html: :alt Org configuration in Emacs with proportional prose, larger headings and fixed-width code in a dark theme.
 [[file:images/emacs-init-propfonts.png]]
 
 And this is how it looks now with the light Spacemacs theme:
 
+#+attr_html: :alt The same Org configuration with proportional prose and fixed-width code in a light theme.
 [[file:images/emacs-init-propfonts-light.png]]
 
 **** Step 1: Configure faces for Org headlines and lists
@@ -1202,12 +1211,15 @@ You can enable =variable-pitch-mode= automatically for org buffers by setting up
 
 One thing you will notice right away with proportional fonts is that filling paragraphs no longer makes sense. This is because =fill-paragraph= works based on the number of characters in a line, but with a proportional font, characters have different widths, so a filled paragraph looks strange:
 
+#+attr_html: :alt An Org paragraph manually filled to a fixed line width, leaving unused space on the right.
 [[file:images/emacs-filled-paragraph.png]]
 
 Of course, you can still do it, but there's a better way. With =visual-line-mode= enabled, long lines will flow and adjust to the width of the window. This is great for writing prose, because you can choose how wide your lines are by just resizing your window.
 
+#+attr_html: :alt Org prose wrapping to fit a narrow Emacs window without manual filling.
 [[file:images/emacs-narrow-window.png]]
 
+#+attr_html: :alt The same Org paragraph reflowing to fit a wider Emacs window.
 [[file:images/emacs-wide-window.png]]
 
 There is one habit you have to change for this to work: the instinct (at least for me) of pressing ~M-q~ every once in a while to readjust the current paragraph. I personally think it's worth it.
@@ -1315,6 +1327,7 @@ If you are automation-minded like me, you probably use [[https://brew.sh/][Homeb
 
 When you run Hammerspoon for the first time, you will see its icon appear in the menubar, and a notification telling you that it couldn't find a configuration file. Let's fix that!
 
+#+attr_html: :alt Hammerspoon macOS notification: No config file found. Click here for the Getting Started Guide.
 [[file:images/hammerspoon-startup.png]]
 
 #+begin_tip
@@ -1335,6 +1348,7 @@ Let us start with a few simple examples. As tradition mandates, we will start wi
 
 Save the file, and from the Hammerspoon icon in the menubar, select "Reload config". Apparently nothing will happen, but if you then press {{{keys(Ctrl ⌘ Alt h)}}} on your keyboard, you will see a notification on your screen welcoming you to the world of Hammerspoon.
 
+#+attr_html: :alt Hammerspoon notification titled Hello World! with the text Welcome to Hammerspoon.
 [[file:images/hammerspoon-hello-world.png]]
 
 Although it should be fairly self-explanatory, let us dissect this example to give you a clearer understanding of its components:
@@ -1404,6 +1418,7 @@ As a first example, we will use the [[http://www.hammerspoon.org/Spoons/MouseCir
 
 To install the spoon, download its zip file from [[https://github.com/Hammerspoon/Spoons/raw/master/Spoons/MouseCircle.spoon.zip]], unpack it, and double-click on the resulting =MouseCircle.spoon= file.  Hammerspoon will install the Spoon under =~/.hammerspoon/Spoons/=.
 
+#+attr_html: :alt Finder Downloads folder showing the MouseCircle.spoon.zip archive and the unpacked MouseCircle.spoon bundle.
 [[file:images/mousecircle.png]]
 
 Once a Spoon is installed, you need to use the =hs.loadSpoon()= function to load it. Type the following in the Hammerspoon console, or add it to your =init.lua= file and reload the configuration:
@@ -1589,7 +1604,7 @@ If there is nothing to configure in the spoon, =spoon.SpoonInstall:andUse("SomeS
       })
   #+end_src
 
-- =repo= indicates the repository from where the Spoon should be installed if needed. Defaults to ="default"=, which indicates the official Spoon repository at [[http://www.hammerspoon.org/Spoons/]]. I keep a repository of unofficial Spoons at [[http://zzamboni.org/zzSpoons/]], and others may be available by the time you read this.
+- =repo= indicates the repository from where the Spoon should be installed if needed. Defaults to ="default"=, which indicates the official Spoon repository at [[http://www.hammerspoon.org/Spoons/]]. I keep a repository of unofficial Spoons at [[https://github.com/zzamboni/zzSpoons]], and others may be available by the time you read this.
 
 - =disable= can be set to =true= to disable the Spoon (easier than commenting it out when you want to temporarily disable a spoon) in your configuration.
 
@@ -1610,7 +1625,7 @@ Which allows me to write =Install:andUse("MouseCircle", …​ )=, which is shor
 :CUSTOM_ID: managing-repositories-and-spoons-using-spooninstall
 :END:
 
-Apart from the =andUse()= "all-in-one" method, SpoonInstall has methods for specific repository- and spoon-maintenance operations. As of this writing, there are two Spoon repositories: the official one at [[http://www.hammerspoon.org/Spoons/]], and my own at [[http://zzamboni.org/zzSpoons/]], where I host some unofficial and in-progress Spoons.
+Apart from the =andUse()= "all-in-one" method, SpoonInstall has methods for specific repository- and spoon-maintenance operations. As of this writing, there are two Spoon repositories: the official one at [[http://www.hammerspoon.org/Spoons/]], and my own at [[https://github.com/zzamboni/zzSpoons]], where I host some unofficial and in-progress Spoons.
 
 The configuration variable used to specify repositories is =SpoonInstall.repos=. Its default value is the following, which configures the official repository identified as "default":
 
@@ -2766,6 +2781,7 @@ How I set up Compass on Fedora Bluefin with working snippets, clipboard history 
 
 I've been using [[#linux-on-mac][Linux on my old MacBook Pro]], and one thing I missed from macOS was Raycast. Not so much the app launcher, but the other features: clipboard history, quick commands, and especially text snippets. I found [[https://tunaos.org/compass][Compass]], and it turns out to be a pretty nice replacement. It even supports (some) Raycast extensions natively!
 
+#+attr_html: :alt Compass launcher with a search field and actions for clipboard history, snippets, terminal programs and extensions.
 [[attachment:compass-screenshot.png]]
 
 Bluefin briefly shipped Compass through its [[https://github.com/ublue-os/homebrew-experimental-tap][experimental Homebrew tap]], but [[https://github.com/ublue-os/bluefin/pull/5237][removed it]] after some desktop issues, so I decided to install it on my own.
@@ -2978,8 +2994,10 @@ The road hasn't been a straight line. I started with [[https://ubuntu.com/][Ubun
 
 Here are some screenshots to wet your appetite: my current dual-boot OpenCore boot screen and my custom [[https://github.com/zzamboni/mac-like][mac-like]] boot theme for Elementary.
 
+#+attr_html: :alt Customized OpenCore boot picker with only macOS and elementary OS icons.
 [[file:images/20251001-230259_OC-dual-boot-screen.png]]
 
+#+attr_html: :alt elementary OS boot screen styled like macOS, with a centered logo and update progress bar.
 [[file:images/20251001-231342_eOS-mac-like-boot.png]]
 
 Anyhow, how did we get here?
@@ -3032,10 +3050,12 @@ Finally! We can install Linux. Download the installer for your chosen distro and
 
 - In most Linux installers, you will need to identify the EFI partition where the boot components will be stored. Ubuntu allows you to use the existing macOS/OpenCore boot partition, which is 200MB in size. Elementary OS however, requires its EFI partition to be at least 1GB in size, and will not let you choose a smaller partition. Fortunately, OpenCore automatically knows how to handle multiple EFI partitions, so you can just create an extra 1GB EFI partition in your free space, use it for Elementary, and leave the rest for the main Linux partition. It looks like this in GParted (=dev/sda1= was the preexisting EFI partition, =dev/sda3= is the one I created for installing Elementary):
 
+  #+attr_html: :alt GParted partition table showing macOS, elementary OS and two EFI system partitions.
   [[file:images/20251005-000848_eOS-Gparted-extra-EFI-partition.png]]
 
 - After the Linux installation finishes, try rebooting. In principle, you should see the OpenCore boot screen. However, in my case OpenCore refused to identify the Linux partitions. After *a lot* of head banging I figured out the solution: The trick was to manually install the latest [[https://github.com/acidanthera/OpenCorePkg/releases/][OpenCore release]] into the EFI partition, overwriting the existing BOOT and OC directories (make sure you back them up first!). You can do this either from macOS if it boots, or from the Linux USB installer. Then OpenCore automatically detected and correctly booted both Linux and macOS. Once everything works, you should see something like this:
 
+  #+attr_html: :alt Default OpenCore picker with macOS, Linux and extra disk icons.
   [[file:images/20251013-223325_eOS-default-OpenCore-boot.png]]
 
 This is good! You can select macOS or Linux. Give them a try. You can set your default boot entry by choosing it with the arrow keys and pressing =Ctrl-Enter=.
@@ -3061,6 +3081,7 @@ In the [[#reviving-an-old-mac-with-linux-part-1][previous post]], we saw the ste
 
 However those icons are fairly generic, and there are a couple of spurious entries there introduced by default by OpenCore. Let's make it prettier.
 
+#+attr_html: :alt Default OpenCore picker with macOS, Linux and extra disk icons.
 [[file:images/20251013-223325_eOS-default-OpenCore-boot.png]]
 
 **** Prettifying the OpenCore boot screen
@@ -3087,6 +3108,8 @@ sudo rsync -v BsxDarkFenceLight1/Blackosx /mnt/OC_EFI/EFI/OC/Resources/Image/
             <string>Blackosx\BsxDarkFenceLight1</string>
   #+end_src
 5. Reboot! You should now see the new theme in action, but still with the extra icons, and with the default Penguin icon for Linux:
+
+  #+attr_html: :alt OpenCore picker after changing the theme, still showing extra disk icons and the Linux penguin.
   [[file:images/20251013-232121_09205826.png]]
 
 Removing and customizing those extra icons took a bit of experimentation. The key is in using =.contentVisibility= files to hide the undesired icons, and =.contentFlavour= files to define the icon to use (these files are described in the full OpenCore Configuration guide mentioned above):
@@ -3102,6 +3125,8 @@ echo Disabled | sudo tee /boot/efi/EFI/BOOT/.contentVisibility
 echo ElementaryOS | sudo tee /boot/.contentFlavour
   #+end_src
 - Reboot and enjoy your new clean boot screen!
+
+  #+attr_html: :alt Customized OpenCore boot picker with only macOS and elementary OS icons.
   [[file:images/20251001-230259_OC-dual-boot-screen.png]]
 - Bonus tip: to configure the default boot entry, just select it and press =Ctrl-Enter= - the choice will be remembers in future boots.
 
@@ -3110,11 +3135,13 @@ echo ElementaryOS | sudo tee /boot/.contentFlavour
 Most Ubuntu-based distributions (and maybe others) these days use [[https://wiki.ubuntu.com/Plymouth#Splash_Theme][Plymouth]] as their boot-screen manager. Plymouth is a bit of a dark art - it's somewhat documented but a lot of trial and error is still needed. In elementary OS, by default you will see the following boot screen:
 
 #+DOWNLOADED: file:///home/diego/Pictures/Screenshots/eOS-plymouth-boot.png @ 2025-10-18 18:03:13
+#+attr_html: :alt Default elementary OS Plymouth boot splash with a large white logo and spinner.
 [[file:images/20251018-180313_eOS-plymouth-boot.png]]
 
 It's not bad, but I prefer something a bit more Mac-like, with the logo not so big, and a progress bar at the bottom. Here's what my boot screen looks like:
 
 #+DOWNLOADED: file:///home/diego/tmp/mac-like-boot-eos.png @ 2025-10-18 18:05:10
+#+attr_html: :alt Customized elementary OS boot splash with a small centered logo and horizontal progress bar.
 [[file:images/20251018-180510_mac-like-boot-eos.png]]
 
 And here's how to achieve it:
@@ -4295,6 +4322,7 @@ Finally! Once you are happy with the results, we have come to the point of publi
 
 Netlify has impressive capabilities, but for a basic website like mine, a mostly default setup works well. This is what the Build Settings look like:
 
+#+attr_html: :alt Netlify build settings showing the GitLab repository, Hugo build command and docs publish directory.
 [[file:images/20201211-000928_zzamboni-netlify-build-settings.png]]
 
 Note that I change Hugo's =publishDir= parameter from its default value of =public= to =docs=, and configure Netlify to match (note that this could also be configured in =netlify.toml=, below). This is done by specifying the parameter in Hugo's [[https://gitlab.com/zzamboni/zzamboni.org/-/blob/master/config.toml#L9][=config.toml=]] file:
@@ -4407,15 +4435,18 @@ So, without further ado, here are the detailed instructions. I ran these on my M
 
 6. Your blog is running! You can visit it at [[http://localhost:2368/]]:
 
-  file:images/ghost-initial-screen.png
+  #+attr_html: :alt Default Ghost blog homepage with its Welcome to Ghost example post.
+  [[file:images/ghost-initial-screen.png]]
 
 7. Go to [[http://localhost:2368/ghost]], create your user and set up your blog info (use an email address you don't mind being public. See "[[#security-considerations][Security Considerations]]" below):
 
-  file:images/ghost-setup-blog.png
+  #+attr_html: :alt Ghost setup page prompting for a blog title, name, email and password.
+  [[file:images/ghost-setup-blog.png]]
 
 8. You can now start creating content  and configuring the local Ghost instance.
 
-  file:images/ghost-admin-screen.png
+  #+attr_html: :alt Ghost admin interface with the GitHub hosting article open in the editor.
+  [[file:images/ghost-admin-screen.png]]
 
 9. When you have things the way you like them, you can commit the changes to the git repository:
    #+BEGIN_EXAMPLE
@@ -4473,15 +4504,18 @@ Now all we need to do is enable [[https://pages.github.com/][GitHub Pages]] on o
 
 1. Go to your repository's "Settings" screen:
 
-  file:images/ghost-repo-settings-screen.png
+  #+attr_html: :alt GitHub repository Settings page showing the repository name and enabled features.
+  [[file:images/ghost-repo-settings-screen.png]]
 
 2. Scroll down to the "GitHub Pages" section, choose the "master branch /docs folder" option and click the "Save" button:
 
-  file:images/ghost-repo-github-pages-setting.png
+  #+attr_html: :alt GitHub Pages source dropdown with master branch /docs folder highlighted.
+  [[file:images/ghost-repo-github-pages-setting.png]]
 
 We are done! After a few minutes (usually takes 2-5 minutes for the contents to be published the first time, afterwards updates are nearly instantaneous), you will find your new website's content under =http://<github-username>.github.io/<github-repo-name>=. In our example, the URL is [[https://zzamboni.github.io/test-ghost-blog/]]:
 
-file:images/ghost-published-blog.png
+#+attr_html: :alt The Ghost test blog published at zzamboni.github.io/test-ghost-blog.
+[[file:images/ghost-published-blog.png]]
 
 ***** The update workflow
   :PROPERTIES:
@@ -4615,6 +4649,7 @@ I no longer use Twitter, I keep now a local archive of my tweets.
 I've had a Twitter account (sorry, I refuse to call it X) since 2007 (though my [[https://zzamboni.org/twitter/648153912/][first tweet]] was in January 2008). I was never super prolific, but I enjoyed using it even as it started going downhill with noise, trolls and advertising. Its sale in 2022 was the beginning of the end. In October 2024 I posted my [[https://zzamboni.org/twitter/1848357411301515531/][last tweet]] (#5,051!). I have mostly dropped out of social media, but now I have a [[https://bsky.app/profile/zzamboni.org][Bluesky account]]. Although Bluesky has also seem some growing pains, it still reminds me a lot of Twitter in the early days, in which community and interaction was more important than marketing and provocation.
 
 #+DOWNLOADED: file:///home/diego/tmp/i-will-be-in-bluesky.jpg @ 2025-10-24 22:44:29
+#+attr_html: :alt Two-panel cartoon of a child speaking to a seated adult: If you need me, I will be in Bluesky.
 [[file:images/20251024-224429_i-will-be-in-bluesky.jpg]]
 
 (image courtesy of [[https://bsky.app/profile/davis.social/post/3latz2nsm2s2f][@davis.social]])
@@ -4784,7 +4819,8 @@ I am the author of two books: [[https://cf-learn.info/][/Learning CFEngine/]] an
 This article documents my 2019 workflow. The Hammerspoon examples use the original Lua-based Hammerspoon (v1), not Hammerspoon 2, which uses JavaScript. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]]; check the current Leanpub and CircleCI documentation before adapting the workflow. I also no longer use CircleCI (I have moved everything to Github Actions), so these descriptions may be outdated.
 #+end_note
 
-file:images/hammerspoon-github-circleci-leanpub-transp.jpg
+#+attr_html: :alt Logos of GitHub, Hammerspoon, CircleCI and Leanpub, representing the book publication workflow.
+[[file:images/hammerspoon-github-circleci-leanpub-transp.png]]
 
 #+begin_tip
 The Hammerspoon section of this post is Mac-specific (since Hammerspoon is a Mac-only application), but the integration between GitHub, CircleCI and Leanpub can be applied regardless of the OS you use.
@@ -4847,8 +4883,13 @@ After a while using these scripts, I thought I would put some work on improving 
 
 The first step is to get rid of the need to run those "watch" scripts, which produce raw JSON output from the Leanpub API, and use nice macOS notifications to track the activity, like these:
 
+#+attr_html: :alt Leanpub preview notification at step 11 of 30, parsing Markdown.
 [[file:images/leanpub-notifs/build-step11.png]]
+
+#+attr_html: :alt Leanpub preview notification at step 15 of 30, generating the PDF.
 [[file:images/leanpub-notifs/build-step15.png]]
+
+#+attr_html: :alt Leanpub preview notification at step 30 of 30, book generation complete.
 [[file:images/leanpub-notifs/build-step30.png]]
 
 These are produced by a [[/post/using-spoons-in-hammerspoon/][Spoon]] I wrote called [[https://www.hammerspoon.org/Spoons/Leanpub.html][Leanpub]]. You can install, load and configure it using the [[/post/using-spoons-in-hammerspoon/#automated-spoon-installation-and-configuration][SpoonInstall]] spoon.
@@ -4875,7 +4916,8 @@ For example, in my configuration I have [[/post/my-hammerspoon-configuration-wit
 
 Note that you also need to specify your Leanpub API key, which you can get and manage in the Author / Your API Key in Leanpub:
 
-file:images/leanpub-api-key.png
+#+attr_html: :alt Leanpub author settings with the API key field obscured and options to disable or regenerate the key.
+[[file:images/leanpub-api-key.png]]
 
 #+begin_warning
 You can specify the =api_key= value in the main declaration as shown (commented) above. However, be careful if you keep your configuration file in GitHub or some other publicly-accessible place. What I do is keep a separate file called =init-local.lua= which I do not commit to my git repository, and where I set my API key as follows:
@@ -4904,7 +4946,8 @@ Note that the actual behavior and appearance of the notifications produced by Ha
 
 The most basic way of automatically triggering builds is by using a webhook to trigger the Leanpub API directly. This is described in  your book's "Getting Started" page, which you can access at =https://leanpub.com/YOUR_BOOK/getting_started= (replacing =YOUR_BOOK= with your book's slug). This works well, but the downside is that the webhook is "hardcoded" so you can only trigger a fixed type of build per webhook (e.g. subset or regular preview). This means that if you want to trigger a different type of build, you need to keep multiple webhooks defined, and activate the one you want by hand:
 
-file:images/github-webhooks.png
+#+attr_html: :alt GitHub repository webhook settings with two Leanpub preview endpoints configured.
+[[file:images/github-webhooks.png]]
 
 #+begin_tip
 If you only want to automatically trigger one type of build then you don't need to do anything else. Continue reading if you are interested in a flexible workflow which allows you to trigger different types of builds based on tags you define on your book's repository.
@@ -4979,11 +5022,17 @@ Once you have committed this file, you can enable CircleCI on it as follows:
 - Login at https://circleci.com/ using your GitHub account.
 - In the "Add projects" screen, choose your repository and click  "Set Up Project".  Since you have  already added the =config.yml= file,  you can skip  that part and click on "Start building".
 - The first build will fail because you have not provided your Leanpub API key yet:
-  file:images/circleci-first-job-fail.png
+
+  #+attr_html: :alt CircleCI workflow showing a failed first build and its error output.
+  [[file:images/circleci-first-job-fail.png]]
 - To fix this, you need to define an environment variable called =LEANPUB_API_KEY= within your CircleCI project. Click on the project name, and then on the settings button at the top-left of the screen. Once there, select the "Environment Variables" section and enter the environment variable:
-  file:images/circleci-add-leanpub-api-key.png
+
+  #+attr_html: :alt CircleCI dialog for adding the LEANPUB_API_KEY environment variable.
+  [[file:images/circleci-add-leanpub-api-key.png]]
 - Now you can go to the "Workflows" screen and click on "Rerun" for your book's workflow (alternatively, make a new commit on your git repository). Assuming you have the Leanpub Spoon installed as described before, you should see the notifications for your book's build within a few seconds.
-  file:images/circleci-successful-job.png
+
+  #+attr_html: :alt CircleCI workflow with a successful build and a Leanpub preview notification.
+  [[file:images/circleci-successful-job.png]]
 
 **** Conclusion
 
@@ -5091,7 +5140,7 @@ The CV is one thing. My publications are another: they were already in BibTeX, a
 
 - [[https://gitlab.com/zzamboni/vita/-/blob/main/scripts/build_publications.py][=scripts/build_publications.py=]] reads my BibTeX sources from [[https://gitlab.com/zzamboni/vita/-/tree/main/pubs-src][=pubs-src=]].
 - It generates publications HTML with [[https://gitlab.com/zzamboni/vita/-/blob/main/templates/publications.html.j2][=templates/publications.html.j2=]].
-- It also writes an aggregated [[/vita/publications/zamboni-pubs.bib][=zamboni-pubs.bib=]] for download.
+- It also writes an aggregated [[/vita/publications/zamboni-vita-pubs.bib][=zamboni-vita-pubs.bib=]] for download.
 
 This kept the bibliographic source clean while giving me a consistent, reproducible output.
 
@@ -5116,7 +5165,7 @@ The main component here is the [[https://gitlab.com/zzamboni/vita/-/blob/main/sc
 For publications I tried to use Typst as well, since it has built-in support for [[https://typst.app/docs/reference/model/bibliography/][importing BibTeX files]]. This worked well with a single bibliography, but I wanted to keep my [[https://zzamboni.org/vita/publications/][publications list]] structured by type. In the end I decided to stay with LaTeX and used a small wrapper so the output matches the HTML (*Update:* I've also eventually fixed this, processing the entire PDF generation with Typst. This makes the PDF rendering much faster, more predictable and consistent. Again, see [[#from-personal-cv-pipeline-to-reusable-toolkit][resume-toolkit: from personal CV pipeline to reusable toolkit]] for more details):
 
 - [[https://gitlab.com/zzamboni/vita/-/blob/main/pubs-src/zamboni-pubs.tex][=pubs-src/zamboni-pubs.tex=]] is the source for the publications PDF. Note that this still uses the old AwesomeCV class, so my publications list still has the same style as my new CV.
-- A [[https://tectonic-typesetting.github.io/][=tectonic=]] build step produces [[https://zzamboni.org/vita/publications/zamboni-pubs.pdf][the PDF version of my publications list]], with the same structure (and even order of entries) of the [[https://zzamboni.org/vita/publications/][online version]].
+- A [[https://tectonic-typesetting.github.io/][=tectonic=]] build step produces [[https://zzamboni.org/vita/publications/zamboni-vita-pubs.pdf][the PDF version of my publications list]], with the same structure (and even order of entries) of the [[https://zzamboni.org/vita/publications/][online version]].
 
 The output of both pipelines lands under =build/zamboni-jsonresume/{dev,prod}/vita/=, which mirrors the final website structure.
 

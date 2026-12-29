@@ -5,15 +5,19 @@ import { runInNewContext } from 'node:vm';
 
 const source = readFileSync(new URL('../../assets/js/photo-lightbox.js', import.meta.url), 'utf8');
 
-function slideOptions(caption) {
+function slideOptions(caption, alt = 'Accessible image description', attributes = {}, textContent = '') {
   let options;
   const link = {
     href: '/photo.jpg',
-    querySelector: () => ({ alt: 'Accessible image description' }),
+    querySelector: () => ({ alt }),
+    textContent,
+    getAttribute: name => attributes[name],
+    setAttribute: (name, value) => { attributes[name] = value; },
     closest: () => ({ querySelector: () => caption }),
     addEventListener() {}
   };
   const gallery = {
+    dataset: { openImage: 'Open image' },
     closest: () => null,
     classList: { contains: () => false },
     querySelectorAll: () => [link]
@@ -50,6 +54,35 @@ for (const [name, caption] of [
     assert.equal(slideOptions(caption).elements[0].description, '');
   });
 }
+
+test('names an otherwise unnamed image link from its caption without changing alt', () => {
+  const attributes = {};
+  const options = slideOptions({ textContent: 'Rendered caption', innerHTML: 'Rendered caption' }, '', attributes);
+  assert.equal(attributes['aria-label'], 'Open image: Rendered caption');
+  assert.equal(options.elements[0].alt, '');
+  assert.equal(options.elements[0].description, 'Rendered caption');
+});
+
+test('uses a numbered action label for an unnamed image link without a caption', () => {
+  const attributes = {};
+  const options = slideOptions(null, '', attributes);
+  assert.equal(attributes['aria-label'], 'Open image 1');
+  assert.equal(options.elements[0].alt, '');
+  assert.equal(options.elements[0].description, '');
+});
+
+test('does not override a link already named by alt, explicit ARIA or text', () => {
+  for (const [alt, attributes, text] of [
+    ['Screenshot description', {}, ''],
+    ['', { 'aria-label': 'Existing action' }, ''],
+    ['', { 'aria-labelledby': 'caption-id' }, ''],
+    ['', {}, 'Visible link name']
+  ]) {
+    const original = { ...attributes };
+    slideOptions(null, alt, attributes, text);
+    assert.deepEqual(attributes, original);
+  }
+});
 
 test('preserves encoded literal markup in captions', () => {
   const options = slideOptions({ textContent: '<example>', innerHTML: '&lt;example&gt;' });

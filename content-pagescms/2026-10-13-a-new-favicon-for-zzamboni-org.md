@@ -14,7 +14,7 @@ After years of using a photo of the Z from a Zamboni machine as my favicon, I de
 
 | Before | After |
 | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| ![](/img/old-favicon-144x144.png) | ![](/img/favicon-144x144.png) |
+| ![Original favicon: photo of a white Z on a Zamboni machine.](/img/old-favicon-144x144.png) | ![New favicon: a white and light blue double-stroke Z on a dark blue background.](/img/favicon-144x144.png) |
 
 
 The new design keeps the Z, but gives it a cleaner, more recognizable look: two parallel strokes in white and light blue against a dark background.

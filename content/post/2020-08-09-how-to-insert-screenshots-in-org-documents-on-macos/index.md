@@ -12,6 +12,10 @@ showComments = true
 
 As I'm taking notes or writing in Org-mode, I often want to insert screenshots inline with the text. While Org supports [inserting and displaying inline images](https://orgmode.org/manual/Images.html), the assumption is that the image is already somewhere in the file system and we just want to link to it.
 
+{{< note title="Update (December 2026)" >}}
+I now use native Org image attachments instead of `org-download`. For my current workflow, see [Goodbye org-download: native image attachments in Org mode](/post/goodbye-org-download-native-image-attachments-in-org-mode/). The instructions below describe my earlier macOS setup.
+{{< /note >}}
+
 The [org-download](https://github.com/abo-abo/org-download) package eases the task of downloading or copying images and attaching them to a document, and it even has an `org-download-screenshot` command, but this assumes you want to initiate the screenshot from within Emacs, whereas the workflow I prefer is like this:
 
 1.  Capture screenshot using the macOS built-in screenshot tool (<kbd>Shift​-​⌘​-​5</kbd>) and leave it in the clipboard.
@@ -42,11 +46,11 @@ Finally, I bind `org-download-screenshot` to <kbd>Ctrl​-​⌘​-​y</kbd> t
 
 Now when I want to insert a screenshot in a document, I simply press <kbd>Shift​-​⌘​-​5</kbd>, capture the screenshot, switch back to Emacs, press  <kbd>Ctrl​-​⌘​-​y</kbd>, and done. It looks like this:
 
-{{< figure src="20200809-171713_screenshot.png" >}}
+{{< figure src="20200809-171713_screenshot.png" alt="Emacs displaying an Org-mode logo inline beneath an org-download timestamp." >}}
 
 And without inline image display, we can see that the screenshot is automatically stored inside the `images/` directory:
 
-{{< figure src="20200809-172534_screenshot.png" >}}
+{{< figure src="20200809-172534_screenshot.png" alt="The same Org image shown as a file link instead of an inline preview." >}}
 
 {{< tip >}}
 Thanks to [this thread at Stack Overflow](https://stackoverflow.com/questions/17435995/paste-an-image-on-clipboard-to-emacs-org-mode-file-without-saving-it) for the base ideas and pointers for this configuration.

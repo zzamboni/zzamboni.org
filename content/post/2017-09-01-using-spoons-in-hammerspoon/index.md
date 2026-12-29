@@ -26,7 +26,7 @@ As a first example, we will use the [MouseCircle](http://www.hammerspoon.org/Spo
 
 To install the spoon, download its zip file from <https://github.com/Hammerspoon/Spoons/raw/master/Spoons/MouseCircle.spoon.zip>, unpack it, and double-click on the resulting `MouseCircle.spoon` file.  Hammerspoon will install the Spoon under `~/.hammerspoon/Spoons/`.
 
-{{< figure src="mousecircle.png" >}}
+{{< figure src="mousecircle.png" alt="Finder Downloads folder showing the MouseCircle.spoon.zip archive and the unpacked MouseCircle.spoon bundle." >}}
 
 Once a Spoon is installed, you need to use the `hs.loadSpoon()` function to load it. Type the following in the Hammerspoon console, or add it to your `init.lua` file and reload the configuration:
 
@@ -202,7 +202,7 @@ If there is nothing to configure in the spoon, `spoon.SpoonInstall:andUse("SomeS
             })
     ```
 
--   `repo` indicates the repository from where the Spoon should be installed if needed. Defaults to `"default"`, which indicates the official Spoon repository at <http://www.hammerspoon.org/Spoons/>. I keep a repository of unofficial Spoons at <http://zzamboni.org/zzSpoons/>, and others may be available by the time you read this.
+-   `repo` indicates the repository from where the Spoon should be installed if needed. Defaults to `"default"`, which indicates the official Spoon repository at <http://www.hammerspoon.org/Spoons/>. I keep a repository of unofficial Spoons at <https://github.com/zzamboni/zzSpoons>, and others may be available by the time you read this.
 
 -   `disable` can be set to `true` to disable the Spoon (easier than commenting it out when you want to temporarily disable a spoon) in your configuration.
 
@@ -219,7 +219,7 @@ Which allows me to write `Install:andUse("MouseCircle", …​ )`, which is shor
 
 ### Managing repositories and spoons using SpoonInstall {#managing-repositories-and-spoons-using-spooninstall}
 
-Apart from the `andUse()` "all-in-one" method, SpoonInstall has methods for specific repository- and spoon-maintenance operations. As of this writing, there are two Spoon repositories: the official one at <http://www.hammerspoon.org/Spoons/>, and my own at <http://zzamboni.org/zzSpoons/>, where I host some unofficial and in-progress Spoons.
+Apart from the `andUse()` "all-in-one" method, SpoonInstall has methods for specific repository- and spoon-maintenance operations. As of this writing, there are two Spoon repositories: the official one at <http://www.hammerspoon.org/Spoons/>, and my own at <https://github.com/zzamboni/zzSpoons>, where I host some unofficial and in-progress Spoons.
 
 The configuration variable used to specify repositories is `SpoonInstall.repos`. Its default value is the following, which configures the official repository identified as "default":
 
