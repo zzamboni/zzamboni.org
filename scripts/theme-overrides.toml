@@ -74,3 +74,13 @@ reason = "Homepage post feed reuses the summary and linkblog markup; sidebar ren
 local = "layouts/series/term.html"
 upstream = "layouts/_default/term.html"
 reason = "Series terms reuse Blowfish's term header and article links in editorial reading order with upcoming installments and supplementary resources."
+
+[[overrides]]
+local = "assets/css/custom.css"
+upstream = "layouts/partials/hero/background.html"
+reason = "Strengthen the fade overlay over article hero images without changing taxonomy and list headers."
+
+[[overrides]]
+local = "layouts/partials/_funcs/get-page-images.html"
+upstream = "layouts/partials/functions/feature-image.html"
+reason = "Hugo's social-image resolver follows Blowfish's existing featureimage parameter."

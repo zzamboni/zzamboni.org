@@ -1,0 +1,72 @@
+{{- /* Extend Hugo's internal social-image resolver to recognize Blowfish's
+      featureimage and the photoblog's feature photo. Keep explicit images
+      and Hugo's native Open Graph/Twitter templates unchanged. */ -}}
+{{- $imgs := slice -}}
+{{- $imgParams := .Params.images -}}
+{{- $resources := .Resources.ByType "image" -}}
+{{- if not $imgParams -}}
+  {{- $featured := false -}}
+  {{- with partial "functions/feature-image.html" . -}}
+    {{- if or (strings.HasPrefix . "https:") (strings.HasPrefix . "http:") -}}
+      {{- if not (strings.HasSuffix (lower (urls.Parse .).Path) ".svg") -}}
+        {{- $imgParams = slice . -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $featured = or ($resources.Get .) (resources.Get (strings.TrimPrefix "/" .)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not (or $imgParams $featured) -}}
+    {{- $featured = or ($resources.GetMatch "*feature*") ($resources.GetMatch "{*cover*,*thumbnail*}") -}}
+  {{- end -}}
+  {{- if not (or $imgParams $featured) -}}
+    {{- range .Params.photos -}}
+      {{- if strings.HasSuffix . "/feature.jpg" -}}
+        {{- $featured = resources.Get (strings.TrimPrefix "/" .) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $featured -}}
+      {{- with .Params.photos -}}
+        {{- $featured = resources.Get (strings.TrimPrefix "/" (index . 0)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $featured -}}
+    {{- /* SVGs and tiny thumbnails are not useful as social preview cards. */ -}}
+    {{- if in (slice "image/jpeg" "image/png" "image/webp" "image/gif") .MediaType.Type -}}
+      {{- if and (ge .Width 200) (ge .Height 200) -}}
+        {{- $image := . -}}
+        {{- if eq .MediaType.Type "image/webp" -}}
+          {{- $image = .Fit "1200x1200 jpg q85" -}}
+        {{- else if or (gt .Width 1200) (gt .Height 1200) -}}
+          {{- $image = .Fit "1200x1200" -}}
+        {{- end -}}
+        {{- $imgs = $imgs | append (dict "Image" $image "RelPermalink" $image.RelPermalink "Permalink" $image.Permalink) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* Native site-wide fallback (also honor Blowfish's defaultSocialImage). */ -}}
+{{- if and (not $imgParams) (not $imgs) -}}
+  {{- with site.Params.images -}}
+    {{- $imgParams = first 1 . -}}
+  {{- else -}}
+    {{- with site.Params.defaultSocialImage -}}
+      {{- $imgParams = slice . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* Native Hugo image parameter handling. */ -}}
+{{- range $imgParams -}}
+  {{- $img := . -}}
+  {{- $url := urls.Parse $img -}}
+  {{- if eq $url.Scheme "" -}}
+    {{- with or ($resources.GetMatch $img) (resources.GetMatch $img) -}}
+      {{- $imgs = $imgs | append (dict "Image" . "RelPermalink" .RelPermalink "Permalink" .Permalink) -}}
+    {{- else -}}
+      {{- $imgs = $imgs | append (dict "RelPermalink" (relURL $img) "Permalink" (absURL $img)) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $imgs = $imgs | append (dict "RelPermalink" $img "Permalink" $img) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $imgs -}}

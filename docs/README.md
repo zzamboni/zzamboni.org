@@ -6,6 +6,7 @@ Maintainer documentation for [zzamboni.org](../README.org). The repository's cur
 
 | Guide | What it covers |
 | --- | --- |
+| [Article presentation and social previews](article-presentation.md) | Header contrast, mobile titles, and social sharing image selection. |
 | [Blog archive](blog-archive.md) | Hugo archive module, chart, filters, configuration, and local checks. |
 | [Callout blocks](callout-blocks.md) | Org-mode tip/note/warning blocks, generic Blowfish admonitions, alerts, and shortcode attributes. |
 | [Feature image generation](feature-image-generation.md) | GitHub Actions image generation, styles, review PRs, and image refinement. |

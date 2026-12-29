@@ -452,3 +452,36 @@
 .dark .series-upcoming {
   color: rgb(var(--color-neutral-400));
 }
+
+/* Preserve the background hero artwork while keeping the article header
+   readable over both bright and dark images in Blowfish's fade layout. */
+article > #hero-background.hero-canvas-fade > div:last-child {
+  background: linear-gradient(to bottom,
+    rgba(var(--color-neutral), 0.65),
+    rgba(var(--color-neutral), 0.88) 30%,
+    rgba(var(--color-neutral), 0.95));
+}
+.dark article > #hero-background.hero-canvas-fade > div:last-child {
+  background: linear-gradient(to bottom,
+    rgba(var(--color-neutral-800), 0.65),
+    rgba(var(--color-neutral-800), 0.88) 30%,
+    rgba(var(--color-neutral-800), 0.95));
+}
+#single_header :is(.text-neutral-400, .text-neutral-500) {
+  color: rgb(var(--color-neutral-600));
+}
+.dark #single_header :is(.text-neutral-400, .text-neutral-500) {
+  color: rgb(var(--color-neutral-300));
+}
+.dark #single_header .dark\:text-primary-400 {
+  color: rgb(var(--color-primary-300));
+}
+@media (max-width: 639px) {
+  /* Long article titles shouldn't consume the first mobile viewport.
+     Keep the full metadata, all tags and body typography intact. */
+  #single_header h1 {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+}
