@@ -57,8 +57,17 @@
     {{ end }}
   {{ end }}
   {{ range .AlternativeOutputFormats }}
+    {{ $href := .RelPermalink }}
+    {{/* Match the homepage Subscribe link without changing the existing site-wide RSS feed. */}}
+    {{ if and $.IsHome (eq (lower .Name) "rss") }}
+      {{ with $.Site.GetPage "section" "post" }}
+        {{ with .OutputFormats.Get "RSS" }}
+          {{ $href = .RelPermalink }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
     {{ printf `
-      <link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .RelPermalink ($.Site.Title | emojify) |
+      <link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type $href ($.Site.Title | emojify) |
       safeHTML
     }}
   {{ end }}

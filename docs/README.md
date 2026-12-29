@@ -16,6 +16,7 @@ Maintainer documentation for [zzamboni.org](../README.org). The repository's cur
 | [Netlify builds](netlify-builds.md) | Build filtering, resource caching, and on-demand draft/staging deployments. |
 | [OpenAI usage reporting](openai-usage.md) | Reporting workflow, required credentials, credit estimates, and limitations. |
 | [Related articles](related-posts.md) | Hugo related-content ranking, eligibility, presentation, and tests. |
+| [Search and RSS discovery](search-and-rss.md) | Search-index filtering, excerpts, and RSS autodiscovery. |
 
 ## Planning and editorial records
 

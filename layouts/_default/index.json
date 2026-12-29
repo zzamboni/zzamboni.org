@@ -1,0 +1,36 @@
+{{- $index := slice -}}
+{{ $pages := .Site.Pages }}
+{{ range .Site.Home.Translations }}
+{{ $pages = $pages | lang.Merge .Site.Pages }}
+{{ end }}
+{{- range $pages -}}
+  {{- /* Keep direct topic/series pages and curated sections, not general taxonomy indexes. */ -}}
+  {{- $genericIndex := or .IsHome (and (eq .Kind "taxonomy") (ne .Type "series")) (and (eq .Kind "section") (eq .Section "post")) -}}
+  {{- if and (not .Params.excludeFromSearch) (not $genericIndex) -}}
+    {{- $summary := .Summary | plainify | htmlUnescape | replaceRE `[\s\p{Z}]+` " " | strings.TrimSpace | truncate 220 "…" -}}
+    {{- $section := .Site.GetPage "section" .Section -}}
+    {{- if .Date -}}
+      {{- $index = $index | append (dict
+      "date" (.Date | time.Format (.Site.Language.Params.dateFormat | default ":date_long"))
+      "title" (.Title | emojify | safeJS)
+      "section" ($section.Title | emojify | safeJS)
+      "summary" ($summary | safeJS)
+      "content" (.Plain | safeJS)
+      "permalink" .RelPermalink
+      "externalUrl" .Params.externalUrl
+      "type" .Type
+      ) -}}
+    {{- else -}}
+      {{- $index = $index | append (dict
+      "title" (.Title | emojify | safeJS)
+      "section" ($section.Title | emojify | safeJS)
+      "summary" ($summary | safeJS)
+      "content" (.Plain | safeJS)
+      "permalink" .RelPermalink
+      "externalUrl" .Params.externalUrl
+      "type" .Type
+      ) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}
