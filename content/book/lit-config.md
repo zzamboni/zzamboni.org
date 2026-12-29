@@ -13,6 +13,9 @@ showSummary = true
 sharingLinks = false
 externalURL = "https://leanpub.com/lit-config/"
 featureimage = "img/literate-config-cover.png"
+series = ["Literate Config Files"]
+series_order = 5
+series_supplement = true
 +++
 
 {{< leanpubbook book="lit-config" style="float:right" >}}

@@ -389,6 +389,7 @@ Learn more, read a free sample and get the book (you choose how much you pay!) a
 :export_date: [2020-02-29 Sat 22:56]
 :export_file_name: lit-config
 :export_hugo_custom_front_matter+: :externalURL https://leanpub.com/lit-config/ :featureimage img/literate-config-cover.png
+:export_hugo_custom_front_matter+: :series '("Literate Config Files") :series_order 5 :series_supplement true
 :export_hugo_weight: 40
 :END:
 
