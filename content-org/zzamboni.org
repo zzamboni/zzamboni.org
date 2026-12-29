@@ -118,20 +118,20 @@ I'm a cybersecurity professional, [[#books][author]] and incurable tinkerer. I w
 
 *** About
 :PROPERTIES:
+:export_hugo_section: /
 :export_date: [2025-11-17 Mon 16:28]
-:export_hugo_section: about
 :export_hugo_custom_front_matter+: :featureimage img/legoland.jpg :showPagination false :showAuthor false :showZenMode false 
-:export_file_name: index
+:export_file_name: about
 :export_hugo_layout: profile
 :END:
- 
+
 #+hugo: {{< profile >}}
 
 **** About me
 
-- *Who:* :: I'm Diego Zamboni, a computer scientist, cybersecurity professional, author and incurable tinkerer. I'm from Mexico and live in Switzerland with my wife and our two children.
+- *Who:* :: I'm Diego Zamboni, a computer scientist, cybersecurity professional, author, incurable tinkerer and overall geek. I'm from Mexico and live in Switzerland with my wife and our two children.
 
-- *What:* :: I lead CISO Governance at [[https://avaloq.com/][Avaloq]]. Previously I worked as a Global Security Architect at [[https://aws.amazon.com/][AWS]]. I am also the author of [[http://cf-learn.info]["Learning CFEngine"]], [[https://leanpub.com/learning-hammerspoon]["Learning Hammerspoon"]] and a few [[https://leanpub.com/u/zzamboni][other books]].
+- *What:* :: I lead Information Security Governance at [[https://avaloq.com/][Avaloq]]. Previously I worked as a Global Security Architect at [[https://aws.amazon.com/][AWS]]. I am also the author of [[http://cf-learn.info]["Learning CFEngine"]], [[https://leanpub.com/learning-hammerspoon]["Learning Hammerspoon"]] and a few [[https://leanpub.com/u/zzamboni][other books]].
 
 - *Where:* :: I was born in Argentina, but have moved around all my life.  When I was very young I moved to Mexico, where I grew up. I studied Computer Engineering at [[https://www.unam.mx/][UNAM]] before moving to the U.S. to pursue my Ph.D. at [[http://www.cerias.purdue.edu/][Purdue University]] under the direction of [[http://spaf.cerias.purdue.edu/][Gene Spafford]]. Upon finishing my studies, my wife and I decided to go to Switzerland, where I worked at the [[http://www.zurich.ibm.com/][IBM Zurich Research Lab]]. Eight years later, we [[/brt/2009/09/08/going-home/index.html][moved to Mexico]] in late 2009. In 2015, we moved back to Switzerland.
 
@@ -4234,7 +4234,7 @@ My blogging has seen multiple iterations over the years, and with it, the tools 
 This article describes my blogging workflow as it stood in 2020. For my current setup, including the move to GitHub and the newer publishing workflows, see [[#my-blogging-setup-in-2026][My blogging setup in 2026: reducing friction]].
 #+end_note
 
-My blogging has seen [[/about/#my-online-past][multiple iterations]] over the years, and with it, the tools I use have changed. At the moment I use a set of tools and workflows which make it very easy to keep my blog updated, and I will describe them in this post. In short, they are:
+My blogging has seen [[#my-online-past][multiple iterations]] over the years, and with it, the tools I use have changed. At the moment I use a set of tools and workflows which make it very easy to keep my blog updated, and I will describe them in this post. In short, they are:
 
 - *Writing:* Emacs, org-mode
 - *Exporting:* ox-hugo

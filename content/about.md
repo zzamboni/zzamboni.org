@@ -23,11 +23,11 @@ showZenMode = false
 ## About me {#about-me}
 
 **Who:**
-: I'm Diego Zamboni, a computer scientist, cybersecurity professional, author and incurable tinkerer. I'm from Mexico and live in Switzerland with my wife and our two children.
+: I'm Diego Zamboni, a computer scientist, cybersecurity professional, author, incurable tinkerer and overall geek. I'm from Mexico and live in Switzerland with my wife and our two children.
 
 
 **What:**
-: I lead CISO Governance at [Avaloq](https://avaloq.com/). Previously I worked as a Global Security Architect at [AWS](https://aws.amazon.com/). I am also the author of ["Learning CFEngine"](http://cf-learn.info), ["Learning Hammerspoon"](https://leanpub.com/learning-hammerspoon) and a few [other books](https://leanpub.com/u/zzamboni).
+: I lead Information Security Governance at [Avaloq](https://avaloq.com/). Previously I worked as a Global Security Architect at [AWS](https://aws.amazon.com/). I am also the author of ["Learning CFEngine"](http://cf-learn.info), ["Learning Hammerspoon"](https://leanpub.com/learning-hammerspoon) and a few [other books](https://leanpub.com/u/zzamboni).
 
 
 **Where:**
