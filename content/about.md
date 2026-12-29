@@ -35,7 +35,7 @@ showZenMode = false
 
 
 **Long version:**
-: If you are interested, here's my [Curriculum Vitae]({{< relref "vita" >}}). For some less useful trivia about me, see [this post from 2007](/brt/2007/03/07/blog-tagged/index.html).
+: If you are interested, here's my [Curriculum Vitae]({{< relref "vita" >}}). For some useless trivia about me, see [this post from 2007](/brt/2007/03/07/blog-tagged/index.html).
 
 
 ## Full CV {#full-cv}

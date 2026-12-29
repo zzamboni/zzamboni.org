@@ -135,7 +135,7 @@ I'm a cybersecurity professional, [[#books][author]] and incurable tinkerer. I w
 
 - *Where:* :: I was born in Argentina, but have moved around all my life.  When I was very young I moved to Mexico, where I grew up. I studied Computer Engineering at [[https://www.unam.mx/][UNAM]] before moving to the U.S. to pursue my Ph.D. at [[http://www.cerias.purdue.edu/][Purdue University]] under the direction of [[http://spaf.cerias.purdue.edu/][Gene Spafford]]. Upon finishing my studies, my wife and I decided to go to Switzerland, where I worked at the [[http://www.zurich.ibm.com/][IBM Zurich Research Lab]]. Eight years later, we [[/brt/2009/09/08/going-home/index.html][moved to Mexico]] in late 2009. In 2015, we moved back to Switzerland.
 
-- *Long version:* :: If you are interested, here's my [[#curriculum-vitae][Curriculum Vitae]]. For some less useful trivia about me, see [[/brt/2007/03/07/blog-tagged/index.html][this post from 2007]].
+- *Long version:* :: If you are interested, here's my [[#curriculum-vitae][Curriculum Vitae]]. For some useless trivia about me, see [[/brt/2007/03/07/blog-tagged/index.html][this post from 2007]].
 
 **** Full CV
 
@@ -150,7 +150,6 @@ You can find my full [[#curriculum-vitae][Curriculum Vitae]], also in [[/vita/za
 - 2009-2016: :: During this time my blog went through several iterations, hosted/powered by [[https://en.wikipedia.org/wiki/Posterous][Posterous]], [[https://jekyllrb.com/][Jekyll]], [[http://octopress.org/][Octopress]], [[https://postach.io/site][Postach.io]] and [[https://github.com/zzamboni/enwrite][Enwrite]]. Most blog entries from this period have been merged into [[/post/][my current blog]].
 - 2005-2009: :: My blog titled [[/brt][BrT]] was powered mainly by a self-hosted WordPress installation, with some intermixed use of Posterous. What you find at the link is a static archive copy.
 - 1997-2001: :: My hand-maintained [[http://homes.cerias.purdue.edu/~zamboni/][web page at Purdue University]] ([[/cerias/zamboni/][here's a mirror]] in case it disappears).
-
 
 **** Colophon
 
@@ -356,7 +355,8 @@ I have a few self-published books and courses, all of them available at [[https:
 
 You can get each book individually, or get them all as a [[https://leanpub.com/b/diego][bundle]]!
 
-@@hugo:{{<figure src=img/book-bundle-cover.png href=https://leanpub.com/b/diego nozoom=true >}}@@
+#+attr_html: :class nozoom
+[[https://leanpub.com/b/diego][file:img/book-bundle-cover.png]]
 
 **** Learning CFEngine
 :PROPERTIES:
@@ -381,18 +381,20 @@ You can buy the book at https://leanpub.com/learning-cfengine or by clicking the
 :export_date: [2018-10-16 Tue 20:54]
 :export_file_name: hammerspoon
 :export_hugo_custom_front_matter+: :externalURL https://leanpub.com/learning-hammerspoon/ :featureimage img/learning-hs-cover.png
+:export_hugo_custom_front_matter+: :series '("Learning Hammerspoon") :series_order 5 :series_supplement true
 :export_hugo_weight: 30
 :END:
 
 {{{leanpubbook(learning-hammerspoon,style="float:right")}}}
 
-*For the original Lua-based Hammerspoon (v1), not Hammerspoon 2.*
-
 *Automate all the things!* From window manipulation to automated system settings depending on your current location, [[http://www.hammerspoon.org/][Hammerspoon]] makes it possible. 
 
 #+hugo: more
 
-If you are using Hammerspoon 2, see the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][official migration guide]].
+#+attr_shortcode: :title Compatibility
+#+begin_note
+*This book covers the original Lua-based Hammerspoon (v1), not Hammerspoon 2.* If you are using Hammerspoon 2, see the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][official migration guide]].
+#+end_note
 
 In this book you will learn how to get started with Hammerspoon, how to use pre-made modules, and how to write your own, to achieve an unprecedented level of control over your Mac.
 
@@ -4341,7 +4343,7 @@ When I was planning the reboot of my website, I seriously considered using Ghost
 
 #+attr_shortcode: :title Version note
 #+begin_note
-This article documents a setup I tested in 2017 with Ghost 1.7.1. For installation on a current version of Ghost, follow the [[https://docs.ghost.org/install/local][official local installation guide]]. The static-export instructions below are a historical example, not a current setup guide.
+This article documents a setup I tested in 2017 with Ghost 1.7.1. For installation on a current version of Ghost, follow the [[https://docs.ghost.org/install/local][official local installation guide]]. The static-export instructions below are a historical example and fully untested with newer versions.
 #+end_note
 
 ***** Overview
@@ -4682,7 +4684,6 @@ CLOSED: [2020-08-10 Mon 09:35]
 :EXPORT_HUGO_BUNDLE: 2020-08-10-august-2020-release-of-learning-hammerspoon
 :EXPORT_FILE_NAME: index
 :export_hugo_custom_front_matter: :featureimage img/learning-hs-cover.jpg
-:export_hugo_custom_front_matter+: :series '("Learning Hammerspoon") :series_order 5 :series_supplement true
 :END:
 #+begin_description
 I am happy to announce a new release of my new book "Learning Hammerspoon", including a brand new chapter /Hammerspoon Cookbook, Tips and Tricks/ and many other improvements.
@@ -4780,7 +4781,7 @@ I am the author of two books: [[https://cf-learn.info/][/Learning CFEngine/]] an
 
 #+attr_shortcode: :title Compatibility
 #+begin_note
-This article documents my 2019 workflow. The Hammerspoon examples use the original Lua-based Hammerspoon (v1), not Hammerspoon 2, which uses JavaScript. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]]; check the current Leanpub and CircleCI documentation before adapting the workflow.
+This article documents my 2019 workflow. The Hammerspoon examples use the original Lua-based Hammerspoon (v1), not Hammerspoon 2, which uses JavaScript. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]]; check the current Leanpub and CircleCI documentation before adapting the workflow. I also no longer use CircleCI (I have moved everything to Github Actions), so these descriptions may be outdated.
 #+end_note
 
 file:images/hammerspoon-github-circleci-leanpub-transp.jpg
