@@ -1,0 +1,67 @@
+{{ define "main" }}
+  {{ .Scratch.Set "scope" "term" }}
+  {{ $showHero := .Params.showHero | default site.Params.term.showHero | default false }}
+  {{ if $showHero }}
+    {{ $heroStyle := print "hero/" site.Params.term.heroStyle ".html" }}
+    {{ if templates.Exists ( printf "partials/%s" $heroStyle ) }}
+      {{ partial $heroStyle . }}
+    {{ else }}
+      {{ partial "hero/basic.html" . }}
+    {{ end }}
+  {{- end -}}
+
+
+  <header class="mt-5">
+    {{ if .Params.showBreadcrumbs | default (site.Params.term.showBreadcrumbs | default false) }}
+      {{ partial "breadcrumbs.html" . }}
+    {{ end }}
+    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+    <div class="mt-1 mb-2 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+      {{ partial "article-meta/term.html" (dict "context" . "scope" "single") }}
+    </div>
+  </header>
+
+  <section class="flex flex-col max-w-full mt-0 mb-5 prose dark:prose-invert lg:flex-row">
+    {{ if .Content }}
+      <div class="min-w-0 min-h-0 max-w-prose">
+        {{ .Content }}
+      </div>
+    {{ end }}
+  </section>
+
+  {{ $entries := partial "series/entries.html" . }}
+  {{ with where $entries "supplement" false }}
+    <section aria-labelledby="series-reading-order">
+      <h2 id="series-reading-order" class="mt-8 mb-6 text-2xl font-bold text-neutral-700 dark:text-neutral-300">
+        {{ i18n "series_reading_order" }}
+      </h2>
+      <ol class="series-post-list space-y-10 w-full" role="list">
+        {{ range $i, $entry := . }}
+          <li>
+            <div class="series-part-label mb-2 text-sm font-semibold text-primary-600 dark:text-primary-400">
+              {{ i18n "article.part" }} {{ .order }}{{ if eq $i 0 }} · {{ i18n "series_start_here" }}{{ end }}
+            </div>
+            {{ partial "series/landing-entry.html" . }}
+          </li>
+        {{ end }}
+      </ol>
+    </section>
+  {{ end }}
+  {{ with where $entries "supplement" true }}
+    <section aria-labelledby="series-additional-resources">
+      <h2 id="series-additional-resources" class="mt-12 mb-6 text-2xl font-bold text-neutral-700 dark:text-neutral-300">
+        {{ i18n "series_additional_resources" }}
+      </h2>
+      <ul class="series-post-list space-y-10 w-full" role="list">
+        {{ range . }}
+          <li>{{ partial "series/landing-entry.html" . }}</li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+  {{ if not $entries }}
+    <section class="mt-10 prose dark:prose-invert">
+      <p class="py-8 border-t"><em>{{ i18n "term.no_articles" | emojify }}</em></p>
+    </section>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,17 @@
+{{- /* Shared reading order for series landing pages and article navigation. */ -}}
+{{- $seriesName := .Data.Term | urlize -}}
+{{- $entries := slice -}}
+{{- range .Pages -}}
+  {{- $order := int (.Params.series_order | default 0) -}}
+  {{- $supplement := or (.Params.series_supplement | default false) (le $order 0) -}}
+  {{- $entries = $entries | append (dict "title" .Title "order" $order "page" . "supplement" $supplement) -}}
+{{- end -}}
+{{- range partialCached "series/drafts.html" "content/post" "content/post" -}}
+  {{- $draft := . -}}
+  {{- range .series -}}
+    {{- if and (eq (urlize .) $seriesName) (not (where $entries "order" $draft.order)) -}}
+      {{- $entries = $entries | append $draft -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $entries "order") -}}

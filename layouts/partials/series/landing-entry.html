@@ -1,0 +1,7 @@
+{{ with .page }}
+  {{ partial "article-link/simple.html" . }}
+{{ else }}
+  <p class="series-upcoming text-lg">
+    {{ .title | emojify }} <em>— {{ i18n "series_upcoming" }}</em>
+  </p>
+{{ end }}

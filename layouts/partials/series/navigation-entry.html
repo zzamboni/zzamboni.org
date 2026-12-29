@@ -1,0 +1,18 @@
+{{ $entry := .entry }}
+<div class="py-1 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+  {{ $prefix := "" }}
+  {{ if not $entry.supplement }}
+    {{ $prefix = printf "%s %d: " (i18n "article.part") $entry.order }}
+  {{ end }}
+  {{ with $entry.page }}
+    {{ if eq .Permalink $.current.Page.Permalink }}
+      {{ $prefix }}{{ i18n "article.this_article" }}
+    {{ else }}
+      <a href="{{ .RelPermalink }}">{{ $prefix }}{{ .Title | emojify }}</a>
+    {{ end }}
+  {{ else }}
+    <span class="series-upcoming">
+      {{ $prefix }}{{ $entry.title | emojify }} <em>— {{ i18n "series_upcoming" }}</em>
+    </span>
+  {{ end }}
+</div>

@@ -69,3 +69,8 @@ reason = "Keep the site's Disqus partial working through the comment wrapper."
 local = "layouts/partials/home/feeds.html"
 upstream = "layouts/partials/article-link/simple.html"
 reason = "Homepage post feed reuses the summary and linkblog markup; sidebar renders photo thumbnails."
+
+[[overrides]]
+local = "layouts/series/term.html"
+upstream = "layouts/_default/term.html"
+reason = "Series terms reuse Blowfish's term header and article links in editorial reading order with upcoming installments and supplementary resources."

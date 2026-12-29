@@ -22,3 +22,9 @@ series_upcoming:
   other: Upcoming
 list_word_count_short:
   other: "{{ .Count }}w"
+series_reading_order:
+  other: Suggested reading order
+series_start_here:
+  other: Start here
+series_additional_resources:
+  other: Additional resources

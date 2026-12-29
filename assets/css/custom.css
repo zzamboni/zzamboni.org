@@ -368,17 +368,17 @@
   .home-post-list { gap: 1.75rem; }
 
   /* Keep summary markup but use compact, uncropped thumbnails beside it.
-     Scope to the homepage and Blog; linkblog icons and other lists stay intact. */
-  :is(.home-post-list, .blog-post-list) .article-link--simple:has(> .thumbnail):not(:has(.linky-marker)) {
+     Scope to the homepage, Blog and series; linkblog icons and other lists stay intact. */
+  :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple:has(> .thumbnail):not(:has(.linky-marker)) {
     flex-direction: row;
     align-items: flex-start;
     gap: 1rem;
   }
-  :is(.home-post-list, .blog-post-list) .article-link--simple .thumbnail {
+  :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple .thumbnail {
     width: clamp(90px, 24vw, 135px);
     min-height: 0;
   }
-  :is(.home-post-list, .blog-post-list) .article-link--simple .thumbnail img {
+  :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple .thumbnail img {
     position: static;
     display: block;
     width: 100%;
@@ -387,51 +387,51 @@
     object-fit: contain;
     transform: none;
   }
-  :is(.home-post-list, .blog-post-list) .article-link--simple:has(> .thumbnail):not(:has(.linky-marker)) > .thumbnail + div {
+  :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple:has(> .thumbnail):not(:has(.linky-marker)) > .thumbnail + div {
     flex: 1;
     min-width: 0;
     margin-top: 0;
     overflow-wrap: anywhere;
   }
-  :is(.home-post-list, .blog-post-list) .article-link--simple:has(> .thumbnail):not(:has(.linky-marker)) > div:last-child {
+  :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple:has(> .thumbnail):not(:has(.linky-marker)) > div:last-child {
     display: none;
   }
 
   /* Keep compact listing metadata on one line whenever possible. */
-  :is(.home-post-list, .blog-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm > div:first-child {
+  :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm > div:first-child {
     font-size: 0.8125rem;
     white-space: nowrap;
   }
-  :is(.home-post-list, .blog-post-list) .article-link--simple .list-date-full { display: none; }
-  :is(.home-post-list, .blog-post-list) .article-link--simple .list-date-short { display: inline; }
-  :is(.home-post-list, .blog-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm > div:first-child > .px-2 {
+  :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple .list-date-full { display: none; }
+  :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple .list-date-short { display: inline; }
+  :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm > div:first-child > .px-2 {
     padding-inline: 0.25rem;
   }
 
   /* Use the abbreviated word count only when the text column is very narrow. */
-  :is(.home-post-list, .blog-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm {
+  :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm {
     container: listing-meta / inline-size;
   }
   @container listing-meta (max-width: 210px) {
     .list-word-count-full { display: none; }
     .list-word-count-short { display: inline; }
-    :is(.home-post-list, .blog-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm > div:first-child > .px-2 {
+    :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm > div:first-child > .px-2 {
       padding-inline: 0.125rem;
     }
   }
 
   /* Show only whole badges that fit the first row. Reveal the full list on
      keyboard focus so the clipped links remain accessible. */
-  :is(.home-post-list, .blog-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm > div:has(> a > .cursor-pointer) {
+  :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm > div:has(> a > .cursor-pointer) {
     max-block-size: calc(1.5rem + 4px);
     overflow: clip;
     align-content: start;
   }
-  :is(.home-post-list, .blog-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm > div:has(> a > .cursor-pointer) > a {
+  :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm > div:has(> a > .cursor-pointer) > a {
     flex-shrink: 0;
     white-space: nowrap;
   }
-  :is(.home-post-list, .blog-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm > div:has(> a > .cursor-pointer):focus-within {
+  :is(.home-post-list, .blog-post-list, .series-post-list) .article-link--simple:not(:has(.linky-marker)) .text-sm > div:has(> a > .cursor-pointer):focus-within {
     max-block-size: none;
     overflow: visible;
   }
