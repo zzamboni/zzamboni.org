@@ -9,7 +9,8 @@
 #+hugo_paired_shortcodes: tip warning note gallery feature-grid feature column mermaid alert admonition
 
 # #+macro: updatetime {{{time(%B %e\, %Y)}}}
-#+macro: updatetime (eval (format-time-string "%B %e, %Y" (file-attribute-modification-time (file-attributes (expand-file-name $1)))))
+# #+macro: updatetime (eval (format-time-string "%B %e, %Y" (file-attribute-modification-time (file-attributes (expand-file-name $1)))))
+#+macro: updatetime (eval (zz/org-git-file-update-time $1))
 #+macro: leanpubbook #+hugo: {{< leanpubbook book="$1" $2 >}}
 #+macro: icon @@hugo:{{< icon $1 >}}@@
 #+macro: feature @@hugo:{{< feature icon="$1" title="$2" url="$3" label="$4" image="$5" />}}@@

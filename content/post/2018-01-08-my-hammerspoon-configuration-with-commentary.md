@@ -19,7 +19,7 @@ This configuration is for the original Lua-based Hammerspoon (v1). It cannot be 
 
 {{< leanpubbook book="learning-hammerspoon" style="float:right" >}}
 
-Last update: **February  8, 2026**
+Last update: **December 14, 2023**
 
 In my ongoing series of [Literate Config Files]({{< relref "literate-config-files" >}}), I present to you my [Hammerspoon](http://www.hammerspoon.org/) configuration file. You can see the generated file at <https://github.com/zzamboni/dot-hammerspoon/blob/master/init.lua>. As usual, this is just a snapshot at the time shown above, you can see the current version of my configuration [in GitHub](https://github.com/zzamboni/dot-hammerspoon/blob/master/init.org).
 

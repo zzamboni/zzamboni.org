@@ -1672,6 +1672,23 @@ I use these helpers in Org macros to format Hammerspoon API links, keyboard sequ
    (zz/org-if-str (concat "=" func "()=") desc)))
 ```
 
+This helper provides the last commit date of the given file, used by the `{{{updatetime(...)}}}` macro in my `zzamboni.org` file.
+
+```emacs-lisp
+(defun zz/org-git-file-update-time (file)
+  "Return the last Git commit date of FILE as a formatted string."
+  (let* ((file (file-truename (expand-file-name file)))
+         (default-directory (file-name-directory file))
+         (timestamp (car (process-lines
+                          "git" "log" "-1" "--follow"
+                          "--format=%at" "--"
+                          (file-name-nondirectory file)))))
+    (unless timestamp
+      (user-error "No Git commit found for %s" file))
+    (format-time-string "%B %e, %Y"
+                        (seconds-to-time (string-to-number timestamp)))))
+```
+
 
 ### Reformatting and importing {#reformatting-and-importing}
 
