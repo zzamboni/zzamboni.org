@@ -571,7 +571,7 @@ CLOSED: [2020-10-19 Mon 09:07]
 :export_hugo_bundle: my-doom-emacs-configuration-with-commentary
 :export_file_name: index
 :export_hugo_custom_front_matter: :featureimage img/doom-emacs-color.jpg 
-:export_hugo_custom_front_matter+: :series '("Literate Config Files")' :series_order 1
+:export_hugo_custom_front_matter+: :series '("Literate Config Files")' :series_order 4
 :CUSTOM_ID: my-doom-emacs-configuration--with-commentary
 :END:
 #+begin_description
@@ -640,7 +640,7 @@ CLOSED: [2017-11-16 Thu 20:21]
 :PROPERTIES:
 :export_file_name: 2017-11-16-my-elvish-configuration-with-commentary
 :export_hugo_custom_front_matter: :featureimage img/elvish-logo.svg
-:export_hugo_custom_front_matter+: :series '("Literate Config Files")' :series_order 4
+:export_hugo_custom_front_matter+: :series '("Literate Config Files")' :series_order 1
 :CUSTOM_ID: my-elvish-configuration-with-commentary
 :END:
 #+begin_description

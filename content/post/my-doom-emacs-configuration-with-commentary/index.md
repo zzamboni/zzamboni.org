@@ -8,12 +8,12 @@ draft = false
 creator = "Emacs (Org mode + ox-hugo)"
 featureimage = "img/doom-emacs-color.jpg"
 series = ["Literate Config Files"]
-series_order = 1
+series_order = 4
 +++
 
 {{< leanpubbook book="lit-config" style="float:right" >}}
 
-Last update: **December 24, 2026**
+Last update: **December 29, 2026**
 
 In my ongoing series of [literate config files](/tags/literateconfig/), I am now posting my [Doom Emacs](https://github.com/hlissner/doom-emacs/) config. I switched to Doom from my [hand-crafted Emacs config](/post/my-emacs-configuration-with-commentary/) some time ago, and I have been really enjoying it. Hope you find it useful!
 

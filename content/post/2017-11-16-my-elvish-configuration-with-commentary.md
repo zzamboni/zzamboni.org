@@ -8,12 +8,12 @@ draft = false
 creator = "Emacs (Org mode + ox-hugo)"
 featureimage = "img/elvish-logo.svg"
 series = ["Literate Config Files"]
-series_order = 4
+series_order = 1
 +++
 
 {{< leanpubbook book="lit-config" style="float:right" >}}
 
-Last update: **December 23, 2026**
+Last update: **December 29, 2026**
 
 In this blog post I will walk you through my current [Elvish](http://elvish.io) configuration file, with running commentary about the different sections.
 
