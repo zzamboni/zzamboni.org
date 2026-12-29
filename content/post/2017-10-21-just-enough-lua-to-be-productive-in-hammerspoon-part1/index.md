@@ -13,6 +13,10 @@ series_order = 3
 
 Hammerspoon's configuration files are written in Lua, so a basic knowledge of the language is very useful to be an effective user of Hammerspoon. In this 2-part article I will show you the basics of Lua so you can read and write Hammerspoon configuration. Along the way you will discover that Lua is a surprisingly powerful language.
 
+{{< note title="Compatibility" >}}
+This tutorial was written for the original Lua-based Hammerspoon (v1). The Lua examples are still useful for learning Lua, but Hammerspoon 2 uses JavaScript for its configuration. See the [Hammerspoon 2 migration guide](https://www.hammerspoon.org/2/latest/js/migration-guide.html).
+{{< /note >}}
+
 Lua is a scripting language created in 1993, and focused from the beginning in being an embedded language for extending other applications. It is easy to learn and use while having pretty powerful features, and is frequently used in games, but also in [many other applications](https://en.wikipedia.org/wiki/List_of_applications_using_Lua) including, of course, Hammerspoon.
 
 The purpose of this section is to give you a quick overview of the Lua features and peculiarities you may find most useful for developing Hammerspoon policies. I assume you are a programmer who knows some other C-like language--if you already know C, Java, Ruby, Python, Perl, Javascript or some similar language, picking up Lua should be pretty easy. Instead of detailing every structure, I will focus on the aspects that are most different or that are most likely to trip you up as you learn it.

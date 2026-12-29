@@ -11,7 +11,11 @@ series = ["My website setup"]
 series_order = 2
 +++
 
-My blogging has seen [multiple iterations]({{< relref "index#my-online-past" >}}) over the years, and with it, the tools I use have changed. At the moment I use a set of tools and workflows which make it very easy to keep my blog updated, and I will describe them in this post. In short, they are:
+{{< note title="Update (December 2026)" >}}
+This article describes my blogging workflow as it stood in 2020. For my current setup, including the move to GitHub and the newer publishing workflows, see [My blogging setup in 2026: reducing friction]({{< relref "2026-10-21-my-blogging-setup-in-2026" >}}).
+{{< /note >}}
+
+My blogging has seen [multiple iterations](/about/#my-online-past) over the years, and with it, the tools I use have changed. At the moment I use a set of tools and workflows which make it very easy to keep my blog updated, and I will describe them in this post. In short, they are:
 
 -   **Writing:** Emacs, org-mode
 -   **Exporting:** ox-hugo

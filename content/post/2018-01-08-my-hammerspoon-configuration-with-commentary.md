@@ -11,6 +11,10 @@ series = ["Literate Config Files"]
 series_order = 3
 +++
 
+{{< note title="Compatibility" >}}
+This configuration is for the original Lua-based Hammerspoon (v1). It cannot be loaded directly into Hammerspoon 2, which uses JavaScript. See the [Hammerspoon 2 migration guide](https://www.hammerspoon.org/2/latest/js/migration-guide.html).
+{{< /note >}}
+
 {{< leanpubbook book="lit-config" style="float:right" >}}
 
 {{< leanpubbook book="learning-hammerspoon" style="float:right" >}}

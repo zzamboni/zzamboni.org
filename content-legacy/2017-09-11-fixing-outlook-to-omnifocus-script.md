@@ -17,6 +17,10 @@ with my SendToOmniFocus spoon.
 
 <!--more-->
 
+{{< note title="Compatibility" >}}
+This fix concerns Outlook 15.39 and a Spoon for the original Lua-based Hammerspoon (v1), in 2017. Hammerspoon 2 uses JavaScript and a different Spoon format. See the [Hammerspoon 2 migration guide](https://www.hammerspoon.org/2/latest/js/migration-guide.html) if you're using that version.
+{{< /note >}}
+
 One of the recent updates to Microsoft Outlook broke the
 Outlook-to-OmniFocus AppleScript (courtesy of
 [Veritrope](http://veritrope.com/code/outlook-2011-to-evernote/))

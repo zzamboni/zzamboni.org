@@ -13,6 +13,10 @@ series_order = 2
 
 In this second article about Hammerspoon, we look into _Spoons_, modules written in Lua which can be easily installed and loaded into Hammerspoon to provide ready-to-use functionality. Spoons provide a predefined API to configure and use them. They are also a good way to share your own work with other users.
 
+{{< note title="Compatibility" >}}
+This tutorial describes Spoons in the original Lua-based Hammerspoon (v1). Hammerspoon 2 uses JavaScript and a different Spoon format and API. See the [Hammerspoon 2 migration guide](https://www.hammerspoon.org/2/latest/js/migration-guide.html).
+{{< /note >}}
+
 See also the previous article [Getting Started With Hammerspoon]({{< relref "2017-08-21-getting-started-with-hammerspoon" >}}).
 
 

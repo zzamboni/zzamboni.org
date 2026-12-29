@@ -11,6 +11,10 @@ featureimage = "img/elvish-logo.svg"
 
 Like other Unix shells, [Elvish](https://elvish.io/) has advanced command-argument completion capabilities. In this article I will explore the existing completions, and show you how you can create your own (and contribute them back to the community).
 
+{{< note title="Version note" >}}
+This article uses Elvish's 2018 syntax, including assignments without `set` and lambdas such as `[@args]{ ... }`. The completion concepts still apply, but the examples need updating for more recent Elvish versions. See the [current completion API documentation](https://elv.sh/ref/edit.html#completion-api) for examples.
+{{< /note >}}
+
 
 ## Using existing completions {#using-existing-completions}
 

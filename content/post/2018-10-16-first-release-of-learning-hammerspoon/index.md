@@ -15,6 +15,10 @@ featureimage = "img/hammerspoon.jpg"
 
 I am happy to announce the first release of my new book "Learning Hammerspoon", a book devoted to using [Hammerspoon](http://www.hammerspoon.org/) to make using your Mac easier, faster and more fun.
 
+{{< note title="Compatibility" >}}
+This book release covered the original Lua-based Hammerspoon (v1), not Hammerspoon 2. See the [Hammerspoon 2 migration guide](https://www.hammerspoon.org/2/latest/js/migration-guide.html).
+{{< /note >}}
+
 You can find more information, read a free sample, and purchase it at [LeanPub](https://leanpub.com/learning-hammerspoon/).
 
 {{< leanpubbook book="learning-hammerspoon"  >}}

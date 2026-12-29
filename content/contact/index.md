@@ -15,6 +15,10 @@ showPagination = false
 showZenMode = false
 +++
 
-I have decided to close the comments form that used to be here, because the only messages I ever got through it were spam.
+I'd be happy to hear from you! You can find me in a few places:
 
-If you want to reach me, please use your imagination (I'm not hard to find) or follow some of the social media icons above.
+-   [LinkedIn](https://linkedin.com/in/zzamboni) — for professional inquiries and direct messages.
+-   [Bluesky](https://bsky.app/profile/zzamboni.org) — to say hello or discuss something I've written.
+-   [GitHub](https://github.com/zzamboni) — for questions, issues and contributions related to my code.
+
+I removed the contact form because the only messages I got through it were spam.

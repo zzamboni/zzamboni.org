@@ -129,13 +129,13 @@ I'm a cybersecurity professional, [[#books][author]] and incurable tinkerer. I w
 
 **** About me
 
-- *Who:* :: My name is Diego Zamboni. I am an IT architect, computer scientist, security expert, consultant, project and team leader, programmer, sysadmin, author and overall geek. I am from Mexico but live in Switzerland with my beautiful wife and our two awesome kids.
+- *Who:* :: I'm Diego Zamboni, a computer scientist, cybersecurity professional, author and incurable tinkerer. I'm from Mexico and live in Switzerland with my wife and our two children.
 
-- *What:* :: I currently am the /Governance CISO/ at [[https://avaloq.com/][Avaloq]]. Previously I worked as /Global Security Architect/ at [[https://aws.amazon.com/][AWS]]. I am also the author of [[http://cf-learn.info]["Learning CFEngine"]], [[https://leanpub.com/learning-hammerspoon]["Learning Hammerspoon"]] and a few [[https://leanpub.com/u/zzamboni][other books]].
+- *What:* :: I lead CISO Governance at [[https://avaloq.com/][Avaloq]]. Previously I worked as a Global Security Architect at [[https://aws.amazon.com/][AWS]]. I am also the author of [[http://cf-learn.info]["Learning CFEngine"]], [[https://leanpub.com/learning-hammerspoon]["Learning Hammerspoon"]] and a few [[https://leanpub.com/u/zzamboni][other books]].
 
-- *Where:* :: I was born in Argentina, but have moved around all my life.  When I was very young I moved to Mexico, where I grew up. I studied Computer Engineering at [[https://www.unam.mx/][UNAM]] before moving to the U.S. to pursue my Ph.D. at [[http://www.cerias.purdue.edu/][Purdue University]] under the direction of [[http://spaf.cerias.purdue.edu/][Gene Spafford]]. Upon finishing my studies, my wife and I decided to go to Switzerland, where I worked at the [[http://www.zurich.ibm.com/][IBM Zurich Research Lab]]. Eight years and two kids later, we [[/brt/2009/09/08/going-home/index.html][moved to Mexico]] in late 2009. In 2015, we moved back to Switzerland.
+- *Where:* :: I was born in Argentina, but have moved around all my life.  When I was very young I moved to Mexico, where I grew up. I studied Computer Engineering at [[https://www.unam.mx/][UNAM]] before moving to the U.S. to pursue my Ph.D. at [[http://www.cerias.purdue.edu/][Purdue University]] under the direction of [[http://spaf.cerias.purdue.edu/][Gene Spafford]]. Upon finishing my studies, my wife and I decided to go to Switzerland, where I worked at the [[http://www.zurich.ibm.com/][IBM Zurich Research Lab]]. Eight years later, we [[/brt/2009/09/08/going-home/index.html][moved to Mexico]] in late 2009. In 2015, we moved back to Switzerland.
 
-- *Long version:* :: If you are interested, here's my [[#curriculum-vitae][Curriculum Vitae]]. For other useless trivia about me, see [[/brt/2007/03/07/blog-tagged/index.html][here]].
+- *Long version:* :: If you are interested, here's my [[#curriculum-vitae][Curriculum Vitae]]. For some less useful trivia about me, see [[/brt/2007/03/07/blog-tagged/index.html][this post from 2007]].
 
 **** Full CV
 
@@ -146,27 +146,27 @@ You can find my full [[#curriculum-vitae][Curriculum Vitae]], also in [[/vita/za
 :CUSTOM_ID: my-online-past
 :END:
 
-- 2008-2024 (Twitter): :: I was on Twitter fairly early (created my account in 2007, though my first tweet is from January 2008), and although I was never a super prolific user, I used it regularly for about 15 years, until its decline after its acquisition and conversion to X. My account is still there so that my username cannot be reused, but my posts are protected. You can find an archive of my tweets in this site: https://zzamboni.org/twitter/ courtesy of [[https://github.com/tweetback/tweetback][Tweetback]]. I'm on Bluesky these days, though I don't post too much.
-- 2009-2016: :: During this time my blog went through several iterations, hosted/powered by [[https://en.wikipedia.org/wiki/Posterous][Posterous]], [[https://jekyllrb.com/][Jekyll]], [[http://octopress.org/][Octopress]], [[https://postach.io/site][Postach.io]] and [[https://github.com/zzamboni/enwrite][Enwrite]]. Most blog entries from this period have been merged into [[/][my current blog]];
-- 2005-2009: :: My blog titled [[/brt][BrT]] was powered mainly by a self-hosted Wordpress installation, with some intermixed use of Posterous. What you find at the link is a static archive copy;
+- 2008-2024 (Twitter): :: I was on Twitter fairly early (created my account in 2007, though my first tweet is from January 2008), and although I was never a super prolific user, I used it regularly for about 15 years, until its decline after its acquisition and conversion to X. My account is still there so that my username cannot be reused, but my posts are protected. You can find [[/twitter/][an archive of my tweets]] here, courtesy of [[https://github.com/tweetback/tweetback][Tweetback]]. I'm on [[https://bsky.app/profile/zzamboni.org][Bluesky]] these days, though I don't post too much.
+- 2009-2016: :: During this time my blog went through several iterations, hosted/powered by [[https://en.wikipedia.org/wiki/Posterous][Posterous]], [[https://jekyllrb.com/][Jekyll]], [[http://octopress.org/][Octopress]], [[https://postach.io/site][Postach.io]] and [[https://github.com/zzamboni/enwrite][Enwrite]]. Most blog entries from this period have been merged into [[/post/][my current blog]].
+- 2005-2009: :: My blog titled [[/brt][BrT]] was powered mainly by a self-hosted WordPress installation, with some intermixed use of Posterous. What you find at the link is a static archive copy.
 - 1997-2001: :: My hand-maintained [[http://homes.cerias.purdue.edu/~zamboni/][web page at Purdue University]] ([[/cerias/zamboni/][here's a mirror]] in case it disappears).
 
 
 **** Colophon
 
-This entire site is generated by [[http://gohugo.io][Hugo]] and served by [[https://www.netlify.com/][Netlify]].
+This site is built with [[https://gohugo.io/][Hugo]] and the [[https://blowfish.page/][Blowfish]] theme, and hosted on [[https://www.netlify.com/][Netlify]].
 
 #+hugo: {{< site-build-time >}}
 
-The sources are stored in my [[https://github.com/zzamboni/zzamboni.org][zzamboni/zzamboni.org]] GitHub repository.  The main pages and articles are stored in [[https://github.com/zzamboni/zzamboni.org/blob/master/content-org/zzamboni.org][a single source file]] in [[https://orgmode.org/][org-mode]] format, exported by [[https://ox-hugo.scripter.co/][ox-hugo]]. Other sources (e.g. older articles, photos and short posts) are kept in separate directories in the repository. You can read more about my current setup in [[#my-blogging-setup-in-2026][My blogging setup in 2026: reducing friction]].
+The sources are stored in my [[https://github.com/zzamboni/zzamboni.org][zzamboni/zzamboni.org]] GitHub repository.  The main pages and articles are stored in [[https://github.com/zzamboni/zzamboni.org/blob/main/content-org/zzamboni.org][a single source file]] in [[https://orgmode.org/][org-mode]] format, exported by [[https://ox-hugo.scripter.co/][ox-hugo]]. Other sources (e.g. older articles, photos and short posts) are kept in separate directories in the repository. You can read more about my current setup in [[#my-blogging-setup-in-2026][My blogging setup in 2026: reducing friction]].
 
-I think it's incredible that all of this infrastructure is so easy to use and available for free!
+I think it's incredible how much of this is possible with open-source tools and free services!
 
 ***** Image attributions
 
 - /C128 Code/ ([[#code][Code]] header background) is generated from the source code listing from my Commodore 128 program [[/brt/2008/01/24/supercataloger-128][Supercataloguer 128]].
 - /[[https://www.pexels.com/photo/alphabet-board-game-bundle-close-up-278888/][Pile of Scrabble Letter Pieces]]/ by Pixabay ([[#blog][Blog]] background) and /[[https://www.pexels.com/photo/brown-paper-tag-lot-1111315/][Brown Paper Tag Lot]]/ by Miguel Á. Padriñán ([[#tags][Tags]] background) are from [[https://www.pexels.com/][Pexels]], used under the [[https://www.pexels.com/photo-license/][Pexel License]]. 
-- Many of the header/background images in recent posts are generated by [[https://developers.openai.com/api/docs/guides/image-generation][OpenAI image models]] using automatically-generated prompts based on the content of the articles (more to come in a future blog post).
+- Many of the header/background images in recent posts are generated by [[https://developers.openai.com/api/docs/guides/image-generation][OpenAI image models]] using automatically-generated prompts based on the content of the articles.
 - Any other header and background photos were taken either by my wife or me.
 
 If you have any concerns or questions about the images used in this site, please [[#contact][let me know]].
@@ -202,9 +202,13 @@ If you have any concerns or questions about the images used in this site, please
 :CUSTOM_ID: contact
 :END:
 
-I have decided to close the comments form that used to be here, because the only messages I ever got through it were spam.
+I'd be happy to hear from you! You can find me in a few places:
 
-If you want to reach me, please use your imagination (I'm not hard to find) or follow some of the social media icons above.
+- [[https://linkedin.com/in/zzamboni][LinkedIn]] — for professional inquiries and direct messages.
+- [[https://bsky.app/profile/zzamboni.org][Bluesky]] — to say hello or discuss something I've written.
+- [[https://github.com/zzamboni][GitHub]] — for questions, issues and contributions related to my code.
+
+I removed the contact form because the only messages I got through it were spam.
 
 *** Blog
 :PROPERTIES:
@@ -319,6 +323,11 @@ How I build and maintain this site with Org mode, Hugo, Netlify and more.
 
 Learn incrementally why and how to use Hammerspoon, a powerful automation utility for macOS.
 
+#+attr_shortcode: :title Compatibility (December 2026)
+#+begin_note
+This series covers the [[https://github.com/Hammerspoon/hammerspoon][original, Lua-based Hammerspoon]] (v1), which is no longer maintained. Hammerspoon 2 uses JavaScript instead and cannot load Lua configurations. If you're using Hammerspoon 2, see its [[https://www.hammerspoon.org/2/latest/js/getting-started.html][getting started guide]] and [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][migration guide]].
+#+end_note
+
 *** Books section
 :PROPERTIES:
 :export_date: [2018-03-25 Sun 20:11]
@@ -377,9 +386,13 @@ You can buy the book at https://leanpub.com/learning-cfengine or by clicking the
 
 {{{leanpubbook(learning-hammerspoon,style="float:right")}}}
 
+*For the original Lua-based Hammerspoon (v1), not Hammerspoon 2.*
+
 *Automate all the things!* From window manipulation to automated system settings depending on your current location, [[http://www.hammerspoon.org/][Hammerspoon]] makes it possible. 
 
 #+hugo: more
+
+If you are using Hammerspoon 2, see the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][official migration guide]].
 
 In this book you will learn how to get started with Hammerspoon, how to use pre-made modules, and how to write your own, to achieve an unprecedented level of control over your Mac.
 
@@ -624,6 +637,11 @@ CLOSED: [2018-01-08 Mon 13:31]
 #+begin_description
 In my ongoing series of literate config files, I present to you my Hammerspoon configuration file.
 #+end_description
+
+#+attr_shortcode: :title Compatibility
+#+begin_note
+This configuration is for the original Lua-based Hammerspoon (v1). It cannot be loaded directly into Hammerspoon 2, which uses JavaScript. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]].
+#+end_note
 
 {{{leanpubbook(lit-config,style="float:right")}}}
 {{{leanpubbook(learning-hammerspoon,style="float:right")}}}
@@ -1253,6 +1271,11 @@ This is the first installment of a series of posts about Hammerspoon, a staggeri
 
 This is the first installment of a series of posts about Hammerspoon, a staggeringly powerful automation utility which gives you an amazing degree of control over your Mac, allowing you to automate and control almost anything. In the word of Hammerspoon's motto: /Making the runtime, funtime/.
 
+#+attr_shortcode: :title Compatibility
+#+begin_note
+This tutorial covers the original Lua-based Hammerspoon (v1). Hammerspoon 2 uses JavaScript, so the Lua examples below won't run as written. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]].
+#+end_note
+
 **** Why Hammerspoon?
 
 [[http://www.hammerspoon.org/][Hammerspoon]] is a Mac application that allows you to achieve an unprecedented level of control over your Mac.  Hammerspoon enables interaction with the system at multiple layers--from low-level file system or network access, mouse or keyboard event capture and generation, all the way to manipulating applications or windows, processing URLs and drawing on the screen. It also allows interfacing with [[https://www.macosxautomation.com/applescript/][AppleScript]], Unix commands and scripts, and other applications. Hammerspoon configuration is written in [[https://www.lua.org/about.html][Lua]], a popular embedded programming language.
@@ -1362,6 +1385,11 @@ In this second article about Hammerspoon, we look into /Spoons/, modules written
 #+end_description
 
 In this second article about Hammerspoon, we look into /Spoons/, modules written in Lua which can be easily installed and loaded into Hammerspoon to provide ready-to-use functionality. Spoons provide a predefined API to configure and use them. They are also a good way to share your own work with other users.
+
+#+attr_shortcode: :title Compatibility
+#+begin_note
+This tutorial describes Spoons in the original Lua-based Hammerspoon (v1). Hammerspoon 2 uses JavaScript and a different Spoon format and API. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]].
+#+end_note
 
 See also the previous article [[#getting-started-with-hammerspoon][Getting Started With Hammerspoon]].
 
@@ -1626,6 +1654,11 @@ Hammerspoon's configuration files are written in Lua, so a basic knowledge of th
 
 Hammerspoon's configuration files are written in Lua, so a basic knowledge of the language is very useful to be an effective user of Hammerspoon. In this 2-part article I will show you the basics of Lua so you can read and write Hammerspoon configuration. Along the way you will discover that Lua is a surprisingly powerful language.
 
+#+attr_shortcode: :title Compatibility
+#+begin_note
+This tutorial was written for the original Lua-based Hammerspoon (v1). The Lua examples are still useful for learning Lua, but Hammerspoon 2 uses JavaScript for its configuration. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]].
+#+end_note
+
 Lua is a scripting language created in 1993, and focused from the beginning in being an embedded language for extending other applications. It is easy to learn and use while having pretty powerful features, and is frequently used in games, but also in [[https://en.wikipedia.org/wiki/List_of_applications_using_Lua][many other applications]] including, of course, Hammerspoon.
 
 The purpose of this section is to give you a quick overview of the Lua features and peculiarities you may find most useful for developing Hammerspoon policies. I assume you are a programmer who knows some other C-like language--if you already know C, Java, Ruby, Python, Perl, Javascript or some similar language, picking up Lua should be pretty easy. Instead of detailing every structure, I will focus on the aspects that are most different or that are most likely to trip you up as you learn it.
@@ -1794,6 +1827,11 @@ In this second article of the "Just Enough Lua" series, we dive into Lua's types
 #+end_description
 
 In this second article of the "Just Enough Lua" series, we dive into Lua's types and data structures.
+
+#+attr_shortcode: :title Compatibility
+#+begin_note
+This tutorial was written for the original Lua-based Hammerspoon (v1). The Lua examples are still useful for learning Lua, but Hammerspoon 2 uses JavaScript for its configuration. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]].
+#+end_note
 
 #+begin_tip
 If you haven't already, be sure to read [[#just-enough-lua-to-be-productive-in-hammerspoon--part-1][the first installment of this series]] to learn about the basic Lua concepts.
@@ -2285,6 +2323,11 @@ Like other Unix shells, Elvish has advanced command-argument completion capabili
 #+end_description
 
 Like other Unix shells, [[https://elvish.io/][Elvish]] has advanced command-argument completion capabilities. In this article I will explore the existing completions, and show you how you can create your own (and contribute them back to the community).
+
+#+attr_shortcode: :title Version note
+#+begin_note
+This article uses Elvish's 2018 syntax, including assignments without =set= and lambdas such as =[@args]{ ... }=. The completion concepts still apply, but the examples need updating for more recent Elvish versions. See the [[https://elv.sh/ref/edit.html#completion-api][current completion API documentation]] for examples.
+#+end_note
 
 **** Using existing completions
 
@@ -4186,7 +4229,12 @@ CLOSED: [2020-12-11 Fri 00:27]
 My blogging has seen multiple iterations over the years, and with it, the tools I use have changed. At the moment I use a set of free tools and workflows which make it very easy to keep my blog updated. This post gives a brief overview of my setup.
 #+end_description
 
-My blogging has seen [[#my-online-past][multiple iterations]] over the years, and with it, the tools I use have changed. At the moment I use a set of tools and workflows which make it very easy to keep my blog updated, and I will describe them in this post. In short, they are:
+#+attr_shortcode: :title Update (December 2026)
+#+begin_note
+This article describes my blogging workflow as it stood in 2020. For my current setup, including the move to GitHub and the newer publishing workflows, see [[#my-blogging-setup-in-2026][My blogging setup in 2026: reducing friction]].
+#+end_note
+
+My blogging has seen [[/about/#my-online-past][multiple iterations]] over the years, and with it, the tools I use have changed. At the moment I use a set of tools and workflows which make it very easy to keep my blog updated, and I will describe them in this post. In short, they are:
 
 - *Writing:* Emacs, org-mode
 - *Exporting:* ox-hugo
@@ -4290,6 +4338,11 @@ When I was planning the reboot of my website, I seriously considered using Ghost
 #+end_description
 
 When I was planning the reboot of my website, I seriously considered using Ghost. It has a very nice UI, beautiful and usable theme out of the box, and a very active community. Eventually I decided to use Hugo, but in the process discovered that it is possible to host a statically-generated Ghost website using GitHub Pages.
+
+#+attr_shortcode: :title Version note
+#+begin_note
+This article documents a setup I tested in 2017 with Ghost 1.7.1. For installation on a current version of Ghost, follow the [[https://docs.ghost.org/install/local][official local installation guide]]. The static-export instructions below are a historical example, not a current setup guide.
+#+end_note
 
 ***** Overview
 :PROPERTIES:
@@ -4635,6 +4688,11 @@ CLOSED: [2020-08-10 Mon 09:35]
 I am happy to announce a new release of my new book "Learning Hammerspoon", including a brand new chapter /Hammerspoon Cookbook, Tips and Tricks/ and many other improvements.
 #+end_description
 
+#+attr_shortcode: :title Compatibility
+#+begin_note
+This book release covered the original Lua-based Hammerspoon (v1), not Hammerspoon 2. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]].
+#+end_note
+
 {{{leanpubbook(learning-hammerspoon,style="float:right")}}}
 
 I am happy to announce a new release of my book /[[https://leanpub.com/learning-hammerspoon][Learning Hammerspoon]]/!
@@ -4719,6 +4777,11 @@ CLOSED: [2019-04-16 Tue 11:25]
 :END:
 
 I am the author of two books: [[https://cf-learn.info/][/Learning CFEngine/]] and [[https://leanpub.com/learning-hammerspoon][/Learning Hammerspoon/]], both self-published using [[https://leanpub.com/][Leanpub]]. The source of my books is kept in GitHub repositories. In this post I will show you how I use the [[https://leanpub.com/help/api][Leanpub API]] together with [[https://www.hammerspoon.org/][Hammerspoon]]  and [[https://circleci.com][CircleCI]] as part  of my workflow, to automate and monitor the building, previewing and publishing of my books.
+
+#+attr_shortcode: :title Compatibility
+#+begin_note
+This article documents my 2019 workflow. The Hammerspoon examples use the original Lua-based Hammerspoon (v1), not Hammerspoon 2, which uses JavaScript. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]]; check the current Leanpub and CircleCI documentation before adapting the workflow.
+#+end_note
 
 file:images/hammerspoon-github-circleci-leanpub-transp.jpg
 
@@ -4936,6 +4999,11 @@ CLOSED: [2019-04-08 Mon 09:51]
 I am happy to announce a new release of my new book "Learning Hammerspoon", including a brand new chapter and many other improvements.
 #+end_description
 
+#+attr_shortcode: :title Compatibility
+#+begin_note
+This book release covered the original Lua-based Hammerspoon (v1), not Hammerspoon 2. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]].
+#+end_note
+
 {{{leanpubbook(learning-hammerspoon,style="float:right")}}}
 
 I am happy to announce the third release of my book /[[https://leanpub.com/learning-hammerspoon][Learning Hammerspoon]]/, which includes the following changes:
@@ -4958,6 +5026,11 @@ I am happy to announce the first release of my new book "Learning Hammerspoon", 
 #+end_description
 
 I am happy to announce the first release of my new book "Learning Hammerspoon", a book devoted to using [[http://www.hammerspoon.org/][Hammerspoon]] to make using your Mac easier, faster and more fun.
+
+#+attr_shortcode: :title Compatibility
+#+begin_note
+This book release covered the original Lua-based Hammerspoon (v1), not Hammerspoon 2. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]].
+#+end_note
 
 You can find more information, read a free sample, and purchase it at [[https://leanpub.com/learning-hammerspoon/][LeanPub]].
 

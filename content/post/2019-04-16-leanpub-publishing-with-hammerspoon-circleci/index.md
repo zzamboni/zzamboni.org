@@ -10,6 +10,10 @@ featureimage = "img/hammerspoon-github-circleci-leanpub.001.jpg"
 
 I am the author of two books: [_Learning CFEngine_](https://cf-learn.info/) and [_Learning Hammerspoon_](https://leanpub.com/learning-hammerspoon), both self-published using [Leanpub](https://leanpub.com/). The source of my books is kept in GitHub repositories. In this post I will show you how I use the [Leanpub API](https://leanpub.com/help/api) together with [Hammerspoon](https://www.hammerspoon.org/)  and [CircleCI](https://circleci.com) as part  of my workflow, to automate and monitor the building, previewing and publishing of my books.
 
+{{< note title="Compatibility" >}}
+This article documents my 2019 workflow. The Hammerspoon examples use the original Lua-based Hammerspoon (v1), not Hammerspoon 2, which uses JavaScript. See the [Hammerspoon 2 migration guide](https://www.hammerspoon.org/2/latest/js/migration-guide.html); check the current Leanpub and CircleCI documentation before adapting the workflow.
+{{< /note >}}
+
 {{< figure src="images/hammerspoon-github-circleci-leanpub-transp.jpg" >}}
 
 {{< tip >}}

@@ -13,6 +13,10 @@ series_order = 1
 
 This is the first installment of a series of posts about Hammerspoon, a staggeringly powerful automation utility which gives you an amazing degree of control over your Mac, allowing you to automate and control almost anything. In the word of Hammerspoon's motto: _Making the runtime, funtime_.
 
+{{< note title="Compatibility" >}}
+This tutorial covers the original Lua-based Hammerspoon (v1). Hammerspoon 2 uses JavaScript, so the Lua examples below won't run as written. See the [Hammerspoon 2 migration guide](https://www.hammerspoon.org/2/latest/js/migration-guide.html).
+{{< /note >}}
+
 
 ## Why Hammerspoon? {#why-hammerspoon}
 

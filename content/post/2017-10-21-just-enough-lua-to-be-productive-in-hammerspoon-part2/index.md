@@ -15,6 +15,10 @@ series_order = 4
 
 In this second article of the "Just Enough Lua" series, we dive into Lua's types and data structures.
 
+{{< note title="Compatibility" >}}
+This tutorial was written for the original Lua-based Hammerspoon (v1). The Lua examples are still useful for learning Lua, but Hammerspoon 2 uses JavaScript for its configuration. See the [Hammerspoon 2 migration guide](https://www.hammerspoon.org/2/latest/js/migration-guide.html).
+{{< /note >}}
+
 {{< tip >}}
 If you haven't already, be sure to read [the first installment of this series]({{< relref "2017-10-21-just-enough-lua-to-be-productive-in-hammerspoon-part1" >}}) to learn about the basic Lua concepts.
 {{< /tip >}}

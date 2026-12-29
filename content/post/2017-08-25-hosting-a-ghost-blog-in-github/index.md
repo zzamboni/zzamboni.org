@@ -12,6 +12,10 @@ featureimage = "img/ghost-plus-github2.png"
 
 When I was planning the reboot of my website, I seriously considered using Ghost. It has a very nice UI, beautiful and usable theme out of the box, and a very active community. Eventually I decided to use Hugo, but in the process discovered that it is possible to host a statically-generated Ghost website using GitHub Pages.
 
+{{< note title="Version note" >}}
+This article documents a setup I tested in 2017 with Ghost 1.7.1. For installation on a current version of Ghost, follow the [official local installation guide](https://docs.ghost.org/install/local). The static-export instructions below are a historical example, not a current setup guide.
+{{< /note >}}
+
 
 ## Overview {#overview}
 
