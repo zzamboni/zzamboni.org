@@ -83,9 +83,11 @@ After a while using these scripts, I thought I would put some work on improving 
 
 The first step is to get rid of the need to run those "watch" scripts, which produce raw JSON output from the Leanpub API, and use nice macOS notifications to track the activity, like these:
 
-![Leanpub preview notification at step 11 of 30, parsing Markdown.](build-step11.png)
-![Leanpub preview notification at step 15 of 30, generating the PDF.](build-step15.png)
-![Leanpub preview notification at step 30 of 30, book generation complete.](build-step30.png)
+{{< figure src="build-step11.png" alt="Leanpub preview notification at step 11 of 30, parsing Markdown." >}}
+
+{{< figure src="build-step15.png" alt="Leanpub preview notification at step 15 of 30, generating the PDF." >}}
+
+{{< figure src="build-step30.png" alt="Leanpub preview notification at step 30 of 30, book generation complete." >}}
 
 These are produced by a [Spoon](/post/using-spoons-in-hammerspoon/) I wrote called [Leanpub](https://www.hammerspoon.org/Spoons/Leanpub.html). You can install, load and configure it using the [SpoonInstall](/post/using-spoons-in-hammerspoon/#automated-spoon-installation-and-configuration) spoon.
 
@@ -218,11 +220,14 @@ Once you have committed this file, you can enable CircleCI on it as follows:
 -   Login at <https://circleci.com/> using your GitHub account.
 -   In the "Add projects" screen, choose your repository and click  "Set Up Project".  Since you have  already added the `config.yml` file,  you can skip  that part and click on "Start building".
 -   The first build will fail because you have not provided your Leanpub API key yet:
-    ![CircleCI workflow showing a failed first build and its error output.](circleci-first-job-fail.png)
+
+    {{< figure src="circleci-first-job-fail.png" alt="CircleCI workflow showing a failed first build and its error output." >}}
 -   To fix this, you need to define an environment variable called `LEANPUB_API_KEY` within your CircleCI project. Click on the project name, and then on the settings button at the top-left of the screen. Once there, select the "Environment Variables" section and enter the environment variable:
-    ![CircleCI dialog for adding the LEANPUB_API_KEY environment variable.](circleci-add-leanpub-api-key.png)
+
+    {{< figure src="circleci-add-leanpub-api-key.png" alt="CircleCI dialog for adding the LEANPUB_API_KEY environment variable." >}}
 -   Now you can go to the "Workflows" screen and click on "Rerun" for your book's workflow (alternatively, make a new commit on your git repository). Assuming you have the Leanpub Spoon installed as described before, you should see the notifications for your book's build within a few seconds.
-    ![CircleCI workflow with a successful build and a Leanpub preview notification.](circleci-successful-job.png)
+
+    {{< figure src="circleci-successful-job.png" alt="CircleCI workflow with a successful build and a Leanpub preview notification." >}}
 
 
 ## Conclusion {#conclusion}

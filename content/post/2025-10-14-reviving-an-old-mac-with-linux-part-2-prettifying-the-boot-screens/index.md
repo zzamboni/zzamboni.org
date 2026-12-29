@@ -42,7 +42,8 @@ First, we can configure the OpenCore theme. You can find links to many nice them
                    <string>Blackosx\BsxDarkFenceLight1</string>
     ```
 5.  Reboot! You should now see the new theme in action, but still with the extra icons, and with the default Penguin icon for Linux:
-    ![OpenCore picker after changing the theme, still showing extra disk icons and the Linux penguin.](20251013-232121_09205826.png)
+
+    {{< figure src="20251013-232121_09205826.png" alt="OpenCore picker after changing the theme, still showing extra disk icons and the Linux penguin." >}}
 
 Removing and customizing those extra icons took a bit of experimentation. The key is in using `.contentVisibility` files to hide the undesired icons, and `.contentFlavour` files to define the icon to use (these files are described in the full OpenCore Configuration guide mentioned above):
 
@@ -57,7 +58,8 @@ Removing and customizing those extra icons took a bit of experimentation. The ke
       echo ElementaryOS | sudo tee /boot/.contentFlavour
     ```
 -   Reboot and enjoy your new clean boot screen!
-    ![Customized OpenCore boot picker with only macOS and elementary OS icons.](20251001-230259_OC-dual-boot-screen.png)
+
+    {{< figure src="20251001-230259_OC-dual-boot-screen.png" alt="Customized OpenCore boot picker with only macOS and elementary OS icons." >}}
 -   Bonus tip: to configure the default boot entry, just select it and press `Ctrl-Enter` - the choice will be remembers in future boots.
 
 

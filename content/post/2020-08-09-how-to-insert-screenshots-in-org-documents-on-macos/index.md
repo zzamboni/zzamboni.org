@@ -13,7 +13,7 @@ showComments = true
 As I'm taking notes or writing in Org-mode, I often want to insert screenshots inline with the text. While Org supports [inserting and displaying inline images](https://orgmode.org/manual/Images.html), the assumption is that the image is already somewhere in the file system and we just want to link to it.
 
 {{< note title="Update (December 2026)" >}}
-I now use native Org image attachments instead of `org-download`. For my current workflow, see [Goodbye org-download: native image attachments in Org mode](/post/goodbye-org-download-native-image-attachments-in-org-mode/). The instructions below describe my earlier macOS setup.
+I now use native Org image attachments instead of `org-download`. For my current workflow, see [Goodbye org-download: native image attachments in Org mode]({{< relref "2026-10-31-native-image-attachments-in-org-mode" >}}). The instructions below describe my earlier macOS setup.
 {{< /note >}}
 
 The [org-download](https://github.com/abo-abo/org-download) package eases the task of downloading or copying images and attaching them to a document, and it even has an `org-download-screenshot` command, but this assumes you want to initiate the screenshot from within Emacs, whereas the workflow I prefer is like this:
