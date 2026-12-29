@@ -21,6 +21,10 @@ from PIL import Image
 import tinycss2
 
 ICON_DIR = Path("assets/img/linkblog-favicons")
+CONTENT_ROOTS = tuple(Path(name) for name in (
+    "content", "content-pagescms", "content-legacy", "content-photos",
+))
+CONTENT_SUFFIXES = {".md", ".markdown", ".html"}
 MAX_BYTES = 2_000_000
 Image.MAX_IMAGE_PIXELS = 4_000_000
 
@@ -140,14 +144,37 @@ def discover_icon(url):
     return None
 
 
+def is_content_path(path):
+    return path.suffix.lower() in CONTENT_SUFFIXES and any(
+        path.resolve().is_relative_to(root.resolve()) for root in CONTENT_ROOTS
+    )
+
+
 def post_url(path):
-    text = path.read_text()
-    if not text.startswith("+++\n"):
+    lines = path.read_text(encoding="utf-8-sig").splitlines()
+    if not lines or lines[0] not in ("+++", "---"):
         return None
-    end = text.find("\n+++", 4)
-    if end == -1:
-        raise ValueError("Unclosed TOML frontmatter")
-    return tomllib.loads(text[4:end]).get("externalUrl")
+    delimiter = lines[0]
+    try:
+        end = lines.index(delimiter, 1)
+    except ValueError:
+        raise ValueError(f"Unclosed frontmatter: {path}") from None
+    frontmatter = "\n".join(lines[1:end])
+    if delimiter == "+++":
+        metadata = tomllib.loads(frontmatter)
+    else:
+        # Only legacy YAML pages need this optional dependency; Pages CMS
+        # and Org exports continue to require only the standard TOML parser.
+        try:
+            import yaml
+        except ImportError:
+            raise RuntimeError("Install PyYAML to read YAML frontmatter") from None
+        metadata = yaml.safe_load(frontmatter)
+    if not isinstance(metadata, dict):
+        return None
+    # Hugo parameter names are case-insensitive (e.g. externalURL in Org exports).
+    return next((value for key, value in metadata.items()
+                 if isinstance(key, str) and key.lower() == "externalurl"), None)
 
 
 def changed_posts():
@@ -166,7 +193,7 @@ def changed_posts():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("posts", nargs="*", help="Pages CMS Markdown paths; default: changed/all posts")
+    parser.add_argument("posts", nargs="*", help="Hugo content paths (Markdown or HTML); default: changed/all Pages CMS posts")
     parser.add_argument("--refresh", action="store_true", help="Refetch already cached icons")
     args = parser.parse_args()
     paths, tooling_changed = changed_posts()
@@ -176,8 +203,8 @@ def main():
     print(f"Checking {len(paths)} posts")
     seen, updated = set(), []
     for path in paths:
-        if path.parent != Path("content-pagescms") or path.suffix != ".md":
-            raise ValueError(f"Expected a content-pagescms/*.md path: {path}")
+        if not is_content_path(path):
+            raise ValueError(f"Expected a Markdown or HTML path in a site content directory: {path}")
         if not path.exists():
             print(f"Skipping deleted post: {path}")
             continue

@@ -25,12 +25,18 @@ For local use (after installing `pillow`, `cairosvg` and `coloraide`):
 
 ```
 python scripts/fetch-linkblog-favicons.py content-pagescms/my-link.md
+python scripts/fetch-linkblog-favicons.py content/book/lit-config.md
 python scripts/fetch-linkblog-favicons.py --refresh
 ```
 
-Without paths, local runs check all Pages CMS posts. Existing icons are reused
-unless `--refresh` is specified. To backfill a legacy/Org-only host, use a Pages
-CMS link to that host as the discovery source.
+Explicit paths can point to Markdown or HTML pages in any of the site's content
+directories (`content/`, `content-pagescms/`, `content-legacy/`, or
+`content-photos/`), including nested page bundles. Both `externalUrl` and
+`externalURL` work, regardless of case. Install `pyyaml` as well when
+processing legacy pages with YAML frontmatter.
+
+Without paths, local runs continue to check all Pages CMS posts. Existing
+icons are reused unless `--refresh` is specified.
 
 The workflow also supports **Run workflow**: select a branch, optionally supply
 a Pages CMS post path, and optionally enable refresh. GitHub exposes manual
