@@ -47,7 +47,7 @@ jobs:
           python-version: "3.13"
 
       - name: Install summary dependencies
-        run: pip install openai 'trafilatura==2.2.0' pillow cairosvg coloraide
+        run: pip install openai 'trafilatura==2.2.0' pillow cairosvg coloraide pyyaml
 
       - name: Generate missing summaries
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.post != '' || inputs.payload != '' }}

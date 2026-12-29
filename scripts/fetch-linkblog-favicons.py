@@ -163,8 +163,7 @@ def post_url(path):
     if delimiter == "+++":
         metadata = tomllib.loads(frontmatter)
     else:
-        # Only legacy YAML pages need this optional dependency; Pages CMS
-        # and Org exports continue to require only the standard TOML parser.
+        # Legacy pages use YAML frontmatter; Org and Pages CMS use TOML.
         try:
             import yaml
         except ImportError:
@@ -177,23 +176,28 @@ def post_url(path):
                  if isinstance(key, str) and key.lower() == "externalurl"), None)
 
 
+def all_content_posts():
+    return sorted(path for root in CONTENT_ROOTS for path in root.rglob("*")
+                  if path.is_file() and is_content_path(path))
+
+
 def changed_posts():
     before, after = os.getenv("BEFORE"), os.getenv("AFTER")
     if not before or not after or set(before) == {"0"}:
-        return sorted(Path("content-pagescms").glob("*.md")), False
+        return all_content_posts(), False
     changed = subprocess.check_output(
         ["git", "diff", "--name-only", "-z", "--diff-filter=AM", before, after],
     ).decode().split("\0")
     if any(name in ("scripts/fetch-linkblog-favicons.py",
                     ".github/workflows/enrich-pagescms-posts.yml") for name in changed):
-        return sorted(Path("content-pagescms").glob("*.md")), True
+        return all_content_posts(), True
     return ([Path(name) for name in changed
-             if Path(name).parent == Path("content-pagescms") and name.endswith(".md")], False)
+             if name and is_content_path(Path(name))], False)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("posts", nargs="*", help="Hugo content paths (Markdown or HTML); default: changed/all Pages CMS posts")
+    parser.add_argument("posts", nargs="*", help="Hugo content paths (Markdown or HTML); default: changed/all site content")
     parser.add_argument("--refresh", action="store_true", help="Refetch already cached icons")
     args = parser.parse_args()
     paths, tooling_changed = changed_posts()
@@ -210,7 +214,8 @@ def main():
             continue
         url = post_url(path)
         if not url:
-            print(f"Skipping {path}: no externalUrl")
+            if args.posts:
+                print(f"Skipping {path}: no externalUrl")
             continue
         parsed = urlsplit(url)
         if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username:
