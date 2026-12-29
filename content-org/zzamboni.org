@@ -8,7 +8,8 @@
 #+hugo_front_matter_key_replace: description>summary
 #+hugo_paired_shortcodes: tip warning note gallery feature-grid feature column mermaid alert admonition
 
-#+macro: updatetime {{{time(%B %e\, %Y)}}}
+# #+macro: updatetime {{{time(%B %e\, %Y)}}}
+#+macro: updatetime (eval (format-time-string "%B %e, %Y" (file-attribute-modification-time (file-attributes (expand-file-name $1)))))
 #+macro: leanpubbook #+hugo: {{< leanpubbook book="$1" $2 >}}
 #+macro: icon @@hugo:{{< icon $1 >}}@@
 #+macro: feature @@hugo:{{< feature icon="$1" title="$2" url="$3" label="$4" image="$5" />}}@@
@@ -596,7 +597,7 @@ I switched from my hand-crafted Emacs config to Doom Emacs some time ago, and I 
 
 {{{leanpubbook(lit-config,style="float:right")}}}
 
-Last update: *{{{updatetime}}}*
+Last update: *{{{updatetime(~/.doom.d/doom.org)}}}*
 
 In my ongoing series of [[/tags/literateconfig/][literate config files]], I am now posting my [[https://github.com/hlissner/doom-emacs/][Doom Emacs]] config. I switched to Doom from my [[/post/my-emacs-configuration-with-commentary/][hand-crafted Emacs config]] some time ago, and I have been really enjoying it. Hope you find it useful!
 
@@ -620,7 +621,7 @@ I have enjoyed slowly converting my configuration files to literate programming 
 
 {{{leanpubbook(lit-config,style="float:right")}}}
 
-Last update: *{{{updatetime}}}*
+Last update: *{{{updatetime(~/.emacs.d.mine/init.org)}}}*
 
 I have enjoyed slowly converting my configuration files to [[http://www.howardism.org/Technical/Emacs/literate-programming-tutorial.html][literate programming]] style style using org-mode in Emacs. I previously posted my [[#my-elvish-configuration-with-commentary][My Elvish Configuration With Commentary]], and now it's the turn of my Emacs configuration file. The text below is included directly from my [[https://github.com/zzamboni/dot_emacs/blob/master/init.org][init.org]] file. Please note that the text below is a snapshot as the file stands as of the date shown above, but it is always evolving. See the [[https://github.com/zzamboni/dot_emacs/blob/master/init.org][init.org file in GitHub]] for my current, live configuration, and the generated file at [[https://github.com/zzamboni/dot_emacs/blob/master/init.el][init.el]].
 
@@ -648,7 +649,7 @@ This configuration is for the original Lua-based Hammerspoon (v1). It cannot be 
 {{{leanpubbook(lit-config,style="float:right")}}}
 {{{leanpubbook(learning-hammerspoon,style="float:right")}}}
 
-Last update: *{{{updatetime}}}*
+Last update: *{{{updatetime(~/.hammerspoon/init.org)}}}*
 
 In my ongoing series of [[#literate-config-files][Literate Config Files]], I present to you my [[http://www.hammerspoon.org/][Hammerspoon]] configuration file. You can see the generated file at [[https://github.com/zzamboni/dot-hammerspoon/blob/master/init.lua]]. As usual, this is just a snapshot at the time shown above, you can see the current version of my configuration [[https://github.com/zzamboni/dot-hammerspoon/blob/master/init.org][in GitHub]].
 
@@ -670,7 +671,7 @@ In this blog post I will walk you through my current Elvish configuration file, 
 
 {{{leanpubbook(lit-config,style="float:right")}}}
 
-Last update: *{{{updatetime}}}*
+Last update: *{{{updatetime(~/.config/elvish/rc.org)}}}*
 
 In this blog post I will walk you through my current [[http://elvish.io][Elvish]] configuration file, with running commentary about the different sections.
 
