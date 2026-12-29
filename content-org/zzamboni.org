@@ -107,9 +107,9 @@ This section contains all the static pages.
 :export_hugo_aliases: /new
 :END:
 
-I'm a cybersecurity professional, [[https://leanpub.com/u/zzamboni][author]] and incurable tinkerer. I write about [[/tags/automation/][automation]], [[/tags/emacs/][Emacs]], [[/tags/hammerspoon/][Hammerspoon]], and way too much about [[#my-website-setup][this website]].
+I'm a cybersecurity professional, [[#books][author]] and incurable tinkerer. I write about [[/tags/automation/][automation]], [[/tags/emacs/][Emacs]], [[/tags/hammerspoon/][Hammerspoon]], and way too much about [[#my-website-setup][this website]].
 
-[[/about/][About me]] · [[/vita/][CV]] · [[/archive/][Archive by year]]
+[[/about/][About me]] · [[/vita/][CV]] · [[/archive/][Archive by year]] · [[/post/index.xml][Subscribe (RSS)]]
 
 ** Website sections
 :PROPERTIES:
@@ -332,6 +332,7 @@ Learn incrementally why and how to use Hammerspoon, a powerful automation utilit
 :export_file_name: _index
 :export_hugo_custom_front_matter+:  :featureimage img/book-box-thin.jpg :groupByYear false :cardView true :orderByWeight true
 :ID:       10a2de74-6cdc-4368-abc7-5186eb6e52d5
+:CUSTOM_ID: books
 :END:
 
 I have a few self-published books and courses, all of them available at [[https://leanpub.com/u/zzamboni][{{{icon(leanpub)}}} Leanpub]].
