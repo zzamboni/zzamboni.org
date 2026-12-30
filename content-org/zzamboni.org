@@ -371,7 +371,7 @@ You can get each book individually, or get them all as a [[https://leanpub.com/b
 The best book for learning CFEngine!
 #+end_description
 
-{{{leanpubbook(learning-cfengine,style="float:right" height=340)}}}
+{{{leanpubbook(learning-cfengine)}}}
 
 The best book for learning [[http://cfengine.com/][CFEngine]]!
 
@@ -391,7 +391,7 @@ You can buy the book at https://leanpub.com/learning-cfengine or by clicking the
 Automate all the things! From window manipulation to automated system settings depending on your current location, Hammerspoon makes it possible.
 #+end_description
 
-{{{leanpubbook(learning-hammerspoon,style="float:right")}}}
+{{{leanpubbook(learning-hammerspoon)}}}
 
 *Automate all the things!* From window manipulation to automated system settings depending on your current location, [[http://www.hammerspoon.org/][Hammerspoon]] makes it possible. 
 
@@ -416,7 +416,7 @@ Learn more, read a free sample and get the book (you choose how much you pay!) a
 Learn about Literate Configuration and become a master of readable, maintainable and scalable configuration files!
 #+end_description
 
-{{{leanpubbook(lit-config,style="float:right")}}}
+{{{leanpubbook(lit-config)}}}
 
 Learn about Literate Configuration and become a master of readable, maintainable and scalable configuration files!
 
@@ -441,7 +441,7 @@ Whether you already use Emacs and org-mode or not, you will find value in this b
 Learn the workflow and tools to easily self-publish books using Emacs, GitHub and Leanpub.
 #+end_description
 
-{{{leanpubbook(emacs-org-leanpub,style="float:right" height="380")}}}
+{{{leanpubbook(emacs-org-leanpub)}}}
 
 Learn the workflow and tools to easily self-publish books using Emacs, GitHub and Leanpub.
 
@@ -468,7 +468,7 @@ Check it out, and happy writing!
 Prepare for passing the CISSP certification exam!
 #+end_description
 
-{{{leanpubbook(c/leanpub/cissp-training,style="float:right"  height="250")}}}
+{{{leanpubbook(c/leanpub/cissp-training)}}}
 
 Prepare for passing the CISSP certification exam!
 
@@ -487,7 +487,7 @@ If you are preparing for taking the CISSP exam, I am sure you will find this cou
 (this book is in Spanish) ¡Automatiza tus tareas e incrementa tu eficiencia! Realiza tareas de todo tipo usando los comandos más útiles en un sistema Unix/Linux.
 #+end_description
 
-{{{leanpubbook(utilerias-unix,style="float:right" height="340")}}}
+{{{leanpubbook(utilerias-unix)}}}
 
 (this book is in Spanish)
 
@@ -545,7 +545,7 @@ A JSON Resume theme, derived from [[https://github.com/rbardini/jsonresume-theme
 A Leanpub book exporter for Org mode. Allows writing the book entirely in Org mode, and generates the Leanpub manuscript. I use this package to publish my books.
 #+end_description
 
-{{{leanpubbook(emacs-org-leanpub,style="float:right"  height="380")}}}
+{{{leanpubbook(emacs-org-leanpub,layout="right")}}}
 
 A [[https://leanpub.com/][Leanpub]] book exporter for Org mode. Allows writing the book entirely in Org mode, and generates the Leanpub manuscript. I use this package to publish [[https://leanpub.com/u/zzamboni][my books]].
 
@@ -607,7 +607,7 @@ CLOSED: [2020-10-19 Mon 09:07]
 I switched from my hand-crafted Emacs config to Doom Emacs some time ago, and I am very happy with it. This is my full, working Doom Emacs config in literate form.
 #+end_description
 
-{{{leanpubbook(lit-config,style="float:right")}}}
+{{{leanpubbook(lit-config,layout="right")}}}
 
 In my ongoing series of [[/tags/literateconfig/][literate config files]], I am now posting my [[https://github.com/hlissner/doom-emacs/][Doom Emacs]] config. I switched to Doom from my [[/post/my-emacs-configuration-with-commentary/][hand-crafted Emacs config]] some time ago, and I have been really enjoying it. Hope you find it useful!
 
@@ -635,7 +635,7 @@ I have enjoyed slowly converting my configuration files to literate programming 
 I no longer maintain this configuration since I started using Doom Emacs. I keep it as reference only, but it's outdated and probably even broken. For my active Emacs configuration please see [[#my-doom-emacs-configuration--with-commentary][My Doom Emacs configuration, with commentary]].
 #+end_warning
 
-{{{leanpubbook(lit-config,style="float:right")}}}
+{{{leanpubbook(lit-config,layout="right")}}}
 
 I have enjoyed slowly converting my configuration files to [[http://www.howardism.org/Technical/Emacs/literate-programming-tutorial.html][literate programming]] style style using org-mode in Emacs. I previously posted my [[#my-elvish-configuration-with-commentary][My Elvish Configuration With Commentary]], and now it's the turn of my Emacs configuration file. The text below is included directly from my [[https://github.com/zzamboni/dot_emacs/blob/master/init.org][init.org]] file. Please note that the text below is a snapshot as the file stands as of the date shown above, but it is always evolving. See the [[https://github.com/zzamboni/dot_emacs/blob/master/init.org][init.org file in GitHub]] for my current, live configuration, and the generated file at [[https://github.com/zzamboni/dot_emacs/blob/master/init.el][init.el]].
 
@@ -664,8 +664,8 @@ This configuration is for the original Lua-based Hammerspoon (v1). It cannot be 
 Unfortunately I don't use macOS at the moment, so I'm not actively using Hammerspoon, therefore this configuration is currently unmaintained. This may change if I get a new Mac in the future.
 #+end_note
 
-{{{leanpubbook(lit-config,style="float:right")}}}
-{{{leanpubbook(learning-hammerspoon,style="float:right")}}}
+{{{leanpubbook(lit-config,layout="right")}}}
+{{{leanpubbook(learning-hammerspoon,layout="right")}}}
 
 In my ongoing series of [[#literate-config-files][Literate Config Files]], I present to you my [[http://www.hammerspoon.org/][Hammerspoon]] configuration file. You can see the generated file at [[https://github.com/zzamboni/dot-hammerspoon/blob/master/init.lua]]. As usual, this is just a snapshot at the time shown above, you can see the current version of my configuration [[https://github.com/zzamboni/dot-hammerspoon/blob/master/init.org][in GitHub]].
 
@@ -687,7 +687,7 @@ CLOSED: [2017-11-16 Thu 20:21]
 In this blog post I will walk you through my current Elvish configuration file, with running commentary about the different sections.
 #+end_description
 
-{{{leanpubbook(lit-config,style="float:right")}}}
+{{{leanpubbook(lit-config,layout="right")}}}
 
 In this blog post I will walk you through my current [[http://elvish.io][Elvish]] configuration file, with running commentary about the different sections.
 
@@ -4715,7 +4715,7 @@ CLOSED: [2020-12-04 Fri 10:22]
 A new release of my book "Publishing with Emacs, Org-mode and Leanpub" is out! With a lot of new information and other improvements. Learn how to use powerful tools and workflows to easily publish your words.
 #+end_description
 
-{{{leanpubbook(emacs-org-leanpub,style="float:right"  height="380")}}}
+{{{leanpubbook(emacs-org-leanpub,layout="right")}}}
 
 A new release of /Publishing with Emacs, Org-mode and Leanpub/ is out!
 
@@ -4746,7 +4746,7 @@ I am happy to announce a new release of my new book "Learning Hammerspoon", incl
 This book release covered the original Lua-based Hammerspoon (v1), not Hammerspoon 2. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]].
 #+end_note
 
-{{{leanpubbook(learning-hammerspoon,style="float:right")}}}
+{{{leanpubbook(learning-hammerspoon,layout="right")}}}
 
 I am happy to announce a new release of my book /[[https://leanpub.com/learning-hammerspoon][Learning Hammerspoon]]/!
 
@@ -4767,7 +4767,7 @@ CLOSED: [2020-06-20 Sat 21:13]
 I am happy to announce the new release of my new book "Publishing with Emacs, Org-mode and Leanpub", which talks about powerful tools and workflows you can use to easily publish your words.
 #+end_description
 
-{{{leanpubbook(emacs-org-leanpub,style="float:right"  height="380")}}}
+{{{leanpubbook(emacs-org-leanpub,layout="right")}}}
 
 Publishing your words has never been easier than it is today. Blogging means you can have your words read by thousands of people within minutes of writing them. Even publishing a book has become considerably easier through self publishing. There are many tools and publishers that allow you to get started for little or no money. Still, getting started can be confusing, and that is what this book is about.
 
@@ -4792,7 +4792,7 @@ CLOSED: [2019-11-18 Mon 22:44]
 I am happy to announce the new release of my new book "Literate Config", devoted to the use of Literate Programming for writing and documenting configuration files.
 #+end_description
 
-{{{leanpubbook(lit-config,style="float:right")}}}
+{{{leanpubbook(lit-config,layout="right")}}}
 
 I am happy to announce the new release of my new book "Literate Config", devoted to the use of [[https://en.wikipedia.org/wiki/Literate_programming][Literate Programming]] for writing and documenting configuration files with Emacs and org-mode.
 
@@ -4811,7 +4811,7 @@ CLOSED: [2019-08-30 Fri 00:23]
 Me complace anunciar  la primera edición de mi nuevo libro, y mi primer libro en  Español, "Utilerías de Unix".
 #+end_description
 
-{{{leanpubbook(utilerias-unix,style="float:right")}}}
+{{{leanpubbook(utilerias-unix,layout="right")}}}
 
 /(I usually write in English, but this new book  is  in  Spanish, so the announcement is also in Spanish. An English version of this book is in the works)/
 
@@ -5071,7 +5071,7 @@ I am happy to announce a new release of my new book "Learning Hammerspoon", incl
 This book release covered the original Lua-based Hammerspoon (v1), not Hammerspoon 2. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]].
 #+end_note
 
-{{{leanpubbook(learning-hammerspoon,style="float:right")}}}
+{{{leanpubbook(learning-hammerspoon,layout="right")}}}
 
 I am happy to announce the third release of my book /[[https://leanpub.com/learning-hammerspoon][Learning Hammerspoon]]/, which includes the following changes:
 
@@ -5101,7 +5101,7 @@ This book release covered the original Lua-based Hammerspoon (v1), not Hammerspo
 
 You can find more information, read a free sample, and purchase it at [[https://leanpub.com/learning-hammerspoon/][LeanPub]].
 
-{{{leanpubbook(learning-hammerspoon,)}}}
+{{{leanpubbook(learning-hammerspoon)}}}
 
 This book is based partly on blog posts published in [[https://zzamboni.org/tags/hammerspoon/][my blog]], but with a lot of new material. In this first release, the following chapters are finished:
 
@@ -5743,7 +5743,7 @@ CLOSED: [2021-01-21 Thu 00:16]
 I am happy to finally reveal a project I've been working on for some time: my new online course "CISSP Training", now available on Leanpub.
 #+end_description
 
-{{{leanpubbook(courses/leanpub/cissp-training,style="float:right"  height="400")}}}
+{{{leanpubbook(courses/leanpub/cissp-training,layout="right")}}}
 
 I am happy to finally reveal a project I've been working on for some time: my new online course [[https://leanpub.com/c/cissp-training][/CISSP Training/]], now available on Leanpub.
 
