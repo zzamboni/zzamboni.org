@@ -1,0 +1,37 @@
+{{- $sc := .shortcode -}}
+{{- $scriptable := eq .kind "scriptable" -}}
+{{- $title := $sc.Get "title" | default (cond $scriptable "Scriptable" "Shortcut") -}}
+{{- $title2 := $sc.Get "title2" -}}
+{{- $url := $sc.Get "url" -}}
+{{- $image := partial "shortcodes/image-source.html" (dict "page" $sc.Page "image" ($sc.Get "image")) -}}
+{{- $icon := $sc.Get "icon" -}}
+{{- $badge := false -}}
+{{- if $scriptable -}}
+  {{- $badge = resources.Get "img/scriptable-app-icon.jpg" -}}
+  {{- if and (not $image) (not $icon) $badge -}}
+    {{- $image = $badge.RelPermalink -}}
+    {{- $badge = false -}}
+  {{- end -}}
+{{- end -}}
+{{- $action := i18n "shortcut_get" -}}
+{{- if $scriptable -}}
+  {{- $action = i18n "scriptable_view" -}}
+  {{- if and $url (strings.HasSuffix (lower (urls.Parse $url).Path) ".scriptable") -}}
+    {{- $action = i18n "scriptable_download" -}}
+  {{- end -}}
+{{- end -}}
+<a class="shortcut-card not-prose{{ if $scriptable }} scriptable-card{{ end }}" href="{{ $url }}">
+  <span class="shortcut-card__art">
+    {{- if $image -}}
+      <img class="shortcut-card__image nozoom" src="{{ $image | safeURL }}" alt="" loading="lazy" decoding="async">
+    {{- else -}}
+      <span class="shortcut-card__icon" aria-hidden="true">{{ partial "icon.html" ($icon | default "link") }}</span>
+    {{- end -}}
+    {{- with $badge -}}
+      <img class="scriptable-card__badge nozoom" src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async">
+    {{- end -}}
+  </span>
+  <span class="shortcut-card__title">{{ $title | markdownify }}{{ with $title2 }}<br>{{ . | markdownify }}{{ end }}</span>
+  {{- with .inner }}<span class="shortcut-card__description">{{ . }}</span>{{ end -}}
+  <span class="shortcut-card__action">{{ $action }}</span>
+</a>

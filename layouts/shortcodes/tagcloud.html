@@ -1,22 +1,64 @@
-{{ if not (eq (len $.Site.Taxonomies.tags) 0) }}
-{{ $fontUnit := "rem" }}
-{{ $largestFontSize := 2.5 }}
-{{ $smallestFontSize := 1.0 }}
-{{ $fontSpread := sub $largestFontSize $smallestFontSize }}
-{{ $max := add (len (index $.Site.Taxonomies.tags.ByCount 0).Pages) 1 }}
-{{ $min := len (index $.Site.Taxonomies.tags.ByCount.Reverse 0).Pages }}
-{{ $spread := sub $max $min }}
-{{ $fontStep := div $fontSpread $spread }}
-
-<div id="tag-cloud" style="padding: 5px 15px">
-  {{ range $name, $taxonomy := $.Site.Taxonomies.tags }}
-  {{ $currentTagCount := len $taxonomy.Pages }}
-  {{ $currentFontSize := (add $smallestFontSize (mul (sub $currentTagCount $min) $fontStep) ) }}
-  {{ $count := len $taxonomy.Pages }}
-  {{ $weigth := div (sub (math.Log $count) (math.Log $min)) (sub (math.Log $max) (math.Log $min)) }}
-  {{ $currentFontSize := (add $smallestFontSize (mul (sub $largestFontSize $smallestFontSize) $weigth) ) }}
-  <!--Current font size: {{$currentFontSize}}-->
-  <a href="{{ "/tags/" | relLangURL }}{{ $name | urlize }}" style="font-size:{{$currentFontSize}}{{$fontUnit}}">{{ $name }}</a>
-  {{ end }}
-</div>
-{{ end }}
+{{- $terms := site.Taxonomies.tags.Alphabetical -}}
+{{- with $terms -}}
+  {{- $popular := slice -}}
+  {{- /* These tags describe post formats, rather than topics. Keep them in the
+         complete directory, but don't let their volume dominate discovery. */ -}}
+  {{- range site.Taxonomies.tags.ByCount -}}
+    {{- if and (lt (len $popular) 10) (not (in (slice "zznippets" "linky" "photos") .Term)) -}}
+      {{- $popular = $popular | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $groups := newScratch -}}
+  {{- $letters := slice -}}
+  {{- range $terms -}}
+    {{- $letter := upper (substr .Term 0 1) -}}
+    {{- if not ($groups.Get $letter) -}}
+      {{- $letters = $letters | append $letter -}}
+    {{- end -}}
+    {{- $groups.Add $letter (slice .) -}}
+  {{- end -}}
+  {{- $id := printf "topic-index-%d" $.Ordinal -}}
+  <div id="tag-cloud" class="topic-index not-prose" data-topic-index data-result-template="{{ i18n "topics_filter_count" }}">
+    <div class="topic-index__filter" data-topic-filter hidden>
+      <label for="{{ $id }}-filter">{{ i18n "topics_filter_label" }}</label>
+      <div class="topic-index__field">
+        <span aria-hidden="true">{{ partial "icon.html" "search" }}</span>
+        <input type="search" id="{{ $id }}-filter" placeholder="{{ i18n "topics_filter_placeholder" }}" autocomplete="off" aria-controls="{{ $id }}-all" data-topic-query>
+      </div>
+    </div>
+    {{- with $popular }}
+      <section class="topic-index__popular" data-topic-popular>
+        <h2>{{ i18n "topics_popular" }}</h2>
+        <ul class="topic-index__links">
+          {{- range . }}
+            <li>{{ partial "term-link/text.html" . }}</li>
+          {{- end }}
+        </ul>
+      </section>
+    {{- end }}
+    <details id="{{ $id }}-all" class="topic-index__all" data-topic-directory open>
+      <summary class="topic-index__heading">
+        <span class="topic-index__all-title">{{ i18n "topics_all" }}</span>
+        <span class="topic-index__count" data-topic-status role="status">{{ i18n "topics_count" (dict "Count" (len $terms)) }}</span>
+      </summary>
+      <nav class="topic-index__alphabet" aria-label="{{ i18n "topics_alphabet" }}" data-topic-alphabet>
+        {{- range $letters }}
+          <a href="#{{ $id }}-{{ . | urlize }}">{{ . }}</a>
+        {{- end }}
+      </nav>
+      <p class="topic-index__empty" data-topic-empty hidden>{{ i18n "topics_empty" }}</p>
+      <div class="topic-index__groups">
+        {{- range $letters }}
+          <section class="topic-index__group" id="{{ $id }}-{{ . | urlize }}" data-topic-group>
+            <h3>{{ . }}</h3>
+            <ul class="topic-index__links">
+              {{- range $groups.Get . }}
+                <li data-topic-item data-topic-name="{{ .Term }} {{ .Page.LinkTitle }}">{{ partial "term-link/text.html" . }}</li>
+              {{- end }}
+            </ul>
+          </section>
+        {{- end }}
+      </div>
+    </details>
+  </div>
+{{- end -}}

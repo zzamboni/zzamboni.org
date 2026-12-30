@@ -31,3 +31,12 @@
   {{ $js := resources.Get "js/mermaid-links.js" | resources.Minify | resources.Fingerprint $algorithm }}
   <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 {{ end }}
+
+{{/* The topic directory is fully usable without JavaScript; load its filter only where needed. */}}
+{{ if .Page.HasShortcode "tagcloud" }}
+  {{ $algorithm := site.Params.fingerprintAlgorithm | default "sha512" }}
+  {{ $css := resources.Get "css/topic-index.css" | resources.Minify | resources.Fingerprint $algorithm }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ $js := resources.Get "js/topic-index.js" | resources.Minify | resources.Fingerprint $algorithm }}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}

@@ -36,3 +36,26 @@ leanpub_course:
   other: Course
 leanpub_view:
   other: View on Leanpub
+shortcut_get:
+  other: Get Shortcut
+scriptable_download:
+  other: Download Scriptable script
+scriptable_view:
+  other: View Scriptable script
+topics_filter_label:
+  other: Find a topic
+topics_filter_placeholder:
+  other: Filter tags…
+topics_popular:
+  other: Popular topics
+topics_all:
+  other: All topics
+topics_count:
+  one: "1 tag"
+  other: "{{ .Count }} tags"
+topics_filter_count:
+  other: "{count} of {total} tags"
+topics_alphabet:
+  other: Jump to a letter
+topics_empty:
+  other: No tags match your search.

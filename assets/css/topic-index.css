@@ -1,0 +1,243 @@
+/* Filterable tag directory. Use the theme's native term-link pills. */
+.topic-directory-content {
+  width: 100%;
+  max-width: none !important;
+}
+
+.topic-index {
+  --topic-border: rgb(var(--color-neutral-300));
+  --topic-muted: rgb(var(--color-neutral-600));
+  --topic-surface: rgb(var(--color-neutral-100));
+  max-width: 100%;
+  margin-block: 1.5rem;
+}
+
+.dark .topic-index {
+  --topic-border: rgb(var(--color-neutral-600));
+  --topic-muted: rgb(var(--color-neutral-300));
+  --topic-surface: rgb(var(--color-neutral-800));
+}
+
+.topic-index [hidden] {
+  display: none !important;
+}
+
+.topic-index__filter {
+  max-width: 33rem;
+  margin-bottom: 1.75rem;
+}
+
+.topic-index__filter label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.topic-index__field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 0.9rem;
+  min-height: 3rem;
+  border: 1px solid var(--topic-border);
+  border-radius: 0.65rem;
+  background: var(--topic-surface);
+  color: var(--topic-muted);
+}
+
+.topic-index__field:focus-within {
+  outline: 2px solid rgb(var(--color-primary-500));
+  outline-offset: 2px;
+}
+
+.topic-index__field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: rgb(var(--color-neutral-800));
+  font-size: 1rem;
+  outline: none;
+}
+
+.topic-index__field input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.dark .topic-index__field input {
+  color: rgb(var(--color-neutral-100));
+  color-scheme: dark;
+}
+
+.topic-index__field input::placeholder {
+  color: var(--topic-muted);
+  opacity: 1;
+}
+
+.topic-index h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.topic-index__popular {
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--topic-border);
+  background: var(--topic-surface);
+  border-radius: 0.75rem;
+}
+
+.topic-index__popular h2 {
+  margin-bottom: 0.75rem;
+}
+
+.topic-index__popular .topic-index__links a {
+  padding-inline: 0.55rem;
+}
+
+.topic-index__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.topic-index__links li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.topic-index__links a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.topic-index__links a:focus-visible,
+.topic-index__alphabet a:focus-visible {
+  outline: 2px solid rgb(var(--color-primary-500));
+  outline-offset: 2px;
+}
+
+.topic-index__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+  padding-block: 0.35rem;
+}
+
+.topic-index__heading::-webkit-details-marker {
+  display: none;
+}
+
+.topic-index__heading::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  align-self: center;
+  margin-right: 0.25rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.topic-index__all[open] > .topic-index__heading::before {
+  transform: rotate(45deg);
+}
+
+.topic-index__heading:focus-visible {
+  outline: 2px solid rgb(var(--color-primary-500));
+  outline-offset: 3px;
+}
+
+.topic-index__all-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.topic-index__count {
+  font-size: 0.875rem;
+  color: var(--topic-muted);
+  font-variant-numeric: tabular-nums;
+  margin-inline-start: auto;
+}
+
+.topic-index__alphabet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-block: 0.75rem 1rem;
+  padding-block: 0.45rem;
+  border-block: 1px solid var(--topic-border);
+}
+
+.topic-index__alphabet a {
+  display: grid;
+  place-items: center;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  color: rgb(var(--color-primary-700));
+  text-decoration: none;
+}
+
+.dark .topic-index__alphabet a {
+  color: rgb(var(--color-primary-300));
+}
+
+.topic-index__alphabet a:hover {
+  background: var(--topic-surface);
+  text-decoration: underline;
+}
+
+.topic-index__groups {
+  display: grid;
+  gap: 0;
+}
+
+.topic-index__group {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: start;
+  column-gap: 0.75rem;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid var(--topic-border);
+  scroll-margin-top: 8rem;
+}
+
+.topic-index__group h3 {
+  padding-top: 0.35rem;
+  color: var(--topic-muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.topic-index__empty {
+  margin-top: 1rem;
+  color: var(--topic-muted);
+}
+
+@media (max-width: 639px) {
+  .topic-index__popular {
+    padding: 0.9rem;
+  }
+
+  .topic-index__group {
+    column-gap: 0.4rem;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+  }
+}

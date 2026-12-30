@@ -1,0 +1,19 @@
+{{- /* Resolve shortcode artwork using page resources first, then global assets.
+       Leave remote URLs alone; static files use the site-relative fallback. */ -}}
+{{- $src := "" -}}
+{{- with .image -}}
+  {{- $src = . -}}
+  {{- if not (or (strings.HasPrefix . "http://") (strings.HasPrefix . "https://") (strings.HasPrefix . "//")) -}}
+    {{- $path := strings.TrimPrefix "/" . -}}
+    {{- $resource := $.page.Resources.GetMatch $path -}}
+    {{- if not $resource -}}
+      {{- $resource = resources.Get $path -}}
+    {{- end -}}
+    {{- with $resource -}}
+      {{- $src = .RelPermalink -}}
+    {{- else -}}
+      {{- $src = . | relURL -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $src -}}

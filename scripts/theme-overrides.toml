@@ -13,17 +13,17 @@ reason = "Preserve Blowfish's feature card while allowing page-bundle, asset, st
 [[overrides]]
 local = "layouts/shortcodes/shortcut.html"
 upstream = "layouts/shortcodes/feature.html"
-reason = "Provide Apple-inspired, compact shortcut tiles with centered imagery and title, linking the entire tile to the shortcut."
+reason = "Compact theme-aware shortcut tiles use a shared action-card partial, with centered artwork and an explicit action label."
 
 [[overrides]]
 local = "layouts/shortcodes/scriptable.html"
 upstream = "layouts/shortcodes/feature.html"
-reason = "Render compact Scriptable script and widget cards with a full URL and a Scriptable app badge."
+reason = "Use the shared action-card partial for Scriptable script and widget cards with a full URL and app badge."
 
 [[overrides]]
 local = "layouts/tags/terms.html"
 upstream = "layouts/_default/terms.html"
-reason = "Only Tags replaces the default taxonomy text list with a tag cloud; other taxonomies use the theme template."
+reason = "Only Tags replaces the default taxonomy text list with a filterable, full-width topic directory; other taxonomies use the theme template."
 
 [[overrides]]
 local = "layouts/partials/shortcode-admonition.html"
