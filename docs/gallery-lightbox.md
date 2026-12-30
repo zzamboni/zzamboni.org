@@ -25,6 +25,28 @@ figures load lightbox assets even without a gallery shortcode, but do not load
 Packery just for standalone images. The older automatic gallery-wrapping
 experiment is still stashed and is not required by this implementation.
 
+## Responsive image sizing and gallery markup
+
+The `figure` shortcode, Markdown image render hook and photoblog gallery
+share `layouts/partials/responsive-image.html`. Images up to 800 pixels wide
+use the original directly. Wider images have an 800-pixel candidate and a
+second candidate up to 1280 pixels, capped at the original width. The
+`srcset` descriptors always report actual pixel widths; smaller images are
+never upscaled during the build. Intrinsic dimensions and the original
+`data-zoom-src` remain unchanged. The theme's sizing policy and optimization
+opt-outs for figures and Markdown still apply.
+
+The `gallery` shortcode adds its default `figureClass` only to figures
+without a class attribute, including figures with other attributes. It
+preserves explicitly supplied classes and alternative text, and adds
+`nozoom` as a class token and an empty `alt` only when needed. Source
+resolution operates on the actual `src` attribute, not `data-src` or
+`data-zoom-src`. If a remote gallery image cannot be fetched during a build,
+its URL is retained and Hugo emits a warning for fetch errors.
+
+Regression checks: `python -m unittest discover -s scripts/tests -p
+'test_responsive_images.py'` and `test_figure_links.py` (with Hugo on PATH).
+
 ## Images linking to pages
 
 The local `figure` shortcode accepts ox-hugo's `link` parameter as an alias

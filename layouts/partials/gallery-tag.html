@@ -1,0 +1,53 @@
+{{/* Normalize the opening tag of an image or figure. Tokenize attributes so
+     data-src, data-alt, quoted text and class names cannot impersonate attrs. */}}
+{{- $tag := .tag -}}
+{{- $page := .page -}}
+{{- $figure := hasPrefix (lower $tag) "<figure" -}}
+{{- $name := cond $figure "figure" "img" -}}
+{{- $attrs := slice -}}
+{{- $hasClass := false -}}
+{{- $hasAlt := false -}}
+{{- range findRESubmatch `\s+([^\s"'<>/=]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>]+))?` $tag -}}
+  {{- $attr := index . 0 -}}
+  {{- $key := lower (index . 1) -}}
+  {{- $value := index . 2 -}}
+  {{- if or (hasPrefix $value "'") (hasPrefix $value "\"") -}}
+    {{- $quote := substr $value 0 1 -}}
+    {{- $value = strings.TrimSuffix $quote (strings.TrimPrefix $quote $value) -}}
+  {{- end -}}
+  {{- $value = htmlUnescape $value -}}
+  {{- if eq $key "class" -}}
+    {{- $hasClass = true -}}
+    {{- if and (not $figure) (not (findRE `(^|\s)nozoom(\s|$)` $value)) -}}
+      {{- $attr = printf ` class="%s"` (htmlEscape (strings.TrimSpace (printf "nozoom %s" $value))) -}}
+    {{- end -}}
+  {{- else if eq $key "alt" -}}
+    {{- $hasAlt = true -}}
+  {{- else if and (not $figure) (eq $key "src") $value -}}
+    {{- $src := $value -}}
+    {{- if findRE `(?i)^https?://` $src -}}
+      {{- with try (resources.GetRemote $src) -}}
+        {{- with .Err -}}
+          {{- warnf "Gallery in %s: unable to fetch %s: %s" $page.RelPermalink $src . -}}
+        {{- else with .Value -}}
+          {{- $src = .RelPermalink -}}
+        {{- end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- with or ($page.Resources.GetMatch $src) (resources.GetMatch $src) -}}
+        {{- $src = .RelPermalink -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if ne $src $value -}}
+      {{- $attr = printf ` src="%s"` (htmlEscape $src) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $attrs = $attrs | append $attr -}}
+{{- end -}}
+{{- if not $hasClass -}}
+  {{- $attrs = $attrs | append (printf ` class="%s"` (htmlEscape (cond $figure .figureClass "nozoom"))) -}}
+{{- end -}}
+{{- if and (not $figure) (not $hasAlt) -}}
+  {{- $attrs = $attrs | append ` alt=""` -}}
+{{- end -}}
+{{- return (printf "<%s%s>" $name (delimit $attrs "")) -}}

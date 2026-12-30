@@ -13,11 +13,14 @@ class FigureHTML(HTMLParser):
     def __init__(self, source):
         super().__init__()
         self.images = []
+        self.figures = []
         self.feed(source)
 
     def handle_starttag(self, tag, attrs):
         if tag == 'img':
             self.images.append(dict(attrs))
+        elif tag == 'figure':
+            self.figures.append(dict(attrs))
 
 
 
@@ -38,6 +41,8 @@ class FigureLinkTests(unittest.TestCase):
             put('layouts/partials/hugo-embedded/shortcodes/figure-default.html',
                 (ROOT / 'themes/blowfish/layouts/partials/hugo-embedded/shortcodes/figure-default.html').read_text())
             put('layouts/shortcodes/gallery.html', (ROOT / 'layouts/shortcodes/gallery.html').read_text())
+            for partial in ('responsive-image.html', 'gallery-tag.html'):
+                put(f'layouts/partials/{partial}', (ROOT / f'layouts/partials/{partial}').read_text())
             put('layouts/partials/functions/uid.html',
                 (ROOT / 'themes/blowfish/layouts/partials/functions/uid.html').read_text())
             put('assets/example.svg', '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="10"/>')
@@ -65,6 +70,24 @@ class FigureLinkTests(unittest.TestCase):
             put('content/gallery.md', '+++\ntitle="Test"\n+++\n'
                 '{{< gallery >}}\n{{< figure src="example.svg" ' + caption + ' >}}\n'
                 '{{< figure src="example.svg" alt="Second image" >}}\n{{< /gallery >}}')
+            put('content/attributes/index.md', """+++
+title="Gallery attributes"
++++
+{{< gallery figureClass="grid-w25" >}}
+<figure id="default"><img data-src="not-the-src.svg" data-zoom-src="/original.svg" src='bundle.svg' class='rounded' alt='A > B; nozoom; class="fake"; café'></figure>
+<figure class='grid-w50' id="custom"><img src=example.svg class=nozoom data-alt="not alt" loading=lazy></figure>
+<figure class=""><img src="example.svg" class="not-nozoom" alt=""></figure>
+<figure><img data-alt="not alt" src="example.svg" title='class="nozoom"'></figure>
+<figure><IMG SRC="example.svg" CLASS="nozoom accent" ALT="Exact"></figure>
+<figure><img src="example.svg" alt="&quot;yes&quot; &amp; no" class="foo&amp;bar"></figure>
+<figure><img src="missing.svg"></figure>
+<figure><img src="https://example.org/image.svg"></figure>
+{{< /gallery >}}
+""")
+            put('content/attributes/bundle.svg', '<svg xmlns="http://www.w3.org/2000/svg"/>')
+            # Exercise a failed remote fetch without any network call.
+            with (site / 'hugo.toml').open('a') as config:
+                config.write('[security.http]\nurls = ["none"]\n')
             subprocess.run(['hugo', '--source', str(site)], check=True, capture_output=True, text=True)
             for name, (_, href) in cases.items():
                 output = (site / 'public' / name / 'index.html').read_text()
@@ -92,6 +115,28 @@ class FigureLinkTests(unittest.TestCase):
                     self.assertIn('<span class="figure-number">Figure 7: </span>', output)
                     self.assertIn('<strong>A</strong>', output)
                     self.assertIn('<a href="/example/">link</a>', output)
+
+            rendered = FigureHTML((site / 'public/attributes/index.html').read_text())
+            self.assertEqual([f.get('class') for f in rendered.figures],
+                             ['grid-w25', 'grid-w50', '', 'grid-w25', 'grid-w25',
+                              'grid-w25', 'grid-w25', 'grid-w25'])
+            self.assertEqual(rendered.figures[0]['id'], 'default')
+            self.assertEqual(rendered.figures[1]['id'], 'custom')
+            self.assertEqual([i['src'] for i in rendered.images],
+                             ['/attributes/bundle.svg', '/example.svg', '/example.svg',
+                              '/example.svg', '/example.svg', '/example.svg',
+                              'missing.svg', 'https://example.org/image.svg'])
+            self.assertEqual(rendered.images[0]['data-src'], 'not-the-src.svg')
+            self.assertEqual(rendered.images[0]['data-zoom-src'], '/original.svg')
+            self.assertEqual([i['alt'] for i in rendered.images],
+                             ['A > B; nozoom; class="fake"; café', '', '', '', 'Exact',
+                              '"yes" & no', '', ''])
+            self.assertEqual([i['class'].split() for i in rendered.images],
+                             [['nozoom', 'rounded'], ['nozoom'], ['nozoom', 'not-nozoom'],
+                              ['nozoom'], ['nozoom', 'accent'], ['nozoom', 'foo&bar'],
+                              ['nozoom'], ['nozoom']])
+            self.assertEqual(rendered.images[1]['loading'], 'lazy')
+            self.assertEqual(rendered.images[3]['title'], 'class="nozoom"')
 
         except Exception:
             print(f'Failed test artifacts retained at {site}')

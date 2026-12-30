@@ -15,11 +15,12 @@
       <figure class="{{ $class }}">
         <a href="{{ $original }}">
         {{ with $image }}
+          {{ $responsive := partial "responsive-image.html" . }}
           <img class="nozoom my-0 rounded-md w-full h-auto" loading="lazy" decoding="async"
             width="{{ .Width }}" height="{{ .Height }}"
-            src="{{ (.Resize "800x").RelPermalink }}"
-            srcset="{{ (.Resize "800x").RelPermalink }} 800w, {{ (.Resize "1280x").RelPermalink }} 1280w"
-            sizes="(min-width: 768px) 50vw, 65vw"
+            src="{{ $responsive.src }}"
+            {{ with $responsive.srcset }}srcset="{{ . }}"
+            sizes="(min-width: 768px) 50vw, 65vw"{{ end }}
             data-zoom-src="{{ .RelPermalink }}"
             alt="{{ $title }} (photo {{ add $i 1 }})" />
         {{ else }}

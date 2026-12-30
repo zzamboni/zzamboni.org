@@ -1,6 +1,7 @@
 {{/* Header-only adaptation of Blowfish home/profile.html for article content.
      Keep the existing thumbnail crop and original-image zoom rather than the
-     homepage's forced center crop and square zoom image. */}}
+     homepage's forced center crop and square zoom image. The article title is
+     already an h1; keep the profile name at the next heading level. */}}
 {{ $disableImageOptimization := .Site.Params.disableImageOptimization | default false }}
   <header class="relative px-1 py-1 flex flex-col items-center mb-3">
     {{ with .Site.Params.Author.image }}
@@ -26,13 +27,13 @@
           data-zoom-src="{{ $authorImage.RelPermalink }}">
       {{ end }}
     {{ end }}
-    <h1 class="text-4xl font-extrabold">
+    <h2 class="mt-0 mb-8 text-4xl font-extrabold">
       {{ .Site.Params.Author.name | default .Site.Title }}
-    </h1>
+    </h2>
     {{ with .Site.Params.Author.headline }}
-      <h2 class="text-xl text-neutral-500 dark:text-neutral-400">
+      <p class="mt-0 mb-2 text-xl text-neutral-500 dark:text-neutral-400">
         {{ . | markdownify }}
-      </h2>
+      </p>
     {{ end }}
     <div class="mt-1 text-2xl">
       {{ partialCached "author-links.html" . }}

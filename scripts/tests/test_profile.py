@@ -20,7 +20,7 @@ class ProfileTests(unittest.TestCase):
             target.write_text(text)
 
         try:
-            put('layouts/_default/single.html', '{{ .Content }}')
+            put('layouts/_default/single.html', '<h1>{{ .Title }}</h1>{{ .Content }}')
             put('layouts/shortcodes/profile.html',
                 (ROOT / 'layouts/shortcodes/profile.html').read_text())
             put('layouts/partials/author-links.html', '<a href="/links/">Links</a>')
@@ -33,11 +33,13 @@ class ProfileTests(unittest.TestCase):
                 with self.subTest(image=image, disabled=disabled):
                     put('hugo.toml', 'baseURL="https://example.org/"\n[params]\n'
                         f'disableImageOptimization={str(disabled).lower()}\n'
-                        f'[params.author]\nname="Test Author"\nimage="{image}"\n')
+                        f'[params.author]\nname="Test Author"\nheadline="Example headline"\nimage="{image}"\n')
                     subprocess.run(['hugo', '--source', str(site)], check=True,
                                    capture_output=True, text=True)
                     output = (site / 'public/about/index.html').read_text()
-                    self.assertIn('Test Author', output)
+                    self.assertEqual(re.findall(r'<h1[^>]*>(.*?)</h1>', output), ['About'])
+                    self.assertRegex(output, r'<h2[^>]*>\s*Test Author\s*</h2>')
+                    self.assertRegex(output, r'<p[^>]*>\s*Example headline\s*</p>')
                     self.assertIn('href="/links/"', output)
                     if image == 'missing.jpg':
                         self.assertNotIn('<img', output)
