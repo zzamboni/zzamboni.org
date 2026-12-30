@@ -1,5 +1,55 @@
-{{ $style := .Get "style" }}
-{{ $book := .Get "book" }}
-{{ $height := .Get "height" | default "360" }}
-<iframe width='170' height="{{ $height }}" style="{{ $style }}" src='https://leanpub.com/{{ $book }}/embed' frameborder='0' allowtransparency='true'></iframe>
-</iframe>
+{{- $book := strings.TrimSuffix "/" (strings.TrimPrefix "/" (.Get "book")) -}}
+{{- /* Both old course embed paths are still used in exported articles. */ -}}
+{{- if in (slice "c/leanpub/cissp-training" "courses/leanpub/cissp-training") $book -}}
+  {{- $book = "c/cissp-training" -}}
+{{- end -}}
+{{- $url := printf "https://leanpub.com/%s" $book -}}
+{{- $title := humanize (path.Base $book) -}}
+{{- $description := "" -}}
+{{- $cover := false -}}
+{{- $kind := i18n "leanpub_book" -}}
+{{- if strings.HasPrefix $book "c/" -}}
+  {{- $kind = i18n "leanpub_course" -}}
+{{- end -}}
+{{- with index hugo.Data.leanpub $book -}}
+  {{- $description = .description -}}
+  {{- with site.GetPage .page -}}
+    {{- $title = strings.TrimPrefix "Course: " .Title -}}
+    {{- with .Params.featureimage -}}
+      {{- with resources.Get . -}}
+        {{- $cover = .Fit "240x320 webp" -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Preserve existing float requests without the iframe's fixed height.
+       A new layout parameter can explicitly select block, right or left. */ -}}
+{{- $layout := .Get "layout" | default "block" -}}
+{{- if not (.Get "layout") -}}
+  {{- $style := replaceRE "\\s+" "" (.Get "style" | default "") | lower -}}
+  {{- if in $style "float:right" -}}
+    {{- $layout = "right" -}}
+  {{- else if in $style "float:left" -}}
+    {{- $layout = "left" -}}
+  {{- end -}}
+{{- end -}}
+{{- if not (in (slice "block" "left" "right") $layout) -}}
+  {{- $layout = "block" -}}
+{{- end -}}
+
+<div class="leanpub-card leanpub-card--{{ $layout }} not-prose">
+  <a class="leanpub-card__link{{ if not $cover }} leanpub-card__link--no-cover{{ end }}" href="{{ $url }}">
+    {{ with $cover }}
+      <img class="leanpub-card__cover nozoom" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy" decoding="async">
+    {{ end }}
+    <span class="leanpub-card__body">
+      <span class="leanpub-card__kind">{{ $kind }}</span>
+      <span class="leanpub-card__title">{{ $title }}</span>
+      {{ with $description }}
+        <span class="leanpub-card__description">{{ . }}</span>
+      {{ end }}
+      <span class="leanpub-card__cta">{{ i18n "leanpub_view" }}</span>
+    </span>
+  </a>
+</div>

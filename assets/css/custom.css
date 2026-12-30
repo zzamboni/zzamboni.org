@@ -485,3 +485,145 @@ article > #hero-background.hero-canvas-fade > div:last-child {
     overflow-wrap: anywhere;
   }
 }
+
+/* Native Leanpub cards: keep article text readable, even with several books.
+   The covers are local Hugo resources; no third-party embeds are loaded. */
+.leanpub-card {
+  box-sizing: border-box;
+  clear: both;
+  width: 100%;
+  max-width: 34rem;
+  margin: 1.25rem auto;
+}
+
+.leanpub-card__link {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid rgb(var(--color-neutral-300));
+  border-radius: 0.75rem;
+  background: rgb(var(--color-neutral-100));
+  color: rgb(var(--color-neutral-800));
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.leanpub-card__link--no-cover {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dark .leanpub-card__link {
+  border-color: rgb(var(--color-neutral-600));
+  background: rgb(var(--color-neutral-700));
+  color: rgb(var(--color-neutral-100));
+}
+
+.leanpub-card__link:hover {
+  border-color: rgb(var(--color-primary-500));
+}
+
+.leanpub-card__link:focus-visible {
+  outline: 3px solid rgb(var(--color-primary-500));
+  outline-offset: 3px;
+}
+
+.leanpub-card img.leanpub-card__cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 8rem;
+  margin: 0;
+  object-fit: contain;
+  border-radius: 0.2rem;
+  filter: none;
+}
+
+.leanpub-card__body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: flex-start;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.leanpub-card__kind {
+  color: rgb(var(--color-neutral-600));
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.leanpub-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.leanpub-card__description {
+  font-size: 0.875rem;
+}
+
+.leanpub-card__cta {
+  margin-top: 0.2rem;
+  color: rgb(var(--color-primary-700));
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.dark .leanpub-card__kind {
+  color: rgb(var(--color-neutral-300));
+}
+
+.dark .leanpub-card__cta {
+  color: rgb(var(--color-primary-300));
+}
+
+.leanpub-card__link:hover .leanpub-card__cta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Smaller horizontal cards float only on sufficiently wide screens.
+   Clearing same-side floats stacks adjacent books instead of squeezing
+   article text between multiple side-by-side widgets. */
+@media (min-width: 768px) {
+  .leanpub-card--right,
+  .leanpub-card--left {
+    width: 17rem;
+    max-width: 43%;
+    margin-block: 0 0.875rem;
+  }
+
+  .leanpub-card--right {
+    float: right;
+    clear: right;
+    margin-left: 1.25rem;
+    margin-right: 0;
+  }
+
+  .leanpub-card--left {
+    float: left;
+    clear: left;
+    margin-right: 1.25rem;
+    margin-left: 0;
+  }
+
+  :is(.leanpub-card--right, .leanpub-card--left) .leanpub-card__link {
+    grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  :is(.leanpub-card--right, .leanpub-card--left) .leanpub-card__link--no-cover {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leanpub-card__link {
+    transition: none;
+  }
+}

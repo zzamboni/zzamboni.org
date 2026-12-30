@@ -30,3 +30,9 @@ series_start_here:
   other: Start here
 series_additional_resources:
   other: Additional resources
+leanpub_book:
+  other: Book
+leanpub_course:
+  other: Course
+leanpub_view:
+  other: View on Leanpub

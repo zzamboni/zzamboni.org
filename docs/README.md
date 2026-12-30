@@ -12,6 +12,7 @@ Maintainer documentation for [zzamboni.org](../README.org). The repository's cur
 | [Feature image generation](feature-image-generation.md) | GitHub Actions image generation, styles, review PRs, and image refinement. |
 | [Gallery and lightbox](gallery-lightbox.md) | GLightbox integration, figure behavior, captions, scroll locking, and browser regression checks. |
 | [JSON Resume in Hugo](hugo-jsonresume.md) | Site-owned CV/publications data, the `hugo-jsonresume` module, and updates. |
+| [Leanpub cards](leanpub-cards.md) | Responsive book and course cards, metadata, and legacy shortcode compatibility. |
 | [Legacy content](legacy-content.md) | Mounted legacy Markdown/HTML posts and their Pages CMS collections. |
 | [Linkblog favicons](linkblog-favicons.md) | Icon discovery, caching, fallback behavior, and refresh workflow. |
 | [Netlify builds](netlify-builds.md) | Build filtering, resource caching, and on-demand draft/staging deployments. |
