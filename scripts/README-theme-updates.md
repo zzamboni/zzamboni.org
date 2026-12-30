@@ -1,31 +1,36 @@
 # Theme and Hugo updates
 
-Requires Python 3.11+, Git, mise, Node.js (with the built-in test runner), and
-network access to GitHub/Go modules. The source of truth for Hugo is
-`[tools].hugo-extended` in `mise.toml`. `mise run serve` uses that version
-without changing Homebrew. Activate mise in your shell if you also want plain
-`hugo` commands to use the repository pin.
-
-Install the browser smoke-test dependency once in your preferred Python
-environment (for example, a virtual environment):
-
-```elvish
-python3 -m pip install -r scripts/theme-verification-requirements.txt
-python3 -m playwright install chromium
-```
-
-On systems where Playwright's bundled Chromium is unavailable, you can use
-a locally installed Chromium-compatible browser by setting
-`THEME_BROWSER_EXECUTABLE` to its executable path. The dependency check
-fails explicitly if Chromium cannot launch. For a deliberately browserless
-verification, use `python3 scripts/theme_update.py verify --skip-browser`
-(or `update --skip-browser` when upgrading); this still runs the other checks.
+Requires Git, mise, Node.js (with the built-in test runner), and network access
+to GitHub/Go modules and the Python package/browser downloads. The source of
+truth for tool versions is `mise.toml`, including Hugo Extended, Go, Python
+and uv. `mise run serve` uses the pinned Hugo without changing Homebrew.
 
 ```elvish
 mise run theme-check
 mise run theme-update
 mise run theme-verify
 ```
+
+No separate virtual environment or manual pip installation is needed.
+Mise provides Python and uv; the update and verification tasks use uv to run
+in an isolated environment with the pinned dependencies in
+`scripts/theme-verification-requirements.txt`. Python package downloads are
+cached between runs. The verification script downloads and caches
+Playwright's Chromium automatically if needed; it never installs system
+packages on the local machine.
+
+On systems where Playwright's bundled Chromium is unavailable, you can use
+a locally installed Chromium-compatible browser by setting
+`THEME_BROWSER_EXECUTABLE` to its executable path. The dependency check
+fails explicitly if Chromium cannot launch. For a deliberately browserless
+verification:
+
+```elvish
+mise run theme-verify --skip-browser
+```
+
+The same option works with `theme-update` and `blowfish-upgrade`. All other
+verification checks still run; uv still resolves the Python dependencies.
 
 ## Upgrade inventory and report
 
@@ -58,7 +63,7 @@ remove any stale explicit registry entry before running verification again.
 You can also inspect the current pinned inventory offline without fetching tags:
 
 ```elvish
-python3 scripts/theme_update.py inventory
+mise exec -- python3 scripts/theme_update.py inventory
 ```
 
 ## Verification
@@ -98,7 +103,8 @@ The separate publishing and AI tooling test suites are not part of this check.
 
 Use **Actions > Verify Blowfish and Hugo > Run workflow** to run the same
 verification on a selected branch/ref in a read-only GitHub Actions job, with
-all dependencies installed. The workflow must be present on the default
+all dependencies managed by the same mise tasks (plus Chromium OS libraries
+via `theme-browser-deps` on the Ubuntu runner). The workflow must be present on the default
 branch before GitHub exposes its manual-run UI. It verifies the selected
 pins without updating them, committing, opening a PR, or deploying.
 
@@ -109,7 +115,7 @@ correctly, especially in real-device Safari/Firefox. Commit the theme pointer,
 version pins, and any override changes together. `blowfish-upgrade` remains
 an alias for the update workflow. The old `update-hugo.elv` delegates to it.
 
-Offline upgrade logic tests: `python3 -m unittest scripts/tests/test_theme_update.py`.
+Offline upgrade logic tests: `mise exec -- python3 -m unittest scripts/tests/test_theme_update.py`.
 
 ## JSON Resume module updates
 

@@ -17,18 +17,11 @@ jobs:
           submodules: recursive
           persist-credentials: false
 
-      - name: Install repository-pinned Hugo and Go
+      - name: Install repository-pinned Hugo, Go, Python and uv
         uses: jdx/mise-action@v3
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-
-      - name: Install browser smoke-test dependencies
-        run: |
-          python3 -m pip install -r scripts/theme-verification-requirements.txt
-          python3 -m playwright install --with-deps chromium
+      - name: Install Chromium system libraries
+        run: mise run theme-browser-deps
 
       - name: Verify theme overrides, builds and regression tests
         run: mise run theme-verify

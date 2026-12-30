@@ -92,8 +92,8 @@ def browser_check():
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as exc:
-        raise SystemExit("Install Playwright: python3 -m pip install -r "
-                         "scripts/theme-verification-requirements.txt") from exc
+        raise SystemExit("Run mise run theme-verify to supply the isolated "
+                         "Playwright environment.") from exc
     with sync_playwright() as playwright:
         with launch_browser(playwright):
             pass

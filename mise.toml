@@ -1,6 +1,8 @@
 [tools]
 hugo-extended = "0.167.0"
 go = "1.25"
+python = "3.12"
+uv = "0.13.15"
 
 [tasks.serve]
 description = "Build and serve the site locally"
@@ -10,21 +12,22 @@ run = "HUGO_PARAMS_DEPLOYMENTBANNER=local HUGO_PARAMS_SHOWBUILDTIMESTAMP=true hu
 description = "Build and serve the site locally"
 run = "HUGO_PARAMS_DEPLOYMENTBANNER=local HUGO_PARAMS_SHOWBUILDTIMESTAMP=true hugo serve -D -F --navigateToChanged"
 
-[tasks.blowfish-upgrade]
-description = "Update stable Blowfish and supported Hugo, with override review"
-run = "python3 scripts/theme_update.py update"
-
 [tasks.theme-check]
 description = "Check stable Blowfish, supported Hugo, and deployment pins"
 run = "python3 scripts/theme_update.py check"
 
 [tasks.theme-update]
-description = "Update theme and Hugo pins, report overrides, and build"
-run = "python3 scripts/theme_update.py update"
+description = "Update theme and Hugo pins, report overrides, and verify"
+alias = "blowfish-upgrade"
+run = 'uv run --no-project --isolated --no-python-downloads --python "$(mise which python)" --with-requirements scripts/theme-verification-requirements.txt python scripts/theme_update.py update'
 
 [tasks.theme-verify]
-description = "Verify version pins and build with the pinned Hugo"
-run = "python3 scripts/theme_update.py verify"
+description = "Verify version pins, builds, and regression tests"
+run = 'uv run --no-project --isolated --no-python-downloads --python "$(mise which python)" --with-requirements scripts/theme-verification-requirements.txt python scripts/theme_update.py verify'
+
+[tasks.theme-browser-deps]
+description = "Install Chromium OS libraries on Debian/Ubuntu CI runners"
+run = 'uv run --no-project --isolated --no-python-downloads --python "$(mise which python)" --with-requirements scripts/theme-verification-requirements.txt python -m playwright install-deps chromium'
 
 [tasks.jsonresume-update]
 description = "Update the JSON Resume module pin and show dependency changes"

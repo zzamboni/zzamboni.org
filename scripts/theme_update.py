@@ -108,6 +108,11 @@ def verify(skip_browser=False):
     # Fail early, rather than silently skipping tests for missing dependencies.
     checked("node", "--version")
     if not skip_browser:
+        # The Python dependency is supplied by the mise/uv task. Playwright
+        # reuses its cached Chromium, downloading it only when needed.
+        # Do not install OS packages on the user's machine.
+        if not os.environ.get("THEME_BROWSER_EXECUTABLE"):
+            checked(sys.executable, "-m", "playwright", "install", "chromium")
         checked(sys.executable, "scripts/theme_smoke.py", "--check-browser")
     else:
         print("Browser smoke tests explicitly skipped (--skip-browser).", flush=True)

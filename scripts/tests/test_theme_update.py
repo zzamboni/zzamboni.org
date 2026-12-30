@@ -147,7 +147,7 @@ class InventoryTests(unittest.TestCase):
 
 
 class VerificationTests(unittest.TestCase):
-    def test_verify_runs_both_builds_and_tests_even_without_browser(self):
+    def verification_calls(self, skip_browser=False, executable=None):
         import os
         with tempfile.TemporaryDirectory() as temp, \
                 patch.multiple(workflow, pin=lambda: "0.167.0",
@@ -159,8 +159,15 @@ class VerificationTests(unittest.TestCase):
                 patch.object(workflow.tempfile, "mkdtemp", return_value=temp), \
                 patch.dict(os.environ, {"HUGO_PARAMS_DEPLOYMENTBANNER": "local"}), \
                 patch("builtins.print"):
-            workflow.verify(skip_browser=True)
-        builds = [call for call in checked.call_args_list if "--destination" in call.args]
+            os.environ.pop("THEME_BROWSER_EXECUTABLE", None)
+            if executable:
+                os.environ["THEME_BROWSER_EXECUTABLE"] = executable
+            workflow.verify(skip_browser=skip_browser)
+        return checked.call_args_list
+
+    def test_verify_runs_both_builds_and_tests_even_without_browser(self):
+        calls = self.verification_calls(skip_browser=True)
+        builds = [call for call in calls if "--destination" in call.args]
         self.assertEqual(len(builds), 2)
         self.assertIn("--buildDrafts=false", builds[0].args)
         self.assertIn("--buildFuture=false", builds[0].args)
@@ -168,8 +175,20 @@ class VerificationTests(unittest.TestCase):
         self.assertIn("--buildDrafts", builds[1].args)
         self.assertIn("--buildFuture", builds[1].args)
         self.assertEqual(builds[1].kwargs["env"]["HUGO_PARAMS_DEPLOYMENTBANNER"], "staging-draft")
-        calls = [c.args for c in checked.call_args_list]
+        calls = [c.args for c in calls]
         self.assertTrue(any("unittest" in c and "scripts/tests/test_series.py" in c for c in calls))
         self.assertTrue(any("scripts/tests/photo-lightbox.test.mjs" in c for c in calls))
         self.assertIn("--skip-browser", calls[-1])
         self.assertFalse(any("--check-browser" in c for c in calls))
+        self.assertFalse(any("playwright" in c for c in calls))
+
+    def test_verify_installs_chromium_before_browser_check(self):
+        calls = [c.args for c in self.verification_calls()]
+        install = (workflow.sys.executable, "-m", "playwright", "install", "chromium")
+        check = (workflow.sys.executable, "scripts/theme_smoke.py", "--check-browser")
+        self.assertLess(calls.index(install), calls.index(check))
+
+    def test_verify_respects_existing_browser_executable(self):
+        calls = [c.args for c in self.verification_calls(executable="/custom/chromium")]
+        self.assertFalse(any("playwright" in c for c in calls))
+        self.assertIn((workflow.sys.executable, "scripts/theme_smoke.py", "--check-browser"), calls)
