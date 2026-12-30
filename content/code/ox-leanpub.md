@@ -1,9 +1,9 @@
 +++
 title = "ox-leanpub"
 author = ["Diego Zamboni"]
+summary = "A Leanpub book exporter for Org mode. Allows writing the book entirely in Org mode, and generates the Leanpub manuscript. I use this package to publish my books."
 date = 2020-12-09T21:10:00+01:00
 draft = false
-summary = "A Leanpub book exporter for Org mode. Allows writing the book entirely in Org mode, and generates the Leanpub manuscript. I use this package to publish my books."
 creator = "Emacs (Org mode + ox-hugo)"
 weight = 3
 showReadingTime = false
@@ -15,7 +15,7 @@ sharingLinks = false
 externalURL = "https://github.com/zzamboni/ox-leanpub"
 +++
 
-{{< leanpubbook book="emacs-org-leanpub" style="float:right" height="380" >}}
+{{< leanpubbook book="emacs-org-leanpub" layout="right" >}}
 
 A [Leanpub](https://leanpub.com/) book exporter for Org mode. Allows writing the book entirely in Org mode, and generates the Leanpub manuscript. I use this package to publish [my books](https://leanpub.com/u/zzamboni).
 

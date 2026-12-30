@@ -1,9 +1,9 @@
 +++
 title = "Learning Hammerspoon"
 author = ["Diego Zamboni"]
+summary = "Automate all the things! From window manipulation to automated system settings depending on your current location, Hammerspoon makes it possible."
 date = 2018-10-16T20:54:00+02:00
 draft = false
-summary = "Automate all the things! From window manipulation to automated system settings depending on your current location, Hammerspoon makes it possible."
 creator = "Emacs (Org mode + ox-hugo)"
 weight = 30
 showReadingTime = false
@@ -19,7 +19,7 @@ series_order = 5
 series_supplement = true
 +++
 
-{{< leanpubbook book="learning-hammerspoon" style="float:right" >}}
+{{< leanpubbook book="learning-hammerspoon"  >}}
 
 **Automate all the things!** From window manipulation to automated system settings depending on your current location, [Hammerspoon](http://www.hammerspoon.org/) makes it possible.
 

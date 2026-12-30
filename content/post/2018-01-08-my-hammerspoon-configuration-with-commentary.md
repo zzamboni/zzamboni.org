@@ -19,9 +19,9 @@ This configuration is for the original Lua-based Hammerspoon (v1). It cannot be 
 Unfortunately I don't use macOS at the moment, so I'm not actively using Hammerspoon, therefore this configuration is currently unmaintained. This may change if I get a new Mac in the future.
 {{< /note >}}
 
-{{< leanpubbook book="lit-config" style="float:right" >}}
+{{< leanpubbook book="lit-config" layout="right" >}}
 
-{{< leanpubbook book="learning-hammerspoon" style="float:right" >}}
+{{< leanpubbook book="learning-hammerspoon" layout="right" >}}
 
 In my ongoing series of [Literate Config Files]({{< relref "literate-config-files" >}}), I present to you my [Hammerspoon](http://www.hammerspoon.org/) configuration file. You can see the generated file at <https://github.com/zzamboni/dot-hammerspoon/blob/master/init.lua>. As usual, this is just a snapshot at the time shown above, you can see the current version of my configuration [in GitHub](https://github.com/zzamboni/dot-hammerspoon/blob/master/init.org).
 

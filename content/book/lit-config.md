@@ -1,9 +1,9 @@
 +++
 title = "Literate Config"
 author = ["Diego Zamboni"]
+summary = "Learn about Literate Configuration and become a master of readable, maintainable and scalable configuration files!"
 date = 2020-02-29T22:56:00+01:00
 draft = false
-summary = "Learn about Literate Configuration and become a master of readable, maintainable and scalable configuration files!"
 creator = "Emacs (Org mode + ox-hugo)"
 weight = 40
 showReadingTime = false
@@ -19,7 +19,7 @@ series_order = 5
 series_supplement = true
 +++
 
-{{< leanpubbook book="lit-config" style="float:right" >}}
+{{< leanpubbook book="lit-config"  >}}
 
 Learn about Literate Configuration and become a master of readable, maintainable and scalable configuration files!
 

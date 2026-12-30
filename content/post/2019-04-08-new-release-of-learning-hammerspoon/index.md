@@ -17,7 +17,7 @@ featureimage = "img/learning-hs-cover.jpg"
 This book release covered the original Lua-based Hammerspoon (v1), not Hammerspoon 2. See the [Hammerspoon 2 migration guide](https://www.hammerspoon.org/2/latest/js/migration-guide.html).
 {{< /note >}}
 
-{{< leanpubbook book="learning-hammerspoon" style="float:right" >}}
+{{< leanpubbook book="learning-hammerspoon" layout="right" >}}
 
 I am happy to announce the third release of my book _[Learning Hammerspoon](https://leanpub.com/learning-hammerspoon)_, which includes the following changes:
 

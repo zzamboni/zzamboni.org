@@ -11,7 +11,7 @@ creator = "Emacs (Org mode + ox-hugo)"
 featureimage = "img/literate-config-cover.jpg"
 +++
 
-{{< leanpubbook book="lit-config" style="float:right" >}}
+{{< leanpubbook book="lit-config" layout="right" >}}
 
 I am happy to announce the new release of my new book "Literate Config", devoted to the use of [Literate Programming](https://en.wikipedia.org/wiki/Literate_programming) for writing and documenting configuration files with Emacs and org-mode.
 

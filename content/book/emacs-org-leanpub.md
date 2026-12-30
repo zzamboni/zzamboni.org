@@ -1,9 +1,9 @@
 +++
 title = "Publishing with Emacs, Org-mode and Leanpub"
 author = ["Diego Zamboni"]
+summary = "Learn the workflow and tools to easily self-publish books using Emacs, GitHub and Leanpub."
 date = 2020-06-20T21:12:00+02:00
 draft = false
-summary = "Learn the workflow and tools to easily self-publish books using Emacs, GitHub and Leanpub."
 creator = "Emacs (Org mode + ox-hugo)"
 weight = 50
 showReadingTime = false
@@ -16,7 +16,7 @@ externalURL = "https://leanpub.com/emacs-org-leanpub"
 featureimage = "img/emacs-org-leanpub-cover.png"
 +++
 
-{{< leanpubbook book="emacs-org-leanpub" style="float:right" height="380" >}}
+{{< leanpubbook book="emacs-org-leanpub"  >}}
 
 Learn the workflow and tools to easily self-publish books using Emacs, GitHub and Leanpub.
 

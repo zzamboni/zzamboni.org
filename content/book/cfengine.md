@@ -1,9 +1,9 @@
 +++
 title = "Learning CFEngine"
 author = ["Diego Zamboni"]
+summary = "The best book for learning CFEngine!"
 date = 2018-03-25T21:05:00+02:00
 draft = false
-summary = "The best book for learning CFEngine!"
 creator = "Emacs (Org mode + ox-hugo)"
 weight = 20
 showReadingTime = false
@@ -16,7 +16,7 @@ externalURL = "http://cf-learn.info/"
 featureimage = "img/learning-cfengine3-cover.png"
 +++
 
-{{< leanpubbook book="learning-cfengine" style="float:right" height=340 >}}
+{{< leanpubbook book="learning-cfengine"  >}}
 
 The best book for learning [CFEngine](http://cfengine.com/)!
 

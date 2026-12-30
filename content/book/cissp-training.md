@@ -1,9 +1,9 @@
 +++
 title = "Course: CISSP Training"
 author = ["Diego Zamboni"]
+summary = "Prepare for passing the CISSP certification exam!"
 date = 2021-01-21T00:16:00+01:00
 draft = false
-summary = "Prepare for passing the CISSP certification exam!"
 creator = "Emacs (Org mode + ox-hugo)"
 weight = 60
 showReadingTime = false
@@ -15,7 +15,7 @@ sharingLinks = false
 featureimage = "img/cissp-training-cover.jpg"
 +++
 
-{{< leanpubbook book="c/leanpub/cissp-training" style="float:right" height="250" >}}
+{{< leanpubbook book="c/leanpub/cissp-training"  >}}
 
 Prepare for passing the CISSP certification exam!
 

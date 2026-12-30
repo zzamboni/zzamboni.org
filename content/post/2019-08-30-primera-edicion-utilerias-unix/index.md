@@ -13,7 +13,7 @@ creator = "Emacs (Org mode + ox-hugo)"
 featureimage = "img/utilerias-cover.jpg"
 +++
 
-{{< leanpubbook book="utilerias-unix" style="float:right" >}}
+{{< leanpubbook book="utilerias-unix" layout="right" >}}
 
 _(I usually write in English, but this new book  is  in  Spanish, so the announcement is also in Spanish. An English version of this book is in the works)_
 

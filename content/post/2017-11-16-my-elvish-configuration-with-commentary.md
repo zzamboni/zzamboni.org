@@ -13,7 +13,7 @@ series_order = 1
 showDateUpdated = true
 +++
 
-{{< leanpubbook book="lit-config" style="float:right" >}}
+{{< leanpubbook book="lit-config" layout="right" >}}
 
 In this blog post I will walk you through my current [Elvish](http://elvish.io) configuration file, with running commentary about the different sections.
 
