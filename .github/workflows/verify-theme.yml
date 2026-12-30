@@ -1,0 +1,34 @@
+name: Verify Blowfish and Hugo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out selected ref and pinned theme
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install repository-pinned Hugo and Go
+        uses: jdx/mise-action@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install browser smoke-test dependencies
+        run: |
+          python3 -m pip install -r scripts/theme-verification-requirements.txt
+          python3 -m playwright install --with-deps chromium
+
+      - name: Verify theme overrides, builds and regression tests
+        run: mise run theme-verify

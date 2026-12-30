@@ -34,3 +34,142 @@ class VersionTests(unittest.TestCase):
             self.assertIn('TZ = "CET"', n)
             self.assertEqual(n.count('"0.166.0"'), 2)
             self.assertIn("0.164.0", mise.read_text())
+
+
+class InventoryTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.theme = self.root / "theme"
+        self.theme.mkdir()
+        self.registry = self.root / "registry.toml"
+        self.registry.write_text('overrides = []\n')
+        self.patch = patch.multiple(workflow, ROOT=self.root, THEME=self.theme,
+                                    REGISTRY=self.registry)
+        self.patch.start()
+        self.addCleanup(self.patch.stop)
+        self.git("init", "-q")
+        self.git("config", "user.name", "Test")
+        self.git("config", "user.email", "test@example.org")
+        self.git("config", "commit.gpgsign", "false")
+        hooks = self.root / "empty-hooks"
+        hooks.mkdir()
+        self.git("config", "core.hooksPath", str(hooks))
+        for file, value in {
+            "layouts/figure.html": "old",
+            "assets/js/mermaid.js": "old",
+            "assets/css/removed.css": "old",
+            "static/favicon.ico": "old",
+            "i18n/en.yaml": "old",
+            "README.md": "old",
+        }.items():
+            self.put(self.theme, file, value)
+            self.put(self.root, file, "site")
+        self.old = self.commit("old")
+        self.put(self.theme, "layouts/figure.html", "new")
+        self.put(self.theme, "assets/js/mermaid.js", "new")
+        (self.theme / "assets/css/removed.css").unlink()
+        self.put(self.theme, "layouts/new.html", "new")
+        self.put(self.root, "layouts/new.html", "site")
+        self.new = self.commit("new")
+
+    def put(self, root, path, data):
+        target = root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(data)
+
+    def git(self, *args):
+        return workflow.run("git", *args, cwd=self.theme)
+
+    def commit(self, message):
+        self.git("add", "-A")
+        self.git("commit", "-qm", message)
+        return self.git("rev-parse", "HEAD")
+
+    def register(self, local, upstream, reason="specific reason"):
+        with self.registry.open("a") as config:
+            config.write(f'\n[[overrides]]\nlocal="{local}"\nupstream="{upstream}"\nreason="{reason}"\n')
+
+    def test_matches_at_both_refs_and_specific_reason(self):
+        self.registry.write_text("")
+        self.register("assets/js/mermaid.js", "assets/js/mermaid.js")
+        self.register("layouts/new.html", "README.md")
+        entries, old, new = workflow.inventory(self.old, self.new)
+        self.assertEqual(entries[("assets/js/mermaid.js", "assets/js/mermaid.js")], "specific reason")
+        self.assertEqual(entries[("i18n/en.yaml", "i18n/en.yaml")], "Merge overlay")
+        self.assertIn(("static/favicon.ico", "static/favicon.ico"), entries)
+        self.assertIn(("assets/css/removed.css", "assets/css/removed.css"), entries)
+        self.assertIn(("layouts/new.html", "layouts/new.html"), entries)
+        self.assertIn(("layouts/new.html", "README.md"), entries)
+        self.assertNotIn(("README.md", "README.md"), entries)
+        self.assertNotIn("layouts/new.html", old)
+        self.assertNotIn("assets/css/removed.css", new)
+
+    def test_report_prioritizes_changes_and_keeps_diffs(self):
+        import shutil
+        with patch("builtins.print"):
+            output = workflow.report(self.old, self.new)
+        self.addCleanup(shutil.rmtree, output)
+        text = (output / "README.txt").read_text()
+        self.assertIn("4 upstream files need review", text)
+        self.assertIn("CHANGED: assets/js/mermaid.js <- assets/js/mermaid.js", text)
+        self.assertIn("ADDED: layouts/new.html", text)
+        self.assertIn("REMOVED: assets/css/removed.css", text)
+        self.assertLess(text.index("REVIEW REQUIRED"), text.index("UNCHANGED"))
+        self.assertIn("+new", (output / "diffs/assets/js/mermaid.js.diff").read_text())
+        self.assertIn("D\tassets/css/removed.css", (output / "upstream-changes.txt").read_text())
+        self.assertTrue((output / "all-layouts.diff").is_file())
+        self.assertTrue((output / "configuration.diff").is_file())
+
+    def test_invalid_registry_entries_fail(self):
+        for local, upstream, reason, error in (
+            ("missing.html", "layouts/figure.html", "reason", "Missing local"),
+            ("layouts/figure.html", "missing.html", "reason", "Upstream registry path"),
+            ("../escape.html", "layouts/figure.html", "reason", "Invalid registry path"),
+            ("layouts/figure.html", "layouts/figure.html", "", "Missing reason"),
+        ):
+            with self.subTest(local=local, upstream=upstream, reason=reason):
+                self.registry.write_text("")
+                self.register(local, upstream, reason)
+                with self.assertRaisesRegex(ValueError, error):
+                    workflow.inventory(self.old, self.new)
+
+    def test_duplicates_fail_but_removed_dependencies_are_reportable(self):
+        self.registry.write_text("")
+        self.register("assets/css/removed.css", "assets/css/removed.css")
+        workflow.inventory(self.old, self.new)
+        with self.assertRaisesRegex(ValueError, "Upstream registry path"):
+            workflow.inventory(self.new, self.new)
+        self.register("assets/css/removed.css", "assets/css/removed.css")
+        with self.assertRaisesRegex(ValueError, "Duplicate registry entry"):
+            workflow.inventory(self.old, self.new)
+
+
+class VerificationTests(unittest.TestCase):
+    def test_verify_runs_both_builds_and_tests_even_without_browser(self):
+        import os
+        with tempfile.TemporaryDirectory() as temp, \
+                patch.multiple(workflow, pin=lambda: "0.167.0",
+                               bounds=lambda: ((0, 166, 0), (0, 168, 0)),
+                               synced_texts=lambda _: ("", workflow.NETLIFY.read_text())), \
+                patch.object(workflow, "inventory"), \
+                patch.object(workflow, "run", return_value="hugo v0.167.0+extended"), \
+                patch.object(workflow, "checked") as checked, \
+                patch.object(workflow.tempfile, "mkdtemp", return_value=temp), \
+                patch.dict(os.environ, {"HUGO_PARAMS_DEPLOYMENTBANNER": "local"}), \
+                patch("builtins.print"):
+            workflow.verify(skip_browser=True)
+        builds = [call for call in checked.call_args_list if "--destination" in call.args]
+        self.assertEqual(len(builds), 2)
+        self.assertIn("--buildDrafts=false", builds[0].args)
+        self.assertIn("--buildFuture=false", builds[0].args)
+        self.assertNotIn("HUGO_PARAMS_DEPLOYMENTBANNER", builds[0].kwargs["env"])
+        self.assertIn("--buildDrafts", builds[1].args)
+        self.assertIn("--buildFuture", builds[1].args)
+        self.assertEqual(builds[1].kwargs["env"]["HUGO_PARAMS_DEPLOYMENTBANNER"], "staging-draft")
+        calls = [c.args for c in checked.call_args_list]
+        self.assertTrue(any("unittest" in c and "scripts/tests/test_series.py" in c for c in calls))
+        self.assertTrue(any("scripts/tests/photo-lightbox.test.mjs" in c for c in calls))
+        self.assertIn("--skip-browser", calls[-1])
+        self.assertFalse(any("--check-browser" in c for c in calls))

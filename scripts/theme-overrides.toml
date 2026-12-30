@@ -1,5 +1,5 @@
-# Matching paths under layouts/ are detected automatically. List indirect
-# dependencies here so changes to their upstream templates also get reviewed.
+# Matching layouts, assets, static files, translations and data are detected
+# automatically. List indirect dependencies and specific override reasons here.
 [[overrides]]
 local = "layouts/shortcodes/profile.html"
 upstream = "layouts/partials/home/profile.html"
@@ -84,3 +84,68 @@ reason = "Strengthen the fade overlay over article hero images without changing 
 local = "layouts/partials/_funcs/get-page-images.html"
 upstream = "layouts/partials/functions/feature-image.html"
 reason = "Hugo's social-image resolver follows Blowfish's existing featureimage parameter."
+
+[[overrides]]
+local = "layouts/post/list.html"
+upstream = "layouts/_default/list.html"
+reason = "Blog-only list filters photos before pagination and includes the archive link."
+
+[[overrides]]
+local = "layouts/series/terms.html"
+upstream = "layouts/_default/terms.html"
+reason = "Series index uses a custom card grid instead of the generic taxonomy terms layout."
+
+[[overrides]]
+local = "layouts/series/terms.html"
+upstream = "layouts/partials/article-link/card.html"
+reason = "Series index renders the theme's article card for each series term."
+
+[[overrides]]
+local = "assets/js/mermaid.js"
+upstream = "assets/js/mermaid.js"
+reason = "Use the Blowfish color scheme for dark-mode Mermaid diagrams."
+
+[[overrides]]
+local = "assets/js/mermaid-links.js"
+upstream = "assets/lib/mermaid/mermaid.min.js"
+reason = "Expose diagram links after Mermaid renders, including appearance changes."
+
+[[overrides]]
+local = "layouts/partials/extend-head-uncached.html"
+upstream = "layouts/partials/head.html"
+reason = "Uncached page-specific extension hook loads gallery, Mermaid link and topic-directory assets."
+
+[[overrides]]
+local = "layouts/partials/extend-head-uncached.html"
+upstream = "layouts/partials/vendor.html"
+reason = "Reuse the theme's conditional gallery and Mermaid asset loading without duplicate gallery scripts."
+
+[[overrides]]
+local = "layouts/partials/extend-head-uncached.html"
+upstream = "assets/css/components/gallery.css"
+reason = "Reuse theme gallery layout for photo posts."
+
+[[overrides]]
+local = "layouts/partials/extend-head-uncached.html"
+upstream = "assets/js/shortcodes/gallery.js"
+reason = "Reuse the theme's gallery initializer for photo posts."
+
+[[overrides]]
+local = "layouts/partials/extend-head-uncached.html"
+upstream = "assets/lib/packery/packery.pkgd.min.js"
+reason = "Photo galleries reuse the theme's Packery dependency."
+
+[[overrides]]
+local = "assets/js/photo-lightbox.js"
+upstream = "assets/lib/zoom/zoom.min.umd.js"
+reason = "Detach the theme's medium-zoom listener before using GLightbox for article figures."
+
+[[overrides]]
+local = "assets/css/custom.css"
+upstream = "layouts/partials/article-link/simple.html"
+reason = "Linkblog, homepage and mobile list CSS relies on the theme article-link markup."
+
+[[overrides]]
+local = "layouts/partials/extend-article-link.html"
+upstream = "layouts/partials/article-link/_shortcode.html"
+reason = "The article-link shortcode can also invoke the site's listing hook."

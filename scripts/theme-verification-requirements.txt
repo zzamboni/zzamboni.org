@@ -1,0 +1,2 @@
+# Browser smoke tests only; the rest of theme verification uses the stdlib.
+playwright==1.62.0
