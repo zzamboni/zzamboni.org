@@ -3,23 +3,25 @@ title = "My Hammerspoon Configuration, With Commentary"
 author = ["Diego Zamboni"]
 summary = "In my ongoing series of literate config files, I present to you my Hammerspoon configuration file."
 date = 2018-01-08T13:31:00+01:00
+lastmod = 2023-12-14
 tags = ["config", "literateprogramming", "literateconfig", "howto", "hammerspoon"]
 draft = false
 creator = "Emacs (Org mode + ox-hugo)"
 featureimage = "img/hammerspoon.jpg"
 series = ["Literate Config Files"]
 series_order = 3
+showDateUpdated = true
 +++
 
 {{< note title="Compatibility" >}}
 This configuration is for the original Lua-based Hammerspoon (v1). It cannot be loaded directly into Hammerspoon 2, which uses JavaScript. See the [Hammerspoon 2 migration guide](https://www.hammerspoon.org/2/latest/js/migration-guide.html).
+
+Unfortunately I don't use macOS at the moment, so I'm not actively using Hammerspoon, therefore this configuration is currently unmaintained. This may change if I get a new Mac in the future.
 {{< /note >}}
 
 {{< leanpubbook book="lit-config" style="float:right" >}}
 
 {{< leanpubbook book="learning-hammerspoon" style="float:right" >}}
-
-Last update: **December 14, 2023**
 
 In my ongoing series of [Literate Config Files]({{< relref "literate-config-files" >}}), I present to you my [Hammerspoon](http://www.hammerspoon.org/) configuration file. You can see the generated file at <https://github.com/zzamboni/dot-hammerspoon/blob/master/init.lua>. As usual, this is just a snapshot at the time shown above, you can see the current version of my configuration [in GitHub](https://github.com/zzamboni/dot-hammerspoon/blob/master/init.org).
 

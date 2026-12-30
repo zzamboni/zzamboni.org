@@ -3,17 +3,17 @@ title = "My Doom Emacs configuration, with commentary"
 author = ["Diego Zamboni"]
 summary = "I switched from my hand-crafted Emacs config to Doom Emacs some time ago, and I am very happy with it. This is my full, working Doom Emacs config in literate form."
 date = 2020-10-19T09:07:00+02:00
+lastmod = 2026-12-23
 tags = ["config", "literateprogramming", "literateconfig", "howto", "emacs", "doom"]
 draft = false
 creator = "Emacs (Org mode + ox-hugo)"
 featureimage = "img/doom-emacs-color.jpg"
 series = ["Literate Config Files"]
 series_order = 4
+showDateUpdated = true
 +++
 
 {{< leanpubbook book="lit-config" style="float:right" >}}
-
-Last update: **December 23, 2026**
 
 In my ongoing series of [literate config files](/tags/literateconfig/), I am now posting my [Doom Emacs](https://github.com/hlissner/doom-emacs/) config. I switched to Doom from my [hand-crafted Emacs config](/post/my-emacs-configuration-with-commentary/) some time ago, and I have been really enjoying it. Hope you find it useful!
 
@@ -1675,8 +1675,8 @@ I use these helpers in Org macros to format Hammerspoon API links, keyboard sequ
 This helper provides the last commit date of the given file, used by the `{{{updatetime(...)}}}` macro in my `zzamboni.org` file.
 
 ```emacs-lisp
-(defun zz/org-git-file-update-time (file)
-  "Return the last Git commit date of FILE as a formatted string."
+(defun zz/org-git-file-update-time (file &optional date-format)
+  "Return the last Git commit date of FILE."
   (let* ((file (file-truename (expand-file-name file)))
          (default-directory (file-name-directory file))
          (timestamp (car (process-lines
@@ -1685,8 +1685,28 @@ This helper provides the last commit date of the given file, used by the `{{{upd
                           (file-name-nondirectory file)))))
     (unless timestamp
       (user-error "No Git commit found for %s" file))
-    (format-time-string "%B %e, %Y"
+    (format-time-string (or date-format "%B %e, %Y")
                         (seconds-to-time (string-to-number timestamp)))))
+```
+
+I use the `{{{updatetime()}}}` macro in the frontmatter metadata of my literate-configuration blog posts. Unfortunately, Org does not expand macros in property drawers by default. For this, I add the following filter function.
+
+```emacs-lisp
+(defun zz/org-hugo-expand-lastmod (info backend)
+  "Resolve updatetime expressions in Hugo's lastmod metadata."
+  (when (eq backend 'hugo)
+    (let ((value (plist-get info :hugo-lastmod)))
+      (when (and (stringp value)
+                 (string-match
+                  "\\`{{{updatetime(\\(.+\\))}}}\\'" value))
+        (setq info
+              (plist-put info :hugo-lastmod
+                         (zz/org-git-file-update-time
+                          (match-string 1 value) "%Y-%m-%d"))))))
+  info)
+
+(add-hook 'org-export-filter-options-functions
+          #'zz/org-hugo-expand-lastmod)
 ```
 
 

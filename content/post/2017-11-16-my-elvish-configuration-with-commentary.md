@@ -3,17 +3,17 @@ title = "My Elvish Configuration With Commentary"
 author = ["Diego Zamboni"]
 summary = "In this blog post I will walk you through my current Elvish configuration file, with running commentary about the different sections."
 date = 2017-11-16T20:21:00+01:00
+lastmod = 2026-11-06
 tags = ["config", "literateprogramming", "literateconfig", "howto", "elvish"]
 draft = false
 creator = "Emacs (Org mode + ox-hugo)"
 featureimage = "img/elvish-logo.svg"
 series = ["Literate Config Files"]
 series_order = 1
+showDateUpdated = true
 +++
 
 {{< leanpubbook book="lit-config" style="float:right" >}}
-
-Last update: **November  6, 2026**
 
 In this blog post I will walk you through my current [Elvish](http://elvish.io) configuration file, with running commentary about the different sections.
 

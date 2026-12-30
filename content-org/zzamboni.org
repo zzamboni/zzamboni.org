@@ -590,6 +590,8 @@ CLOSED: [2020-10-19 Mon 09:07]
 :export_file_name: index
 :export_hugo_custom_front_matter: :featureimage img/doom-emacs-color.jpg 
 :export_hugo_custom_front_matter+: :series '("Literate Config Files")' :series_order 4
+:export_hugo_custom_front_matter+: :showDateUpdated true
+:export_hugo_lastmod: {{{updatetime(~/.doom.d/doom.org)}}}
 :CUSTOM_ID: my-doom-emacs-configuration--with-commentary
 :END:
 #+begin_description
@@ -597,8 +599,6 @@ I switched from my hand-crafted Emacs config to Doom Emacs some time ago, and I 
 #+end_description
 
 {{{leanpubbook(lit-config,style="float:right")}}}
-
-Last update: *{{{updatetime(~/.doom.d/doom.org)}}}*
 
 In my ongoing series of [[/tags/literateconfig/][literate config files]], I am now posting my [[https://github.com/hlissner/doom-emacs/][Doom Emacs]] config. I switched to Doom from my [[/post/my-emacs-configuration-with-commentary/][hand-crafted Emacs config]] some time ago, and I have been really enjoying it. Hope you find it useful!
 
@@ -615,14 +615,18 @@ CLOSED: [2017-12-17 Sun 20:14]
 :export_file_name: index
 :export_hugo_custom_front_matter: :featureimage img/emacs-logo.svg
 :export_hugo_custom_front_matter+: :series '("Literate Config Files")' :series_order 2
+:export_hugo_custom_front_matter+: :showDateUpdated true
+:export_hugo_lastmod: {{{updatetime(~/.emacs.d.mine/init.org)}}}
 :END:
 #+begin_description
 I have enjoyed slowly converting my configuration files to literate programming style using org-mode in Emacs. It's now the turn of my Emacs configuration file.
 #+end_description
 
-{{{leanpubbook(lit-config,style="float:right")}}}
+#+begin_warning
+I no longer maintain this configuration since I started using Doom Emacs. I keep it as reference only, but it's outdated and probably even broken. For my active Emacs configuration please see [[#my-doom-emacs-configuration--with-commentary][My Doom Emacs configuration, with commentary]].
+#+end_warning
 
-Last update: *{{{updatetime(~/.emacs.d.mine/init.org)}}}*
+{{{leanpubbook(lit-config,style="float:right")}}}
 
 I have enjoyed slowly converting my configuration files to [[http://www.howardism.org/Technical/Emacs/literate-programming-tutorial.html][literate programming]] style style using org-mode in Emacs. I previously posted my [[#my-elvish-configuration-with-commentary][My Elvish Configuration With Commentary]], and now it's the turn of my Emacs configuration file. The text below is included directly from my [[https://github.com/zzamboni/dot_emacs/blob/master/init.org][init.org]] file. Please note that the text below is a snapshot as the file stands as of the date shown above, but it is always evolving. See the [[https://github.com/zzamboni/dot_emacs/blob/master/init.org][init.org file in GitHub]] for my current, live configuration, and the generated file at [[https://github.com/zzamboni/dot_emacs/blob/master/init.el][init.el]].
 
@@ -636,6 +640,8 @@ CLOSED: [2018-01-08 Mon 13:31]
 :export_file_name: 2018-01-08-my-hammerspoon-configuration-with-commentary
 :export_hugo_custom_front_matter: :featureimage img/hammerspoon.jpg
 :export_hugo_custom_front_matter+: :series '("Literate Config Files")' :series_order 3
+:export_hugo_custom_front_matter+: :showDateUpdated true
+:export_hugo_lastmod: {{{updatetime(~/.hammerspoon/init.org)}}}
 :CUSTOM_ID: my-hammerspoon-configuration--with-commentary
 :END:
 #+begin_description
@@ -645,12 +651,12 @@ In my ongoing series of literate config files, I present to you my Hammerspoon c
 #+attr_shortcode: :title Compatibility
 #+begin_note
 This configuration is for the original Lua-based Hammerspoon (v1). It cannot be loaded directly into Hammerspoon 2, which uses JavaScript. See the [[https://www.hammerspoon.org/2/latest/js/migration-guide.html][Hammerspoon 2 migration guide]].
+
+Unfortunately I don't use macOS at the moment, so I'm not actively using Hammerspoon, therefore this configuration is currently unmaintained. This may change if I get a new Mac in the future.
 #+end_note
 
 {{{leanpubbook(lit-config,style="float:right")}}}
 {{{leanpubbook(learning-hammerspoon,style="float:right")}}}
-
-Last update: *{{{updatetime(~/.hammerspoon/init.org)}}}*
 
 In my ongoing series of [[#literate-config-files][Literate Config Files]], I present to you my [[http://www.hammerspoon.org/][Hammerspoon]] configuration file. You can see the generated file at [[https://github.com/zzamboni/dot-hammerspoon/blob/master/init.lua]]. As usual, this is just a snapshot at the time shown above, you can see the current version of my configuration [[https://github.com/zzamboni/dot-hammerspoon/blob/master/init.org][in GitHub]].
 
@@ -664,6 +670,8 @@ CLOSED: [2017-11-16 Thu 20:21]
 :export_file_name: 2017-11-16-my-elvish-configuration-with-commentary
 :export_hugo_custom_front_matter: :featureimage img/elvish-logo.svg
 :export_hugo_custom_front_matter+: :series '("Literate Config Files")' :series_order 1
+:export_hugo_custom_front_matter+: :showDateUpdated true
+:export_hugo_lastmod: {{{updatetime(~/.config/elvish/rc.org)}}}
 :CUSTOM_ID: my-elvish-configuration-with-commentary
 :END:
 #+begin_description
@@ -671,8 +679,6 @@ In this blog post I will walk you through my current Elvish configuration file, 
 #+end_description
 
 {{{leanpubbook(lit-config,style="float:right")}}}
-
-Last update: *{{{updatetime(~/.config/elvish/rc.org)}}}*
 
 In this blog post I will walk you through my current [[http://elvish.io][Elvish]] configuration file, with running commentary about the different sections.
 
