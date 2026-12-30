@@ -620,6 +620,14 @@ article > #hero-background.hero-canvas-fade > div:last-child {
   :is(.leanpub-card--right, .leanpub-card--left) .leanpub-card__link--no-cover {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* A book's full summary can be too tall for a narrow floating card. */
+  :is(.leanpub-card--right, .leanpub-card--left) .leanpub-card__description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    overflow: hidden;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

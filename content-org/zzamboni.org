@@ -363,7 +363,8 @@ You can get each book individually, or get them all as a [[https://leanpub.com/b
 **** Learning CFEngine
 :PROPERTIES:
 :export_date: [2018-03-25 Sun 21:05]
-:export_file_name: cfengine
+:export_file_name: learning-cfengine
+:export_hugo_aliases: /book/cfengine/
 :export_hugo_custom_front_matter+: :externalURL http://cf-learn.info/ :featureimage img/learning-cfengine3-cover.png
 :export_hugo_weight: 20
 :END:
@@ -382,13 +383,14 @@ You can buy the book at https://leanpub.com/learning-cfengine or by clicking the
 **** Learning Hammerspoon
 :PROPERTIES:
 :export_date: [2018-10-16 Tue 20:54]
-:export_file_name: hammerspoon
+:export_file_name: learning-hammerspoon
+:export_hugo_aliases: /book/hammerspoon/
 :export_hugo_custom_front_matter+: :externalURL https://leanpub.com/learning-hammerspoon/ :featureimage img/learning-hs-cover.png
 :export_hugo_custom_front_matter+: :series '("Learning Hammerspoon") :series_order 5 :series_supplement true
 :export_hugo_weight: 30
 :END:
 #+begin_description
-Automate all the things! From window manipulation to automated system settings depending on your current location, Hammerspoon makes it possible.
+Automate all the things with Lua-based Hammerspoon (v1), from window manipulation to automated system settings depending on your current location.
 #+end_description
 
 {{{leanpubbook(learning-hammerspoon)}}}
@@ -468,7 +470,7 @@ Check it out, and happy writing!
 Prepare for passing the CISSP certification exam!
 #+end_description
 
-{{{leanpubbook(c/leanpub/cissp-training)}}}
+{{{leanpubbook(c/cissp-training)}}}
 
 Prepare for passing the CISSP certification exam!
 
@@ -5743,7 +5745,7 @@ CLOSED: [2021-01-21 Thu 00:16]
 I am happy to finally reveal a project I've been working on for some time: my new online course "CISSP Training", now available on Leanpub.
 #+end_description
 
-{{{leanpubbook(courses/leanpub/cissp-training,layout="right")}}}
+{{{leanpubbook(c/cissp-training,layout="right")}}}
 
 I am happy to finally reveal a project I've been working on for some time: my new online course [[https://leanpub.com/c/cissp-training][/CISSP Training/]], now available on Leanpub.
 

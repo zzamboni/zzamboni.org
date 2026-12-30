@@ -1,4 +1,5 @@
 """Exercise the native Leanpub shortcode against the existing book metadata."""
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -43,26 +44,22 @@ class LeanpubBookTests(unittest.TestCase):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(text)
 
-            for path in ['layouts/shortcodes/leanpubbook.html', 'data/leanpub.yaml',
-                         'i18n/en.yaml']:
+            for path in ['layouts/shortcodes/leanpubbook.html', 'i18n/en.yaml']:
                 put(path, (ROOT / path).read_text())
             put('hugo.toml', 'baseURL="https://example.org/"\n')
             put('layouts/_default/single.html',
                 '<div id="summary">{{ .Summary | plainify }}</div>{{ .Content }}')
 
-            books = {
-                'learning-cfengine': 'cfengine',
-                'learning-hammerspoon': 'hammerspoon',
-                'lit-config': 'lit-config',
-                'emacs-org-leanpub': 'emacs-org-leanpub',
-                'utilerias-unix': 'utilerias-unix',
-                'c/cissp-training': 'cissp-training',
-            }
+            books = ['learning-cfengine', 'learning-hammerspoon', 'lit-config',
+                     'emacs-org-leanpub', 'utilerias-unix', 'c/cissp-training']
+            metadata = {}
             cases = []
-            for slug, page in books.items():
+            for slug in books:
+                page = Path(slug).name
                 path = f'content/book/{page}.md'
                 frontmatter = (ROOT / path).read_text().split('+++', 2)[1]
                 params = tomllib.loads(frontmatter)
+                metadata[slug] = params
                 # Render a book's own shortcode too: metadata lookup must
                 # never recursively invoke the page's generated summary.
                 put(path, f'+++{frontmatter}+++\n{{{{< leanpubbook book="{slug}" >}}}}')
@@ -74,6 +71,17 @@ class LeanpubBookTests(unittest.TestCase):
                 cases.append((slug, 'style="float:right" height="360"', slug, title,
                               'right', True))
 
+            # A new publication needs only its matching book filename and
+            # front matter, with no registration in a separate data file.
+            put('content/book/future-book.md', '+++\ntitle="Future book"\n'
+                'summary="A newly added publication."\n+++\n'
+                '{{< leanpubbook book="future-book" >}}')
+            metadata['future-book'] = {'summary': 'A newly added publication.'}
+            # A self-referencing book without an explicit summary must not
+            # recurse through .Summary or generate a blurb from its own card.
+            put('content/book/no-summary.md', '+++\ntitle="No summary"\n+++\n'
+                '{{< leanpubbook book="no-summary" >}}\n\nArticle text.')
+
             cases += [
                 ('c/leanpub/cissp-training', 'style="float:right" height=250',
                  'c/cissp-training', 'CISSP Training', 'right', True),
@@ -84,6 +92,8 @@ class LeanpubBookTests(unittest.TestCase):
                  'left', True),
                 ('lit-config', 'style="float:right" layout="block"', 'lit-config',
                  'Literate Config', 'block', True),
+                ('future-book', '', 'future-book', 'Future book', 'block', False),
+                ('no-summary', '', 'no-summary', 'No summary', 'block', False),
                 ('new-book', '', 'new-book', 'New book', 'block', False),
             ]
             for i, (slug, args, *_) in enumerate(cases):
@@ -105,6 +115,13 @@ class LeanpubBookTests(unittest.TestCase):
                     self.assertEqual(card.links[0]['href'], f'https://leanpub.com/{destination}')
                     self.assertIn(f'>{title}<', html)
                     self.assertIn('View on Leanpub', html)
+                    description = re.search(r'class="leanpub-card__description">(.*?)</span>', html)
+                    expected = metadata.get(destination, {}).get('summary')
+                    if expected:
+                        self.assertIsNotNone(description)
+                        self.assertEqual(unescape(description[1]), expected)
+                    else:
+                        self.assertIsNone(description)
                     self.assertNotRegex(html, r'(?i)style=.*float:')
                     self.assertEqual(len(card.images), int(has_cover))
                     if has_cover:
@@ -118,11 +135,16 @@ class LeanpubBookTests(unittest.TestCase):
                     if destination.startswith('c/'):
                         self.assertRegex(html, re.compile(r'class="leanpub-card__kind">Course<'))
 
-            for page in books.values():
+            for slug in books:
+                page = Path(slug).name
                 html = (site / f'public/book/{page}/index.html').read_text()
                 summary = re.search(r'<div id="summary">(.*?)</div>', html, re.S)[1]
                 self.assertTrue(summary.strip())
                 self.assertNotIn('View on Leanpub', summary)
+
+            for old, slug in [('cfengine', 'learning-cfengine'),
+                              ('hammerspoon', 'learning-hammerspoon')]:
+                self.assertIn(f'/book/{old}/', metadata[slug]['aliases'])
 
             multiple = CardHTML((site / 'public/multiple/index.html').read_text())
             self.assertEqual(len(multiple.cards), 2)

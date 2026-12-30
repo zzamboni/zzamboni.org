@@ -1,5 +1,5 @@
 {{- $book := strings.TrimSuffix "/" (strings.TrimPrefix "/" (.Get "book")) -}}
-{{- /* Both old course embed paths are still used in exported articles. */ -}}
+{{- /* Accept old course embed paths for backwards compatibility. */ -}}
 {{- if in (slice "c/leanpub/cissp-training" "courses/leanpub/cissp-training") $book -}}
   {{- $book = "c/cissp-training" -}}
 {{- end -}}
@@ -11,14 +11,16 @@
 {{- if strings.HasPrefix $book "c/" -}}
   {{- $kind = i18n "leanpub_course" -}}
 {{- end -}}
-{{- with index hugo.Data.leanpub $book -}}
-  {{- $description = .description -}}
-  {{- with site.GetPage .page -}}
-    {{- $title = strings.TrimPrefix "Course: " .Title -}}
-    {{- with .Params.featureimage -}}
-      {{- with resources.Get . -}}
-        {{- $cover = .Fit "240x320 webp" -}}
-      {{- end -}}
+{{- /* The book filename equals the Leanpub slug (without the c/ prefix).
+       Read front matter directly: .Summary can render this same shortcode. */ -}}
+{{- with site.GetPage (printf "/book/%s" (strings.TrimPrefix "c/" $book)) -}}
+  {{- $title = strings.TrimPrefix "Course: " .Title -}}
+  {{- with .Params.summary | default .Params.description -}}
+    {{- $description = . | markdownify | plainify | htmlUnescape -}}
+  {{- end -}}
+  {{- with .Params.featureimage -}}
+    {{- with resources.Get . -}}
+      {{- $cover = .Fit "240x320 webp" -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

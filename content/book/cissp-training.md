@@ -15,7 +15,7 @@ sharingLinks = false
 featureimage = "img/cissp-training-cover.jpg"
 +++
 
-{{< leanpubbook book="c/leanpub/cissp-training"  >}}
+{{< leanpubbook book="c/cissp-training"  >}}
 
 Prepare for passing the CISSP certification exam!
 

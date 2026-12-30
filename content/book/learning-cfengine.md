@@ -4,6 +4,7 @@ author = ["Diego Zamboni"]
 summary = "The best book for learning CFEngine!"
 date = 2018-03-25T21:05:00+02:00
 draft = false
+aliases = ["/book/cfengine/"]
 creator = "Emacs (Org mode + ox-hugo)"
 weight = 20
 showReadingTime = false

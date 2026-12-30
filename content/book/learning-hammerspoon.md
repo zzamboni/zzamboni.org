@@ -1,9 +1,10 @@
 +++
 title = "Learning Hammerspoon"
 author = ["Diego Zamboni"]
-summary = "Automate all the things! From window manipulation to automated system settings depending on your current location, Hammerspoon makes it possible."
+summary = "Automate all the things with Lua-based Hammerspoon (v1), from window manipulation to automated system settings depending on your current location."
 date = 2018-10-16T20:54:00+02:00
 draft = false
+aliases = ["/book/hammerspoon/"]
 creator = "Emacs (Org mode + ox-hugo)"
 weight = 30
 showReadingTime = false

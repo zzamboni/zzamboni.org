@@ -11,7 +11,7 @@ creator = "Emacs (Org mode + ox-hugo)"
 featureimage = "img/cissp-training-cover.jpg"
 +++
 
-{{< leanpubbook book="courses/leanpub/cissp-training" layout="right" >}}
+{{< leanpubbook book="c/cissp-training" layout="right" >}}
 
 I am happy to finally reveal a project I've been working on for some time: my new online course [_CISSP Training_](https://leanpub.com/c/cissp-training), now available on Leanpub.
 
