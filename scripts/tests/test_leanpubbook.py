@@ -47,7 +47,8 @@ class LeanpubBookTests(unittest.TestCase):
                          'i18n/en.yaml']:
                 put(path, (ROOT / path).read_text())
             put('hugo.toml', 'baseURL="https://example.org/"\n')
-            put('layouts/_default/single.html', '{{ .Content }}')
+            put('layouts/_default/single.html',
+                '<div id="summary">{{ .Summary | plainify }}</div>{{ .Content }}')
 
             books = {
                 'learning-cfengine': 'cfengine',
@@ -116,6 +117,12 @@ class LeanpubBookTests(unittest.TestCase):
                         self.assertTrue((site / 'public' / image['src'].lstrip('/')).is_file())
                     if destination.startswith('c/'):
                         self.assertRegex(html, re.compile(r'class="leanpub-card__kind">Course<'))
+
+            for page in books.values():
+                html = (site / f'public/book/{page}/index.html').read_text()
+                summary = re.search(r'<div id="summary">(.*?)</div>', html, re.S)[1]
+                self.assertTrue(summary.strip())
+                self.assertNotIn('View on Leanpub', summary)
 
             multiple = CardHTML((site / 'public/multiple/index.html').read_text())
             self.assertEqual(len(multiple.cards), 2)

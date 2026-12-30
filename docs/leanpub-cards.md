@@ -24,5 +24,8 @@ brief description for the card. Its cover is taken from the page's
 `featureimage` parameter. Unknown slugs still render a text-only link to
 Leanpub. Both historical CISSP embed paths are mapped to `c/cissp-training`.
 
+Book and ox-leanpub pages have explicit summaries copied from their existing
+introductions, so card labels do not appear in listings and search snippets.
+
 The styling lives in `assets/css/custom.css`. Run the focused template test
 with `mise exec -- python -m unittest discover -s scripts/tests -p test_leanpubbook.py`.

@@ -367,12 +367,13 @@ You can get each book individually, or get them all as a [[https://leanpub.com/b
 :export_hugo_custom_front_matter+: :externalURL http://cf-learn.info/ :featureimage img/learning-cfengine3-cover.png
 :export_hugo_weight: 20
 :END:
+#+begin_description
+The best book for learning CFEngine!
+#+end_description
 
 {{{leanpubbook(learning-cfengine,style="float:right" height=340)}}}
 
 The best book for learning [[http://cfengine.com/][CFEngine]]!
-
-#+hugo: more
 
 The book has its own webpage at http://cf-learn.info, please visit it for more information, code samples, etc.
 
@@ -386,12 +387,13 @@ You can buy the book at https://leanpub.com/learning-cfengine or by clicking the
 :export_hugo_custom_front_matter+: :series '("Learning Hammerspoon") :series_order 5 :series_supplement true
 :export_hugo_weight: 30
 :END:
+#+begin_description
+Automate all the things! From window manipulation to automated system settings depending on your current location, Hammerspoon makes it possible.
+#+end_description
 
 {{{leanpubbook(learning-hammerspoon,style="float:right")}}}
 
 *Automate all the things!* From window manipulation to automated system settings depending on your current location, [[http://www.hammerspoon.org/][Hammerspoon]] makes it possible. 
-
-#+hugo: more
 
 #+attr_shortcode: :title Compatibility
 #+begin_note
@@ -410,12 +412,13 @@ Learn more, read a free sample and get the book (you choose how much you pay!) a
 :export_hugo_custom_front_matter+: :series '("Literate Config Files") :series_order 5 :series_supplement true
 :export_hugo_weight: 40
 :END:
+#+begin_description
+Learn about Literate Configuration and become a master of readable, maintainable and scalable configuration files!
+#+end_description
 
 {{{leanpubbook(lit-config,style="float:right")}}}
 
 Learn about Literate Configuration and become a master of readable, maintainable and scalable configuration files!
-
-#+hugo: more
 
 Literate Configuration  is the application of Literate Programming to configuration files. Literate Programming can be especially applicable to configuration files for the following reasons:
 
@@ -434,12 +437,13 @@ Whether you already use Emacs and org-mode or not, you will find value in this b
 :export_hugo_custom_front_matter+: :externalURL https://leanpub.com/emacs-org-leanpub :featureimage img/emacs-org-leanpub-cover.png
 :export_hugo_weight: 50
 :END:
+#+begin_description
+Learn the workflow and tools to easily self-publish books using Emacs, GitHub and Leanpub.
+#+end_description
 
 {{{leanpubbook(emacs-org-leanpub,style="float:right" height="380")}}}
 
 Learn the workflow and tools to easily self-publish books using Emacs, GitHub and Leanpub.
-
-#+hugo: more
 
 Publishing your words has never been easier than it is today. Blogging means you can have your words read by thousands of people within minutes of writing them. Even publishing a book has become considerably easier through self publishing. There are many tools and publishers that allow you to get started for little or no money. Still, getting started can be confusing, and that is what this book is about.
 
@@ -460,12 +464,13 @@ Check it out, and happy writing!
 :export_hugo_custom_front_matter+: :featureimage img/cissp-training-cover.jpg
 :export_hugo_weight: 60
 :END:
+#+begin_description
+Prepare for passing the CISSP certification exam!
+#+end_description
 
 {{{leanpubbook(c/leanpub/cissp-training,style="float:right"  height="250")}}}
 
 Prepare for passing the CISSP certification exam!
-
-#+hugo: more
 
 There are multitude of CISSP courses, books and materials out there, but this one is special: it is a collection of topics I found useful when preparing for my own certification, complemented with examples, exercises and additional information based on my own experience and knowledge.  The course is content-complete for all 8 /(ISC)^{2} Common Body of Knowledge/ domains, although I continue improving formatting, structure and adding exercises (quizzes and exercises for the CBK domains 1-3 are there, domains 4-8 are coming).
 
@@ -478,14 +483,15 @@ If you are preparing for taking the CISSP exam, I am sure you will find this cou
 :export_hugo_custom_front_matter+: :externalURL https://leanpub.com/utilerias-unix :featureimage img/utilerias-cover.jpg
 :export_hugo_weight: 70
 :END:
+#+begin_description
+(this book is in Spanish) ¡Automatiza tus tareas e incrementa tu eficiencia! Realiza tareas de todo tipo usando los comandos más útiles en un sistema Unix/Linux.
+#+end_description
 
 {{{leanpubbook(utilerias-unix,style="float:right" height="340")}}}
 
 (this book is in Spanish)
 
 *¡Automatiza tus tareas e incrementa tu eficiencia!* Realiza tareas de todo tipo usando los comandos más útiles en un sistema Unix/Linux.
-
-#+hugo: more
 
 Puedes obtener una muestra gratis y comprar el libro (¡tu eliges  cuánto pagas!) en https://leanpub.com/utilerias-unix, o haz click  en la imágen de la derecha.
 
@@ -535,6 +541,9 @@ A JSON Resume theme, derived from [[https://github.com/rbardini/jsonresume-theme
 :export_file_name: ox-leanpub
 :export_hugo_weight: 03
 :END:
+#+begin_description
+A Leanpub book exporter for Org mode. Allows writing the book entirely in Org mode, and generates the Leanpub manuscript. I use this package to publish my books.
+#+end_description
 
 {{{leanpubbook(emacs-org-leanpub,style="float:right"  height="380")}}}
 

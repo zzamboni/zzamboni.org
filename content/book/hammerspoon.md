@@ -3,6 +3,7 @@ title = "Learning Hammerspoon"
 author = ["Diego Zamboni"]
 date = 2018-10-16T20:54:00+02:00
 draft = false
+summary = "Automate all the things! From window manipulation to automated system settings depending on your current location, Hammerspoon makes it possible."
 creator = "Emacs (Org mode + ox-hugo)"
 weight = 30
 showReadingTime = false
@@ -21,8 +22,6 @@ series_supplement = true
 {{< leanpubbook book="learning-hammerspoon" style="float:right" >}}
 
 **Automate all the things!** From window manipulation to automated system settings depending on your current location, [Hammerspoon](http://www.hammerspoon.org/) makes it possible.
-
-<!--more-->
 
 {{< note title="Compatibility" >}}
 **This book covers the original Lua-based Hammerspoon (v1), not Hammerspoon 2.** If you are using Hammerspoon 2, see the [official migration guide](https://www.hammerspoon.org/2/latest/js/migration-guide.html).

@@ -3,6 +3,7 @@ title = "ox-leanpub"
 author = ["Diego Zamboni"]
 date = 2020-12-09T21:10:00+01:00
 draft = false
+summary = "A Leanpub book exporter for Org mode. Allows writing the book entirely in Org mode, and generates the Leanpub manuscript. I use this package to publish my books."
 creator = "Emacs (Org mode + ox-hugo)"
 weight = 3
 showReadingTime = false

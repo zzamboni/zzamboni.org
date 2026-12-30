@@ -3,6 +3,7 @@ title = "Literate Config"
 author = ["Diego Zamboni"]
 date = 2020-02-29T22:56:00+01:00
 draft = false
+summary = "Learn about Literate Configuration and become a master of readable, maintainable and scalable configuration files!"
 creator = "Emacs (Org mode + ox-hugo)"
 weight = 40
 showReadingTime = false
@@ -21,8 +22,6 @@ series_supplement = true
 {{< leanpubbook book="lit-config" style="float:right" >}}
 
 Learn about Literate Configuration and become a master of readable, maintainable and scalable configuration files!
-
-<!--more-->
 
 Literate Configuration  is the application of Literate Programming to configuration files. Literate Programming can be especially applicable to configuration files for the following reasons:
 

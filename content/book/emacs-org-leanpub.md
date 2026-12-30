@@ -3,6 +3,7 @@ title = "Publishing with Emacs, Org-mode and Leanpub"
 author = ["Diego Zamboni"]
 date = 2020-06-20T21:12:00+02:00
 draft = false
+summary = "Learn the workflow and tools to easily self-publish books using Emacs, GitHub and Leanpub."
 creator = "Emacs (Org mode + ox-hugo)"
 weight = 50
 showReadingTime = false
@@ -18,8 +19,6 @@ featureimage = "img/emacs-org-leanpub-cover.png"
 {{< leanpubbook book="emacs-org-leanpub" style="float:right" height="380" >}}
 
 Learn the workflow and tools to easily self-publish books using Emacs, GitHub and Leanpub.
-
-<!--more-->
 
 Publishing your words has never been easier than it is today. Blogging means you can have your words read by thousands of people within minutes of writing them. Even publishing a book has become considerably easier through self publishing. There are many tools and publishers that allow you to get started for little or no money. Still, getting started can be confusing, and that is what this book is about.
 
