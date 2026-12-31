@@ -2,7 +2,7 @@
 
 Requires Git, mise, Node.js (with the built-in test runner), and network access
 to GitHub/Go modules and the Python package/browser downloads. The source of
-truth for tool versions is `mise.toml`, including Hugo Extended, Go, Python
+truth for tool versions is `mise.toml`, including Hugo, Go, Python
 and uv. `mise run serve` uses the pinned Hugo without changing Homebrew.
 
 ```elvish
@@ -78,7 +78,8 @@ edit templates. If installation/build fails, changes remain visible for
 diagnosis; rerun `theme-verify` after fixing them.
 
 `theme-verify` checks the registry, compatible Hugo/Netlify pins and the
-actual pinned Hugo Extended version, then:
+actual pinned Hugo version (requiring the extended edition only before
+Hugo 0.170.0), then:
 
 1. Builds published-only and draft/future variants into separate temporary
    directories with a shared temporary Hugo resource/cache directory (no

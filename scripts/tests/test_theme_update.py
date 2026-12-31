@@ -191,14 +191,15 @@ class InventoryTests(unittest.TestCase):
 
 class VerificationTests(unittest.TestCase):
     def verification_calls(self, skip_browser=False, executable=None,
-                           limits=((0, 166, 0), (0, 168, 0))):
+                           limits=((0, 166, 0), (0, 168, 0)),
+                           hugo="0.167.0", actual="hugo v0.167.0+extended"):
         import os
         with tempfile.TemporaryDirectory() as temp, \
-                patch.multiple(workflow, pin=lambda: "0.167.0",
+                patch.multiple(workflow, pin=lambda: hugo,
                                bounds=lambda: limits,
                                synced_texts=lambda _: ("", workflow.NETLIFY.read_text())), \
                 patch.object(workflow, "inventory"), \
-                patch.object(workflow, "run", return_value="hugo v0.167.0+extended"), \
+                patch.object(workflow, "run", return_value=actual), \
                 patch.object(workflow, "checked") as checked, \
                 patch.object(workflow.tempfile, "mkdtemp", return_value=temp), \
                 patch.dict(os.environ, {"HUGO_PARAMS_DEPLOYMENTBANNER": "local"}), \
@@ -232,6 +233,27 @@ class VerificationTests(unittest.TestCase):
             self.verification_calls(skip_browser=True, limits=((0, 168, 0), None))
         with self.assertRaisesRegex(ValueError, "outside the checked-out theme's supported range"):
             self.verification_calls(skip_browser=True, limits=(None, (0, 166, 0)))
+
+    def test_verify_accepts_unified_hugo_edition(self):
+        for hugo, actual in (
+            ("0.170.0", "hugo v0.170.0 linux/amd64"),
+            ("0.174.0", "hugo v0.174.0-7904a68235e16ed6068e90008330565738e6699e linux/amd64 BuildDate=2026-12-31T15:11:57Z VendorInfo=gohugoio"),
+        ):
+            with self.subTest(hugo=hugo):
+                self.assertTrue(self.verification_calls(
+                    skip_browser=True, limits=((0, 169, 0), None),
+                    hugo=hugo, actual=actual))
+
+    def test_verify_rejects_wrong_binary_or_older_standard_edition(self):
+        for hugo, actual in (
+            ("0.167.0", "hugo v0.167.0-abc linux/amd64"),
+            ("0.174.0", "hugo v0.173.2-abc linux/amd64"),
+            ("0.174.0", "hugo v0.174.01-abc linux/amd64"),
+        ):
+            with self.subTest(hugo=hugo), \
+                    self.assertRaisesRegex(ValueError, "Unexpected Hugo binary"):
+                self.verification_calls(skip_browser=True, limits=(None, None),
+                                        hugo=hugo, actual=actual)
 
     def test_verify_installs_chromium_before_browser_check(self):
         calls = [c.args for c in self.verification_calls()]

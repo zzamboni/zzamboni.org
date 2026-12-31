@@ -112,7 +112,11 @@ def verify(skip_browser=False):
     # same Hugo binary, rather than whatever happens to be on PATH.
     checked("mise", "install")
     actual = run("mise", "exec", "--", "hugo", "version")
-    if not re.search(r"\bv" + re.escape(hugo) + r"(?:-|\+)", actual) or "+extended" not in actual:
+    # From 0.170.0, the standard edition includes the extended features
+    # this site needs and Hugo no longer prints the +extended marker.
+    match = re.match(rf"^hugo\s+v{re.escape(hugo)}(?P<suffix>[-+]\S+)?(?:\s|$)", actual)
+    if not match or (version(hugo) < (0, 170, 0)
+                     and "extended" not in (match.group("suffix") or "").split("+")[1:]):
         raise ValueError(f"Unexpected Hugo binary: {actual}")
     print(actual, flush=True)
     # Fail early, rather than silently skipping tests for missing dependencies.
@@ -285,7 +289,7 @@ def main():
         raise ValueError(f"No stable Hugo release in range {low}..{high}")
     hugo = max(compatible, key=version).removeprefix("v")
     print(f"Blowfish: {run('git', 'describe', '--tags', '--always', cwd=THEME)} -> {latest}")
-    print(f"Hugo extended: {pin()} -> {hugo}")
+    print(f"Hugo: {pin()} -> {hugo}")
     mise, netlify = synced_texts(hugo)
     print(f"Netlify pins: {'in sync' if netlify == NETLIFY.read_text() else 'need synchronization'}")
     report(old, latest)
