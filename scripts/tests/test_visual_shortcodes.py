@@ -50,6 +50,12 @@ class VisualShortcodeTests(unittest.TestCase):
             put("layouts/partials/icon.html", '<span data-test-icon="{{ . }}"></span>')
             copy("layouts/partials/term-link/text.html",
                  "themes/blowfish/layouts/partials/term-link/text.html")
+            # Newer Blowfish versions format taxonomy counts through this
+            # helper; older releases print the count directly.
+            helper = "layouts/partials/functions/format-number.html"
+            upstream_helper = f"themes/blowfish/{helper}"
+            if (ROOT / upstream_helper).is_file():
+                copy(helper, upstream_helper)
             for name in ("column", "feature", "feature-grid", "shortcut", "scriptable", "tagcloud"):
                 copy(f"layouts/shortcodes/{name}.html")
             for name in ("action-card", "image-source"):
@@ -78,8 +84,9 @@ tags = ["emacs", "orgmode", "photos", "zznippets", "linky"]
 {{< /feature-grid >}}
 """)
             put("content/other.md", '+++\ntitle = "Other"\ntags = ["photos", "zznippets"]\n+++\nMore posts.')
-            subprocess.run(["hugo", "--source", str(site)], check=True,
-                           capture_output=True, text=True)
+            result = subprocess.run(["hugo", "--source", str(site)],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
             tags = (site / "public/tags/index.html").read_text()
             tree = Elements(tags)
