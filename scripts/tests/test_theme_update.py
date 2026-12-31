@@ -23,6 +23,49 @@ class VersionTests(unittest.TestCase):
         ], [dict(tag_name="v0.9.0", draft=False, prerelease=False)], []]):
             self.assertEqual(list(workflow.releases("example/repo")), ["v1.0.0", "v0.9.0"])
 
+    def test_optional_hugo_bounds(self):
+        for config, expected, accepted in (
+            ('min = "0.169.0"\nmax = "0.170.0"', ((0, 169, 0), (0, 170, 0)), [False, True, True, False]),
+            ('min = "0.169.0"', ((0, 169, 0), None), [False, True, True, True]),
+            ('max = "0.170.0"', (None, (0, 170, 0)), [True, True, True, False]),
+            ('', (None, None), [True, True, True, True]),
+        ):
+            with self.subTest(config=config):
+                with patch.object(workflow, "run", return_value="[module.hugoVersion]\n" + config):
+                    limits = workflow.bounds("v3.17.0")
+                self.assertEqual(limits, expected)
+                self.assertEqual([
+                    workflow.supports_hugo(tag, *limits)
+                    for tag in ("v0.168.0", "v0.169.0", "v0.170.0", "v0.174.0")
+                ], accepted)
+        with patch.object(workflow, "run", return_value="[module]"):
+            self.assertEqual(workflow.bounds(), (None, None))
+
+    def test_invalid_hugo_bounds_fail(self):
+        for config in ('min = "0.170.0"\nmax = "0.169.0"', 'min = "invalid"', 'max = 1'):
+            with self.subTest(config=config), \
+                    patch.object(workflow, "run", return_value="[module.hugoVersion]\n" + config):
+                with self.assertRaises(ValueError):
+                    workflow.bounds()
+
+    def test_check_selects_latest_stable_hugo_without_maximum(self):
+        config = '[module]\n[module.hugoVersion]\nmin = "0.169.0"\n'
+        git_outputs = ["", "", "old-sha", config, "v3.16.0"]
+        with patch.object(workflow.sys, "argv", ["theme_update.py", "check"]), \
+                patch.object(workflow, "releases", side_effect=[
+                    ["v3.16.0", "v3.17.0"],
+                    ["v0.174.0", "v0.169.0", "v0.168.0"],
+                ]), \
+                patch.object(workflow, "run", side_effect=git_outputs) as git, \
+                patch.object(workflow, "synced_texts", return_value=("", workflow.NETLIFY.read_text())) as sync, \
+                patch.object(workflow, "report") as report, \
+                patch("builtins.print"):
+            workflow.main()
+        sync.assert_called_once_with("0.174.0")
+        report.assert_called_once_with("old-sha", "v3.17.0")
+        self.assertIn("v3.17.0:config.toml", git.call_args_list[3].args)
+        self.assertFalse(any("switch" in call.args for call in git.call_args_list))
+
     def test_sync_preserves_other_configuration(self):
         with tempfile.TemporaryDirectory() as directory:
             mise, netlify = Path(directory) / "mise.toml", Path(directory) / "netlify.toml"
@@ -147,11 +190,12 @@ class InventoryTests(unittest.TestCase):
 
 
 class VerificationTests(unittest.TestCase):
-    def verification_calls(self, skip_browser=False, executable=None):
+    def verification_calls(self, skip_browser=False, executable=None,
+                           limits=((0, 166, 0), (0, 168, 0))):
         import os
         with tempfile.TemporaryDirectory() as temp, \
                 patch.multiple(workflow, pin=lambda: "0.167.0",
-                               bounds=lambda: ((0, 166, 0), (0, 168, 0)),
+                               bounds=lambda: limits,
                                synced_texts=lambda _: ("", workflow.NETLIFY.read_text())), \
                 patch.object(workflow, "inventory"), \
                 patch.object(workflow, "run", return_value="hugo v0.167.0+extended"), \
@@ -181,6 +225,13 @@ class VerificationTests(unittest.TestCase):
         self.assertIn("--skip-browser", calls[-1])
         self.assertFalse(any("--check-browser" in c for c in calls))
         self.assertFalse(any("playwright" in c for c in calls))
+
+    def test_verify_honors_optional_hugo_bounds(self):
+        self.assertTrue(self.verification_calls(skip_browser=True, limits=((0, 166, 0), None)))
+        with self.assertRaisesRegex(ValueError, "outside the checked-out theme's supported range"):
+            self.verification_calls(skip_browser=True, limits=((0, 168, 0), None))
+        with self.assertRaisesRegex(ValueError, "outside the checked-out theme's supported range"):
+            self.verification_calls(skip_browser=True, limits=(None, (0, 166, 0)))
 
     def test_verify_installs_chromium_before_browser_check(self):
         calls = [c.args for c in self.verification_calls()]

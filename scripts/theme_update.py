@@ -36,7 +36,7 @@ def run(*args, cwd=ROOT, env=None):
 
 
 def version(value):
-    if not re.fullmatch(r"v?\d+\.\d+\.\d+", value):
+    if not isinstance(value, str) or not re.fullmatch(r"v?\d+\.\d+\.\d+", value):
         raise ValueError(f"Not a stable version: {value}")
     return tuple(map(int, value.removeprefix("v").split(".")))
 
@@ -64,8 +64,18 @@ def releases(repo):
 
 def bounds(ref="HEAD"):
     config = tomllib.loads(run("git", "show", f"{ref}:config.toml", cwd=THEME))
-    limits = config["module"]["hugoVersion"]
-    return version(limits["min"]), version(limits["max"])
+    limits = config.get("module", {}).get("hugoVersion", {})
+    low = version(limits["min"]) if "min" in limits else None
+    high = version(limits["max"]) if "max" in limits else None
+    if low is not None and high is not None and low > high:
+        raise ValueError("Theme's minimum Hugo version exceeds its maximum")
+    return low, high
+
+
+def supports_hugo(value, low, high):
+    """Missing bounds impose no restriction; declared bounds are inclusive."""
+    candidate = version(value)
+    return (low is None or low <= candidate) and (high is None or candidate <= high)
 
 
 def pin():
@@ -91,7 +101,7 @@ def checked(*args, env=None):
 def verify(skip_browser=False):
     hugo = pin()
     low, high = bounds()
-    if not low <= version(hugo) <= high:
+    if not supports_hugo(hugo, low, high):
         raise ValueError("mise Hugo pin is outside the checked-out theme's supported range")
     _, expected = synced_texts(hugo)
     if expected != NETLIFY.read_text():
@@ -270,7 +280,7 @@ def main():
     run("git", "fetch", "origin", "--tags", cwd=THEME)
     old = run("git", "rev-parse", "HEAD", cwd=THEME)
     low, high = bounds(latest)
-    compatible = [tag for tag in releases("gohugoio/hugo") if low <= version(tag) <= high]
+    compatible = [tag for tag in releases("gohugoio/hugo") if supports_hugo(tag, low, high)]
     if not compatible:
         raise ValueError(f"No stable Hugo release in range {low}..{high}")
     hugo = max(compatible, key=version).removeprefix("v")

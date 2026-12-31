@@ -35,8 +35,11 @@ verification checks still run; uv still resolves the Python dependencies.
 ## Upgrade inventory and report
 
 `theme-check` fetches release metadata and Git tags, selects the highest stable
-Blowfish release and highest stable Hugo release inside its declared range,
-and reports pin drift. It does not change the checkout or configuration.
+Blowfish release and highest stable Hugo release satisfying its declared
+version bounds, and reports pin drift. An omitted minimum or maximum imposes
+no restriction on that side; without a maximum, the latest stable Hugo
+release satisfying the minimum is selected. It does not change the checkout
+or configuration.
 Set `GH_TOKEN` or `GITHUB_TOKEN` if GitHub API rate limits affect you.
 
 Matching paths under `layouts/`, `assets/`, `static/`, `i18n/` and `data/`
