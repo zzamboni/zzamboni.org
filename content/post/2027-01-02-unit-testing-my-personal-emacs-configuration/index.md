@@ -6,6 +6,7 @@ date = 2027-01-02T00:00:00+01:00
 tags = ["emacs","orgmode","doom","emacslisp","testing","howto"]
 draft = true
 creator = "Emacs (Org mode + ox-hugo)"
+featureimage = "img/generated/2027-01-02-unit-testing-my-personal-emacs-configuration.webp"
 +++
 
 My [literate Doom Emacs configuration]({{< relref "my-doom-emacs-configuration-with-commentary" >}}) has grown to include quite a bit of Emacs Lisp of my own. Some of it is simple configuration, but some of it manipulates Org documents, generates heading IDs, and is involved in publishing this website. Until recently, my main way of testing this code was to use it. This works reasonably well until I change something and break a case I don't happen to exercise that day.
