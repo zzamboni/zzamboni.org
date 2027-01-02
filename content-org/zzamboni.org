@@ -3284,6 +3284,7 @@ In the next posts I will log some of the further configuration I have done in my
 :export_hugo_bundle: 2027-01-02-meaningful-last-updated-dates-for-literate-configuration-posts
 :export_file_name: index
 :custom_id: meaningful-last-updated-dates-for-literate-configuration-posts
+:export_hugo_custom_front_matter: :featureimage img/generated/2027-01-02-meaningful-last-updated-dates-for-literate-configuration-posts.webp
 :END:
 #+begin_description
 I use the Git history of an included configuration file to determine its last-updated date, and a small Org export filter to pass it on to Hugo.
