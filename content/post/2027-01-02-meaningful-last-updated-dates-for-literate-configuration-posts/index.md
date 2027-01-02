@@ -6,6 +6,7 @@ date = 2027-01-02T00:00:00+01:00
 tags = ["blogging","hugo","orgmode","emacs","git","literateconfig","blowfish"]
 draft = true
 creator = "Emacs (Org mode + ox-hugo)"
+featureimage = "img/generated/2027-01-02-meaningful-last-updated-dates-for-literate-configuration-posts.webp"
 +++
 
 Some of the oldest articles on this website are also among the ones I update most frequently. For example, [my Doom Emacs configuration]({{< relref "my-doom-emacs-configuration-with-commentary" >}}) is an article I originally published in 2020. Its contents are included directly from the `doom.org` file in my working configuration, so every time I export the article I can publish the current version of the file.
