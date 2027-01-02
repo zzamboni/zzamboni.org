@@ -710,6 +710,7 @@ Without further ado...
 :export_hugo_bundle: 2027-01-02-unit-testing-my-personal-emacs-configuration
 :export_file_name: index
 :custom_id: unit-testing-my-personal-emacs-configuration
+:export_hugo_custom_front_matter: :featureimage img/generated/2027-01-02-unit-testing-my-personal-emacs-configuration.webp
 :END:
 #+begin_description
 What I am learning about testing my own Emacs Lisp code with ERT, from isolated Org buffers to checking that destructive editing commands are safe.
