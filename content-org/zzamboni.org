@@ -55,6 +55,7 @@ This file is the source for all new and updated content on [[http://zzamboni.org
     - [[#my-hammerspoon-configuration-with-commentary][My Hammerspoon Configuration, With Commentary]]
     - [[#my-elvish-configuration-with-commentary][My Elvish Configuration With Commentary]]
   - [[#emacs-and-org-mode][Emacs and Org mode]]
+    - [[#unit-testing-my-personal-emacs-configuration][Unit testing my personal Emacs configuration]]
     - [[#cross-article-linking-in-orghugo][Cross-article linking in Org/Hugo]]
     - [[#goodbye-org-download-native-image-attachments-in-org-mode][Goodbye org-download: native image attachments in Org mode]]
     - [[#a-personal-emacs-cheat-sheet-with-org-and-typst][A personal Emacs cheat sheet with Org and Typst]]
@@ -702,6 +703,89 @@ Without further ado...
 #+include: "~/.config/elvish/rc.org" :lines "55-"
 
 ** Emacs and Org mode :emacs:
+
+*** DRAFT Unit testing my personal Emacs configuration :orgmode:doom:emacslisp:testing:howto:
+:PROPERTIES:
+:export_date: <2027-01-02 Sat>
+:export_hugo_bundle: 2027-01-02-unit-testing-my-personal-emacs-configuration
+:export_file_name: index
+:custom_id: unit-testing-my-personal-emacs-configuration
+:END:
+#+begin_description
+What I am learning about testing my own Emacs Lisp code with ERT, from isolated Org buffers to checking that destructive editing commands are safe.
+#+end_description
+
+My [[#my-doom-emacs-configuration--with-commentary][literate Doom Emacs configuration]] has grown to include quite a bit of Emacs Lisp of my own. Some of it is simple configuration, but some of it manipulates Org documents, generates heading IDs, and is involved in publishing this website. Until recently, my main way of testing this code was to use it. This works reasonably well until I change something and break a case I don't happen to exercise that day.
+
+I have been adding a [[https://github.com/zzamboni/dot-doom/tree/main/tests][set of regression tests]] to my configuration. Writing tests for Emacs Lisp is something I am still learning, so I thought I would use a couple of examples from my own setup to explain how they work.
+
+**** What exactly is an ERT test?
+
+Emacs comes with ERT (Emacs Lisp Regression Testing). There is no need to install another test framework. The macro =ert-deftest= defines and registers a named test. Inside it, I set up some initial conditions, call the code I want to test, and assert that the result is what I expect. In the test definition below, the empty parentheses after the name are the argument list (ERT tests do not take arguments).
+
+One example from my [[https://github.com/zzamboni/dot-doom/blob/main/tests/org-safety.el][Org safety tests]] checks the generation of human-readable heading IDs. The titles =A+B= and =A B= both turn into the same base ID, so the second heading needs a different one:
+
+#+begin_src emacs-lisp
+(ert-deftest zz/org-custom-id-title-collision ()
+  (with-temp-buffer
+    (org-mode)
+    (insert "* A+B\n* A B\n")
+    (goto-char (point-min))
+    (should (equal (zz/org-custom-id-get-create) "a-b"))
+    (re-search-forward "^\\* A B$")
+    (should (equal (zz/org-custom-id-get-create) "a-b-2"))))
+#+end_src
+
+There are several interesting things going on in these few lines:
+
+- =with-temp-buffer= creates an empty buffer, makes it current for the duration of its body, and kills it afterwards, even if a test fails. I can edit it without touching an actual Org file.
+- =org-mode= gives that buffer the real Org functionality. I am testing my helper against Org itself.
+- =insert= creates the test data, and =goto-char= and =re-search-forward= put point where the command expects to be. The position of point matters as much as the contents of the buffer.
+- =should= is an assertion: it evaluates its argument and fails the test if the result is =nil=. Here =equal= compares two strings. ERT reports the failed assertion and its values, which is much more useful than just noticing that something didn't work.
+
+Notice that the test doesn't calculate the expected ID using the same algorithm as the code under test. I specify the expected behavior directly. If I change the implementation later, this should still be a valid test.
+
+**** Testing things that should not happen
+
+A lot of Emacs Lisp works by modifying the current buffer or shared variables. Checking the return value may only tell me part of the story. My ID tests also check that existing anchors remain intact after renaming a heading, that IDs are unique even when the buffer is narrowed, and that creating a =CUSTOM_ID= doesn't modify Org's global ID database. The last test uses =let= to temporarily bind the Org ID variables, with a fresh hash table containing a known entry. After the call, it checks that the entry is still there and that no new ones were added. The temporary bindings also keep the test away from my real ID cache.
+
+Another command I use regenerates an Org document from its parsed structure. It should refuse to work on a narrowed buffer (otherwise I risk losing some of my document), leave the buffer alone if I cancel, and allow me to undo a successful rewrite. Here is the undo test:
+
+#+begin_src emacs-lisp
+(ert-deftest zz/org-reformat-is-undoable ()
+  (with-temp-buffer
+    (org-mode)
+    (insert "* Before\nOriginal.\n")
+    (buffer-enable-undo)
+    (setq buffer-undo-list nil)
+    (let ((before (buffer-string)))
+      (cl-letf (((symbol-function 'y-or-n-p) (lambda (&rest _) t))
+                ((symbol-function 'org-element-interpret-data)
+                 (lambda (&rest _) "* After\nReformatted.\n")))
+        (zz/org-reformat-buffer))
+      (should (equal (buffer-string) "* After\nReformatted.\n"))
+      (undo-boundary)
+      (undo-only 1)
+      (should (equal (buffer-string) before)))))
+#+end_src
+
+The =cl-letf= form is particularly useful. For the duration of its body, it replaces the function definitions specified by =symbol-function=. In this case =y-or-n-p= always returns =t=, simulating a Yes answer, and the Org renderer returns a predetermined string. Both definitions are restored afterwards. This technique is often called stubbing: it gives me control over the dependencies of the function I am testing. I explicitly enable undo in the temporary buffer, check that the rewrite happens, and then undo it and check that the original text is restored.
+
+This test checks the editing and undo behavior, not the accuracy of Org's renderer. Other tests use =should-error= (which can also check the error type) to verify that unsafe operations are rejected, or simulate a write failure to check that the original text is restored.
+
+**** Making it easy to run the tests
+
+I don't want to start my entire Doom session just to test a few functions. My quick suite loads the relevant definitions directly from the generated =config.el=, using a [[https://github.com/zzamboni/dot-doom/blob/main/tests/test-helper.el][small helper]]. It also tangles a temporary copy of =doom.org= using Org Babel and compares the generated files with the checked-in ones, so I know I am testing the code that corresponds to my literate source.
+
+From the configuration checkout:
+
+#+begin_src sh
+./tests/run.sh quick
+#+end_src
+
+This runs a clean batch Emacs with =-Q= and returns a nonzero exit status if a test fails. When I ran it on January 1, all 12 tests passed. There are also =hugo= and =completion= suites that run in a separate Doom process to exercise the actual package integrations. I still need to try commands interactively, particularly for UI and completion behavior.
+
+What I like about this approach is that each tricky bug can turn into a small, reproducible example. I don't need to test every setting in my Emacs configuration. I can start with the functions whose failure would be particularly annoying or dangerous, and build up a set of examples that also documents what those functions are supposed to do.
 
 *** DONE Cross-article linking in Org/Hugo :orgmode:doom:hugo:howto:
 CLOSED: [2026-11-13 Fri 03:25]
@@ -3193,6 +3277,91 @@ In the next posts I will log some of the further configuration I have done in my
 ** Blogging and website development :blogging:
 
 *** Implementation and workflows
+
+**** DRAFT Giving literate configuration posts meaningful last-updated dates :hugo:orgmode:emacs:git:literateconfig:blowfish:
+:PROPERTIES:
+:export_date: <2027-01-02 Sat>
+:export_hugo_bundle: 2027-01-02-meaningful-last-updated-dates-for-literate-configuration-posts
+:export_file_name: index
+:custom_id: meaningful-last-updated-dates-for-literate-configuration-posts
+:END:
+#+begin_description
+I use the Git history of an included configuration file to determine its last-updated date, and a small Org export filter to pass it on to Hugo.
+#+end_description
+
+Some of the oldest articles on this website are also among the ones I update most frequently. For example, [[#my-doom-emacs-configuration--with-commentary][my Doom Emacs configuration]] is an article I originally published in 2020. Its contents are included directly from the =doom.org= file in my working configuration, so every time I export the article I can publish the current version of the file.
+
+I want readers to see two different dates: when I originally published the article, and when the configuration it describes was last updated. Setting the latter to the current date every time I export would be misleading. For a while I used the modification time of the included file, but this can change simply because I checked out the repository on a different machine. Neither date necessarily tells me when the contents actually changed.
+
+***** Getting the date from Git
+
+All of my literate configurations are in Git repositories anyway, so I can ask Git for the most recent commit affecting the specific source file. For example, from the root of my Doom configuration:
+
+#+begin_src sh
+git log -1 --follow --format=%at -- doom.org
+#+end_src
+
+The =-1= option limits the result to one commit, =--follow= follows the history across renames, and =-- doom.org= restricts the search to that file. The format =%at= returns the author timestamp as seconds since the Unix epoch. Git distinguishes this from the committer timestamp (=%ct=): the latter may change when a commit is rebased or reapplied, while the author timestamp commonly preserves when the change was originally made. For this purpose I prefer the author date.
+
+I now have this [[https://github.com/zzamboni/dot-doom/blob/main/doom.org][helper in my Emacs configuration]]:
+
+#+begin_src emacs-lisp
+(defun zz/org-git-file-update-time (file &optional date-format)
+  "Return the last Git commit date of FILE."
+  (let* ((file (file-truename (expand-file-name file)))
+         (default-directory (file-name-directory file))
+         (timestamp (car (process-lines
+                          "git" "log" "-1" "--follow"
+                          "--format=%at" "--"
+                          (file-name-nondirectory file)))))
+    (unless timestamp
+      (user-error "No Git commit found for %s" file))
+    (format-time-string (or date-format "%B %e, %Y")
+                        (seconds-to-time (string-to-number timestamp)))))
+#+end_src
+
+It expands the filename (including =~= and symbolic links), runs Git in the directory containing the file, and converts the timestamp to a date in the requested format. It deliberately signals an error if there is no commit to use. This measures the last recorded change in Git; uncommitted edits won't be reflected in the date, and formatting uses my Emacs process's local time zone.
+
+***** Passing the date to Hugo
+
+In my website's Org source I have the following macro definition:
+
+#+begin_src org
+#+macro: updatetime (eval (zz/org-git-file-update-time $1))
+#+end_src
+
+And in the property drawer of the Doom configuration article I use:
+
+#+begin_src org
+:export_hugo_lastmod: {{{updatetime(~/.doom.d/doom.org)}}}
+:export_hugo_custom_front_matter+: :showDateUpdated true
+#+end_src
+
+The macro works in ordinary Org text, but there is a small catch: Org does not expand macros in property drawers in the same way. To get a date into Hugo's front matter, I use an options filter during export:
+
+#+begin_src emacs-lisp
+(defun zz/org-hugo-expand-lastmod (info backend)
+  "Resolve updatetime expressions in Hugo's lastmod metadata."
+  (when (eq backend 'hugo)
+    (let ((value (plist-get info :hugo-lastmod)))
+      (when (and (stringp value)
+                 (string-match
+                  "\\`{{{updatetime(\\(.+\\))}}}\\'" value))
+        (setq info
+              (plist-put info :hugo-lastmod
+                         (zz/org-git-file-update-time
+                          (match-string 1 value) "%Y-%m-%d"))))))
+  info)
+
+(add-hook 'org-export-filter-options-functions
+          #'zz/org-hugo-expand-lastmod)
+#+end_src
+
+The filter runs only for the Hugo export backend. It checks for the =updatetime= expression in =:hugo-lastmod=, extracts the file path, and replaces the expression in the export options with the ISO date (=YYYY-MM-DD=). This happens in the export data, so the property in my Org source stays intact and will be evaluated again the next time I export.
+
+The resulting Markdown has a =lastmod= field in its front matter, alongside the original =date=. The =showDateUpdated= setting tells my Blowfish theme to display the update date on the article. I use the same mechanism for my Doom Emacs, older Emacs, Hammerspoon, and Elvish configuration articles, each pointing to its own source file.
+
+This also means I can re-export these articles as often as I like without making them appear artificially recent. As long as I export the same committed version of the source file, the date stays the same. I still have to export the article and deploy the site to make a newer date visible.
 
 **** DONE Reliable scheduled publishing with Hugo, Netlify and GitHub Actions :hugo:netlify:github:automation:howto:
 CLOSED: [2026-12-14 Mon 14:25] SCHEDULED: <2026-12-14 Mon 16:00>
